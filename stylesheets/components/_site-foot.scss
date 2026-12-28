@@ -24,7 +24,7 @@
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
-  height: 570px;
+  height: 100%;                   // 跟著頁尾，不寫死；比頁尾高會在頁面底部撐出空白
   pointer-events: none;
   .is-right { transform: translateX(calc(100vw - 1440px)); }      // 座標以 1440 稿為準，靠右緣
   .is-line { stroke: $net-deep-line; }
