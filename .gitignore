@@ -1,0 +1,16 @@
+# 內部文件
+*.md
+
+# 本機與工具設定
+.claude/
+.github/
+.vscode/
+
+# SCSS 原始檔與對照檔（網站只讀編譯後的 css/）
+stylesheets/
+*.map
+
+# 系統檔
+.DS_Store
+Thumbs.db
+desktop.ini

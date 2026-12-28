@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026-12-21 10:42 的對話｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="chat">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：返回連結寫在最前面，桌機排到右邊、手機在標題上面 -->
+  <div class="titleBar has-back" data-top-after>
+    <a class="linkBack" href="chat.html?tab=log">回對話紀錄</a>
+    <div class="titleBar-text">
+      <h1 class="titleBar-title is-code">2026-12-21 10:42 的對話</h1>
+      <span class="statusMark is-wait">答不出來</span>
+    </div>
+  </div>
+
+  <div class="splitAside">
+    <!-- 左邊：對話內容，只能看和刪除 -->
+    <div class="sheetPlain is-roomy">
+      <!-- 對話內容：答不出來的加 statusMark、連結寫「補答案」；其他寫「修正回答」；已經補過、修正過的寫「編輯答案」 -->
+      <section aria-labelledby="talk-h">
+        <h2 class="titleRow is-sm" id="talk-h">對話內容</h2>
+        <ol class="foldRow-talk" data-demo-talk>
+        <li class="chatMessage is-me">
+          <p class="foldRow-who"><b>客戶</b><time datetime="2026-12-21T10:42">10:42</time></p>
+          <p class="chatBubble is-me">想把紙本的午餐補助申請改成線上，大概要多少錢？</p>
+        </li>
+        <li class="chatMessage">
+          <p class="foldRow-who"><b>AI</b><time datetime="2026-12-21T10:42">10:42</time><span class="statusMark is-wait">答不出來</span></p>
+          <p class="chatBubble">費用要看功能和規模，網站上沒有寫價格，我不想隨便回答您。可以填聯絡表單，請同事跟您討論。</p>
+          <a class="btnText text-decoration-none" href="chat-answer.html?q=1" aria-label="補答案">補答案</a>
+        </li>
+        <li class="chatMessage is-me">
+          <p class="foldRow-who"><b>客戶</b><time datetime="2026-12-21T10:44">10:44</time></p>
+          <p class="chatBubble is-me">好，要準備什麼資料給你們嗎？</p>
+        </li>
+        <li class="chatMessage">
+          <p class="foldRow-who"><b>AI</b><time datetime="2026-12-21T10:44">10:44</time></p>
+          <p class="chatBubble">第一步是需求訪談，我們會先了解您現在的業務怎麼進行。可以在聯絡表單附上目前使用的申請表。</p>
+          <a class="btnText text-decoration-none" href="chat-answer.html?fix=1-3" aria-label="修正回答">修正回答</a>
+        </li>
+        </ol>
+      </section>
+
+      <!-- 刪除：按了原地展開確認 -->
+      <div data-confirm>
+        <button class="btnText is-danger" type="button" data-confirm-open>刪除這則對話</button>
+        <div class="boxDanger is-confirm" role="group" aria-labelledby="delete-t" aria-describedby="delete-d" data-confirm-box hidden>
+          <p><b id="delete-t">確定要刪除這則對話嗎？</b><span id="delete-d">補答案頁裡客戶的原句也會一起刪除，刪除後無法復原。</span></p>
+          <form class="boxDanger-actions" method="post" action="chat-detail.html">
+            <button class="btnCutCorner is-fill is-danger" type="submit">
+              <span class="btnCutCorner-bg" aria-hidden="true"></span>
+              <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="btnCutCorner-text"><span data-text="刪除這則對話">刪除這則對話</span></span>
+            </button>
+            <button class="btnText" type="button" data-confirm-cancel>取消</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右邊：這次對話 -->
+    <div class="splitAside-side">
+      <section class="recordList" aria-labelledby="info-h">
+        <h2 class="titleRow is-sm mb-3" id="info-h">這次對話</h2>
+        <!-- 沒有點任何連結時，「後來點了」整列不輸出 -->
+        <dl class="dataRows">
+          <div><dt>從哪裡打開</dt><dd data-demo-info="from">首頁</dd></div>
+          <div><dt>問了幾句</dt><dd data-demo-info="count">3 句，2 句答不出來</dd></div>
+          <div><dt>後來點了</dt><dd data-demo-info="click">聯絡我們</dd></div>
+          <div><dt>自動刪除</dt><dd data-demo-info="delete">2027-03-21</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+</body>
+</html>

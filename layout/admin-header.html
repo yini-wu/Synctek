@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>共用區塊：後台頁首</title>
+</head>
+<body>
+<!-- 後台頁首：路徑是相對於 admin/ 的頁面，所以圖片寫 ../img/ -->
+<header class="siteHead is-sticky" data-head>
+  <div class="siteHead-inner">
+    <a class="guideBrick" id="AU" href="#AU" accesskey="U" tabindex="-1" data-guide title="上方功能區（快速鍵 Alt＋U）" aria-label="上方功能區">:::</a>
+    <a class="siteHead-brand d-flex align-items-center" href="repair.html" data-logo>
+      <span class="siteHead-logo">
+        <img src="../img/logo/logo.png" width="453" height="111" alt="辛太科技">
+        <img class="is-reverse" src="../img/logo/logo-white.png" width="453" height="111" alt="">
+      </span>
+      <span class="siteHead-label">後台管理</span>
+    </a>
+
+    <!-- 主選單：數字由後端輸出，0 件時不輸出 countBadge -->
+    <nav class="navGlass" aria-label="主選單">
+      <a href="repair.html" data-nav="repair"><span class="navDot" aria-hidden="true"></span><span class="d-flex align-items-center gap-2">線上報修<b class="countBadge">4<span class="sr-only"> 件待處理</span></b></span></a>
+      <a href="contact.html" data-nav="contact"><span class="navDot" aria-hidden="true"></span><span class="d-flex align-items-center gap-2">聯絡我們<b class="countBadge">2<span class="sr-only"> 件待處理</span></b></span></a>
+      <a href="chat.html" data-nav="chat"><span class="navDot" aria-hidden="true"></span><span class="d-flex align-items-center gap-2">AI 對話<b class="countBadge" data-answer-count><span data-answer-number>4</span><span class="sr-only"> 題待補答案</span></b></span></a>
+      <a href="news.html" data-nav="news"><span class="navDot" aria-hidden="true"></span>最新消息</a>
+      <a href="cases.html" data-nav="cases"><span class="navDot" aria-hidden="true"></span>成功案例</a>
+      <a href="jobs.html" data-nav="jobs"><span class="navDot" aria-hidden="true"></span>職缺</a>
+      <a href="accounts.html" data-nav="accounts"><span class="navDot" aria-hidden="true"></span>帳號管理</a>
+    </nav>
+
+    <!-- 右側：問候、看前台、登出 -->
+    <div class="siteHead-actions">
+      <div class="siteHead-user"><span data-user-hello>管理者 你好</span><a href="../index.html">看前台</a></div>
+      <a class="btnCutCorner is-line is-sm has-icon" href="login.html">
+        <span class="btnCutCorner-bg" aria-hidden="true"></span>
+        <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8M11 12h9M16.5 8.5L20 12l-3.5 3.5"/></svg>
+        <span class="btnCutCorner-text"><span data-text="登出">登出</span></span>
+      </a>
+    </div>
+
+    <!-- 手機選單按鈕 -->
+    <button class="siteHead-toggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="開啟選單" title="開啟選單" data-drawer-toggle><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- 手機選單 -->
+<nav class="navDrawer" id="navDrawer" aria-label="手機選單" data-drawer>
+  <p class="navDrawer-hello" data-user-hello>管理者 你好</p>
+  <div class="navDrawer-list">
+    <a href="repair.html" data-nav="repair"><span class="navDrawer-number" aria-hidden="true">01</span>線上報修<span class="navDrawer-note"><b class="countBadge">4</b>件待處理</span></a>
+    <a href="contact.html" data-nav="contact"><span class="navDrawer-number" aria-hidden="true">02</span>聯絡我們<span class="navDrawer-note"><b class="countBadge">2</b>件待處理</span></a>
+    <a href="chat.html" data-nav="chat"><span class="navDrawer-number" aria-hidden="true">03</span>AI 對話<span class="navDrawer-note" data-answer-count><b class="countBadge" data-answer-number>4</b>題待補答案</span></a>
+    <a href="news.html" data-nav="news"><span class="navDrawer-number" aria-hidden="true">04</span>最新消息</a>
+    <a href="cases.html" data-nav="cases"><span class="navDrawer-number" aria-hidden="true">05</span>成功案例</a>
+    <a href="jobs.html" data-nav="jobs"><span class="navDrawer-number" aria-hidden="true">06</span>職缺</a>
+    <a href="accounts.html" data-nav="accounts"><span class="navDrawer-number" aria-hidden="true">07</span>帳號管理</a>
+  </div>
+  <div class="navDrawer-actions">
+    <a class="btnCutCorner is-line has-icon" href="login.html">
+      <span class="btnCutCorner-bg" aria-hidden="true"></span>
+      <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8M11 12h9M16.5 8.5L20 12l-3.5 3.5"/></svg>
+      <span class="btnCutCorner-text"><span data-text="登出">登出</span></span>
+    </a>
+    <a class="btnCutCorner is-fill" href="../index.html">
+      <span class="btnCutCorner-bg" aria-hidden="true"></span>
+      <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="btnCutCorner-text"><span data-text="看前台">看前台</span></span>
+    </a>
+  </div>
+</nav>
+</body>
+</html>

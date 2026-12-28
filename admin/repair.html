@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>線上報修｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="repair">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：頁籤用左右鍵切換，按 Tab 進到下方內容；件數由後端計算 -->
+  <div class="titleBar" data-top-after>
+    <h1 class="titleBar-title">線上報修<span class="titleDot" aria-hidden="true"></span></h1>
+    <ul class="tabsPaper" role="tablist" aria-label="處理狀態" data-tabs data-tabs-param="status" data-tabs-load>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tabAll" aria-controls="listPanel" aria-selected="true" data-tab="">全部<b><span data-tab-count data-demo-empty="0">12</span><span class="sr-only"> 件</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab0" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="0">待處理<b><span data-tab-count data-demo-empty="0">4</span><span class="sr-only"> 件</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab1" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="1">處理中<b><span data-tab-count data-demo-empty="0">3</span><span class="sr-only"> 件</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab2" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="2">已完成<b><span data-tab-count data-demo-empty="0">5</span><span class="sr-only"> 件</span></b></button></li>
+    </ul>
+  </div>
+
+  <!-- 報修列表：查無資料用 ?state=empty 看 -->
+  <div class="sheetPlain is-wide" id="listPanel" role="tabpanel" aria-labelledby="tabAll">
+    <h2 class="sr-only" id="list-h">報修列表</h2>
+
+    <!-- 篩選列 -->
+    <form class="filterRow" method="get" action="repair.html" role="search" aria-label="搜尋報修">
+      <input type="hidden" name="status" value="" disabled>
+      <div class="filterRow-field">
+        <label for="q">關鍵字</label>
+        <input class="inputBox is-sm" id="q" name="q" type="search" placeholder="報修編號、姓名或單位" enterkeyhint="search" data-demo-empty="沒有這個字">
+      </div>
+      <button class="btnFold" type="button" aria-expanded="false" aria-controls="filter-more" data-filter-fold>篩選</button>
+      <div class="filterRow-more" id="filter-more">
+        <div class="filterRow-field">
+          <label for="sys">報修系統</label>
+          <span class="selectBox">
+            <select id="sys" name="sys">
+              <option value="">全部系統</option>
+              <option>臺北市公立及非營利幼兒園招生 e 點通</option>
+              <option>臺北市非營利幼兒園招生系統</option>
+              <option>臺中市公共化幼兒園設置據點資訊系統</option>
+              <option>新北市公立及非營利幼兒園招生 E23</option>
+              <option>臺南市公共化幼兒園招生資訊網</option>
+              <option>臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統</option>
+              <option>臺中市公立幼兒園及非營利幼兒園招生資訊即時揭示系統</option>
+              <option>新竹市公立暨非營利幼兒園招生資訊網</option>
+              <option>臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統（舊版）</option>
+              <option>臺北市公立國民小學教師聯合甄選</option>
+              <option>臺北市公立幼兒園教師暨契約進用教保員聯合甄選</option>
+              <option>臺北市公立國民中學候用主任甄選系統</option>
+              <option>臺北市公立國民小學候用主任甄選系統</option>
+              <option>臺北市教學支援工作人員平台</option>
+              <option>臺北市 109 學年度公立國民小學教師聯合甄選</option>
+              <option>臺北市國民小學一般智能資賦優異學生鑑定安置系統</option>
+              <option>基隆市資優系統</option>
+              <option>國中小藝術才能班鑑定報名系統</option>
+              <option>臺北市未足齡兒童申請提早入國民小學鑑定報名系統</option>
+              <option>新北市身障鑑定安置系統</option>
+              <option>新北市學前特殊教育幼兒鑑定安置系統</option>
+              <option>臺北市非學校型態實驗教育申請暨審議系統</option>
+              <option>宜蘭非學系統</option>
+              <option>桃園非學系統</option>
+              <option>臺南市非學校型態實驗教育</option>
+              <option>臺北市幼兒學費補助系統</option>
+              <option>臺北市五項藝術比賽</option>
+              <option>臺北市畢業生市長獎資訊網</option>
+              <option>臺北市教育專業創新及行動研究競賽管理系統</option>
+              <option>新北區數理暨資訊學科能力競賽複賽報名系統</option>
+              <option>臺北市校舍履歷及工程採購管理系統</option>
+              <option>臺北市校園遊戲場管理平台</option>
+              <option>臺北市幼兒園線上問卷調查系統</option>
+              <option>臺北市實驗教育創新發展中心網站</option>
+              <option>臺北市新住民子女教育資源網</option>
+              <option>臺北市國小教師精進教學網</option>
+              <option>臺北市教師在職研習網</option>
+              <option>2023 光源台北 台灣燈會在台北全國花燈競賽報名網站</option>
+              <option>新北市十二年國民基本教育資訊網</option>
+              <option>新北市中等教育資源網</option>
+              <option>2020 新北市高級中等學校教育博覽會線上版</option>
+            </select>
+          </span>
+        </div>
+        <div class="filterRow-field is-short">
+          <label for="by">處理人</label>
+          <span class="selectBox">
+            <select id="by" name="by">
+              <option value="">全部</option>
+              <option value="-">還沒有人處理</option>
+              <option>林怡君</option>
+              <option>陳志明</option>
+            </select>
+          </span>
+        </div>
+      </div>
+      <div class="filterRow-actions">
+        <button class="btnCutCorner is-fill is-sm" type="submit">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="搜尋">搜尋</span></span>
+        </button>
+        <a class="btnText text-decoration-none" href="repair.html">清除條件</a>
+      </div>
+    </form>
+
+    <!-- 表格 -->
+    <table class="tableRows" role="table" data-demo-hide="empty" data-demo-list>
+      <caption class="sr-only">線上報修列表</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">報修編號</th><th role="columnheader" scope="col">建立時間</th><th role="columnheader" scope="col">姓名／單位</th><th role="columnheader" scope="col">報修系統／問題類型</th><th role="columnheader" scope="col" class="tableRows-wide">電話／信箱</th><th role="columnheader" scope="col">處理狀態</th><th role="columnheader" scope="col">處理人</th><th role="columnheader" scope="col">操作</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261218-003</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-18T13:20">2026-12-18<span class="tableRows-sub">13:20</span></time></td>
+              <td class="tableRows-title" role="cell"><b>王小明</b><span class="tableRows-sub">示範國小教務處</span></td>
+              <td class="tableRows-text" role="cell">臺北市公立及非營利幼兒園招生 e 點通<span class="tableRows-sub">送出或上傳失敗</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 123</span><span class="tableRows-sub">demo1@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-wait">待處理</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">未指定</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261218-003 王小明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261218-002</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-18T10:45">2026-12-18<span class="tableRows-sub">10:45</span></time></td>
+              <td class="tableRows-title" role="cell"><b>李美玲</b><span class="tableRows-sub">示範非營利幼兒園</span></td>
+              <td class="tableRows-text" role="cell">臺中市公立幼兒園及非營利幼兒園招生資訊即時揭示系統<span class="tableRows-sub">資料不正確</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 12</span><span class="tableRows-sub">demo2@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-wait">待處理</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">未指定</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261218-002 李美玲"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261218-001</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-18T09:08">2026-12-18<span class="tableRows-sub">09:08</span></time></td>
+              <td class="tableRows-title" role="cell"><b>張文雄</b><span class="tableRows-sub">示範國中輔導室</span></td>
+              <td class="tableRows-text" role="cell">臺北市國民小學一般智能資賦優異學生鑑定安置系統<span class="tableRows-sub">無法登入</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 205</span><span class="tableRows-sub">demo3@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-wait">待處理</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">未指定</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261218-001 張文雄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261217-004</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-17T16:32">2026-12-17<span class="tableRows-sub">16:32</span></time></td>
+              <td class="tableRows-title" role="cell"><b>陳淑芬</b><span class="tableRows-sub">示範國小學務處</span></td>
+              <td class="tableRows-text" role="cell">臺北市五項藝術比賽<span class="tableRows-sub">其他：收不到通知信</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 310</span><span class="tableRows-sub">demo4@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-wait">待處理</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">未指定</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261217-004 陳淑芬"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261217-003</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-17T14:10">2026-12-17<span class="tableRows-sub">14:10</span></time></td>
+              <td class="tableRows-title" role="cell"><b>黃建宏</b><span class="tableRows-sub">示範國小總務處</span></td>
+              <td class="tableRows-text" role="cell">臺北市校舍履歷及工程採購管理系統<span class="tableRows-sub">報表或列印</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 501</span><span class="tableRows-sub">demo5@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-progress">處理中</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">林怡君</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261217-003 黃建宏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261217-001</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-17T09:25">2026-12-17<span class="tableRows-sub">09:25</span></time></td>
+              <td class="tableRows-title" role="cell"><b>吳佩珊</b><span class="tableRows-sub">示範市立幼兒園</span></td>
+              <td class="tableRows-text" role="cell">臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統<span class="tableRows-sub">畫面錯誤或打不開</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000</span><span class="tableRows-sub">demo6@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-progress">處理中</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">陳志明</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261217-001 吳佩珊"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261216-002</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-16T11:50">2026-12-16<span class="tableRows-sub">11:50</span></time></td>
+              <td class="tableRows-title" role="cell"><b>周雅婷</b><span class="tableRows-sub">示範教育局學前科</span></td>
+              <td class="tableRows-text" role="cell">臺北市幼兒學費補助系統<span class="tableRows-sub">資料不正確</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 6321</span><span class="tableRows-sub">demo7@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-progress">處理中</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">林怡君</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261216-002 周雅婷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261216-001</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-16T10:05">2026-12-16<span class="tableRows-sub">10:05</span></time></td>
+              <td class="tableRows-title" role="cell"><b>許家豪</b><span class="tableRows-sub">示範國中教務處</span></td>
+              <td class="tableRows-text" role="cell">臺北市公立國民中學候用主任甄選系統<span class="tableRows-sub">無法登入</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 211</span><span class="tableRows-sub">demo8@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-done">已完成</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">陳志明</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261216-001 許家豪"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261215-002</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-15T15:40">2026-12-15<span class="tableRows-sub">15:40</span></time></td>
+              <td class="tableRows-title" role="cell"><b>鄭惠如</b><span class="tableRows-sub">示範國小特教組</span></td>
+              <td class="tableRows-text" role="cell">新北市身障鑑定安置系統<span class="tableRows-sub">送出或上傳失敗</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 615</span><span class="tableRows-sub">demo9@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-done">已完成</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">林怡君</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261215-002 鄭惠如"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <th class="tableRows-code" role="rowheader" scope="row">R20261214-001</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-14T08:55">2026-12-14<span class="tableRows-sub">08:55</span></time></td>
+              <td class="tableRows-title" role="cell"><b>蔡宗翰</b><span class="tableRows-sub">示範國小總務處</span></td>
+              <td class="tableRows-text" role="cell">臺北市校園遊戲場管理平台<span class="tableRows-sub">報表或列印</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 502</span><span class="tableRows-sub">demo10@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-done">已完成</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">陳志明</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261214-001 蔡宗翰"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <!-- 第 11、12 筆是預覽換頁用的示範資料，串接時移除 -->
+            <tr role="row" hidden>
+              <th class="tableRows-code" role="rowheader" scope="row">R20261211-002</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-11T16:18">2026-12-11<span class="tableRows-sub">16:18</span></time></td>
+              <td class="tableRows-title" role="cell"><b>林秀琴</b><span class="tableRows-sub">示範國小人事室</span></td>
+              <td class="tableRows-text" role="cell">臺北市公立國民小學教師聯合甄選<span class="tableRows-sub">畫面錯誤或打不開</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 701</span><span class="tableRows-sub">demo11@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-done">已完成</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">林怡君</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261211-002 林秀琴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row" hidden>
+              <th class="tableRows-code" role="rowheader" scope="row">R20261210-001</th>
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-10T13:30">2026-12-10<span class="tableRows-sub">13:30</span></time></td>
+              <td class="tableRows-title" role="cell"><b>謝明哲</b><span class="tableRows-sub">示範國中教務處</span></td>
+              <td class="tableRows-text" role="cell">臺北市教師在職研習網<span class="tableRows-sub">無法登入</span></td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 212</span><span class="tableRows-sub">demo12@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-done">已完成</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">陳志明</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="repair-detail.html" title="查看" aria-label="查看：R20261210-001 謝明哲"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <!-- 查無資料 -->
+    <div class="boxEmpty align-items-center" data-demo-show="empty" hidden>
+      <p class="fs-5 fw-bold">沒有符合條件的報修</p>
+      <a class="btnCutCorner is-line" href="repair.html">
+        <span class="btnCutCorner-bg" aria-hidden="true"></span>
+        <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="btnCutCorner-text"><span data-text="清除條件">清除條件</span></span>
+      </a>
+    </div>
+
+    <!-- 分頁：只有一頁時不輸出 nav -->
+    <div class="pageNumbers">
+      <p role="status" data-demo-empty="共 0 件">第 1–10 件，共 12 件</p>
+      <nav aria-label="分頁" data-demo-hide="empty">
+        <ul>
+          <li><span>上一頁</span></li>
+          <li><a href="repair.html" aria-current="page" aria-label="第 1 頁">1</a></li>
+          <li><a href="repair.html?page=2" aria-label="第 2 頁">2</a></li>
+          <li><a href="repair.html?page=2">下一頁</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+</body>
+</html>

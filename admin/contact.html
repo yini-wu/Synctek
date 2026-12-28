@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聯絡我們｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="contact">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：頁籤用左右鍵切換，按 Tab 進到下方內容；件數由後端計算 -->
+  <div class="titleBar" data-top-after>
+    <h1 class="titleBar-title">聯絡我們<span class="titleDot" aria-hidden="true"></span></h1>
+    <ul class="tabsPaper" role="tablist" aria-label="處理狀態" data-tabs data-tabs-param="status" data-tabs-load>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tabAll" aria-controls="listPanel" aria-selected="true" data-tab="">全部<b><span data-tab-count data-demo-empty="0">8</span><span class="sr-only"> 件</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab0" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="0">待處理<b><span data-tab-count data-demo-empty="0">2</span><span class="sr-only"> 件</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab1" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="1">處理中<b><span data-tab-count data-demo-empty="0">3</span><span class="sr-only"> 件</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab2" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="2">已完成<b><span data-tab-count data-demo-empty="0">3</span><span class="sr-only"> 件</span></b></button></li>
+    </ul>
+  </div>
+
+  <!-- 聯絡列表：查無資料用 ?state=empty 看 -->
+  <div class="sheetPlain is-wide" id="listPanel" role="tabpanel" aria-labelledby="tabAll">
+    <h2 class="sr-only" id="list-h">聯絡列表</h2>
+
+    <!-- 篩選列 -->
+    <form class="filterRow" method="get" action="contact.html" role="search" aria-label="搜尋聯絡">
+      <input type="hidden" name="status" value="" disabled>
+      <div class="filterRow-field">
+        <label for="q">關鍵字</label>
+        <input class="inputBox is-sm" id="q" name="q" type="search" placeholder="姓名或單位" enterkeyhint="search" data-demo-empty="沒有這個字">
+      </div>
+      <button class="btnFold" type="button" aria-expanded="false" aria-controls="filter-more" data-filter-fold>篩選</button>
+      <div class="filterRow-more" id="filter-more">
+        <div class="filterRow-field">
+          <label for="kind">洽談類型</label>
+          <span class="selectBox">
+            <select id="kind" name="kind">
+              <option value="">全部類型</option>
+              <option>開發新系統</option>
+              <option>網站設計改版</option>
+              <option>系統維運</option>
+              <option>合作提案</option>
+              <option>其他</option>
+            </select>
+          </span>
+        </div>
+        <div class="filterRow-field is-short">
+          <label for="by">處理人</label>
+          <span class="selectBox">
+            <select id="by" name="by">
+              <option value="">全部</option>
+              <option value="-">還沒有人處理</option>
+              <option>林怡君</option>
+              <option>陳志明</option>
+            </select>
+          </span>
+        </div>
+      </div>
+      <div class="filterRow-actions">
+        <button class="btnCutCorner is-fill is-sm" type="submit">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="搜尋">搜尋</span></span>
+        </button>
+        <a class="btnText text-decoration-none" href="contact.html">清除條件</a>
+      </div>
+    </form>
+
+    <!-- 表格 -->
+    <table class="tableRows" role="table" data-demo-hide="empty" data-demo-list>
+      <caption class="sr-only">聯絡我們列表</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">建立時間</th><th role="columnheader" scope="col">姓名／單位</th><th role="columnheader" scope="col">洽談類型</th><th role="columnheader" scope="col" class="tableRows-wide">電話／信箱</th><th role="columnheader" scope="col">處理狀態</th><th role="columnheader" scope="col">處理人</th><th role="columnheader" scope="col">操作</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+            <tr role="row">
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-18T11:05">2026-12-18<span class="tableRows-sub">11:05</span></time></td>
+              <th class="tableRows-title" role="rowheader" scope="row"><b>劉冠廷</b><span class="tableRows-sub">示範市政府教育局終身學習科</span></th>
+              <td class="tableRows-text" role="cell">開發新系統</td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 6415</span><span class="tableRows-sub">demo20@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-wait">待處理</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">未指定</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="contact-detail.html" title="查看" aria-label="查看：劉冠廷 示範市政府教育局終身學習科"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-17T15:48">2026-12-17<span class="tableRows-sub">15:48</span></time></td>
+              <th class="tableRows-title" role="rowheader" scope="row"><b>洪雅琪</b><span class="tableRows-sub">示範文教基金會</span></th>
+              <td class="tableRows-text" role="cell">合作提案</td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000</span><span class="tableRows-sub">demo21@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-wait">待處理</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">未指定</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="contact-detail.html" title="查看" aria-label="查看：洪雅琪 示範文教基金會"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-17T09:32">2026-12-17<span class="tableRows-sub">09:32</span></time></td>
+              <th class="tableRows-title" role="rowheader" scope="row"><b>林志偉</b><span class="tableRows-sub">示範市政府教育局體育科</span></th>
+              <td class="tableRows-text" role="cell">開發新系統</td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 6208</span><span class="tableRows-sub">demo22@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-progress">處理中</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">陳志明</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="contact-detail.html" title="查看" aria-label="查看：林志偉 示範市政府教育局體育科"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-16T14:20">2026-12-16<span class="tableRows-sub">14:20</span></time></td>
+              <th class="tableRows-title" role="rowheader" scope="row"><b>蘇郁婷</b><span class="tableRows-sub">示範國小教務處</span></th>
+              <td class="tableRows-text" role="cell">網站設計改版</td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 210</span><span class="tableRows-sub">demo23@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-progress">處理中</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">林怡君</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="contact-detail.html" title="查看" aria-label="查看：蘇郁婷 示範國小教務處"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-15T10:12">2026-12-15<span class="tableRows-sub">10:12</span></time></td>
+              <th class="tableRows-title" role="rowheader" scope="row"><b>方俊傑</b><span class="tableRows-sub">示範縣政府教育處</span></th>
+              <td class="tableRows-text" role="cell">系統維運</td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 1520</span><span class="tableRows-sub">demo24@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-progress">處理中</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">陳志明</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="contact-detail.html" title="查看" aria-label="查看：方俊傑 示範縣政府教育處"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-11T16:40">2026-12-11<span class="tableRows-sub">16:40</span></time></td>
+              <th class="tableRows-title" role="rowheader" scope="row"><b>葉佳蓉</b><span class="tableRows-sub">示範科技有限公司</span></th>
+              <td class="tableRows-text" role="cell">其他：系統移轉、資料介接</td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 33</span><span class="tableRows-sub">demo25@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-done">已完成</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">林怡君</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="contact-detail.html" title="查看" aria-label="查看：葉佳蓉 示範科技有限公司"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-09T13:55">2026-12-09<span class="tableRows-sub">13:55</span></time></td>
+              <th class="tableRows-title" role="rowheader" scope="row"><b>曾國峰</b><span class="tableRows-sub">示範國中輔導室</span></th>
+              <td class="tableRows-text" role="cell">系統維運</td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 301</span><span class="tableRows-sub">demo26@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-done">已完成</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">陳志明</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="contact-detail.html" title="查看" aria-label="查看：曾國峰 示範國中輔導室"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+            <tr role="row">
+              <td class="tableRows-time" role="cell"><time datetime="2026-12-07T10:26">2026-12-07<span class="tableRows-sub">10:26</span></time></td>
+              <th class="tableRows-title" role="rowheader" scope="row"><b>江淑惠</b><span class="tableRows-sub">示範市家庭教育中心</span></th>
+              <td class="tableRows-text" role="cell">網站設計改版</td>
+              <td class="tableRows-wide" role="cell"><span>(02)0000-0000 分機 18</span><span class="tableRows-sub">demo27@example.com</span></td>
+              <td class="tableRows-status" role="cell"><span class="statusMark is-done">已完成</span></td>
+              <td class="tableRows-note" role="cell" data-label="處理人">林怡君</td>
+              <td class="tableRows-action" role="cell"><a class="btnIcon" href="contact-detail.html" title="查看" aria-label="查看：江淑惠 示範市家庭教育中心"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></td>
+            </tr>
+      </tbody>
+    </table>
+
+    <!-- 查無資料 -->
+    <div class="boxEmpty align-items-center" data-demo-show="empty" hidden>
+      <p class="fs-5 fw-bold">沒有符合條件的聯絡</p>
+      <a class="btnCutCorner is-line" href="contact.html">
+        <span class="btnCutCorner-bg" aria-hidden="true"></span>
+        <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="btnCutCorner-text"><span data-text="清除條件">清除條件</span></span>
+      </a>
+    </div>
+
+    <!-- 分頁：只有一頁時不輸出 nav -->
+    <div class="pageNumbers">
+      <p role="status" data-demo-empty="共 0 件">第 1–8 件，共 8 件</p>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+</body>
+</html>

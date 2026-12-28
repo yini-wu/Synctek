@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>成功案例｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="cases">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：頁籤用左右鍵切換，按 Tab 進到下方內容；件數由後端計算 -->
+  <div class="titleBar" data-top-after>
+    <h1 class="titleBar-title">成功案例<span class="titleDot" aria-hidden="true"></span></h1>
+    <ul class="tabsPaper" role="tablist" aria-label="案例狀態" data-tabs data-tabs-param="status" data-tabs-load>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tabAll" aria-controls="listPanel" aria-selected="true" data-tab="">全部<b><span data-tab-count data-demo-empty="0">41</span><span class="sr-only"> 件</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab0" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="0">已發布<b><span data-tab-count data-demo-empty="0">40</span><span class="sr-only"> 件</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab1" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="1">草稿<b><span data-tab-count data-demo-empty="0">1</span><span class="sr-only"> 件</span></b></button></li>
+    </ul>
+  </div>
+
+  <!-- 案例列表：查無資料用 ?state=empty 看 -->
+  <div class="sheetPlain is-wide" id="listPanel" role="tabpanel" aria-labelledby="tabAll">
+    <h2 class="sr-only" id="list-h">案例列表</h2>
+
+    <!-- 篩選列 -->
+    <form class="filterRow is-open" method="get" action="cases.html" role="search" aria-label="搜尋案例">
+      <input type="hidden" name="status" value="" disabled>
+      <div class="filterRow-field">
+        <label for="q">關鍵字</label>
+        <input class="inputBox is-sm" id="q" name="q" type="search" placeholder="案名或委託單位" enterkeyhint="search" data-demo-empty="沒有這個字">
+      </div>
+      <div class="filterRow-field is-short">
+        <label for="cat">業務類型</label>
+        <span class="selectBox">
+          <select id="cat" name="cat">
+            <option value="">全部類型</option>
+            <option value="0">招生與入學</option>
+            <option value="1">甄選與人才</option>
+            <option value="2">鑑定與安置</option>
+            <option value="3">申請、審議與補助</option>
+            <option value="4">競賽與獎項</option>
+            <option value="5">校務與設施管理</option>
+            <option value="6">資訊與活動網站</option>
+          </select>
+        </span>
+      </div>
+      <div class="filterRow-actions">
+      <button class="btnCutCorner is-fill is-sm" type="submit">
+        <span class="btnCutCorner-bg" aria-hidden="true"></span>
+        <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="btnCutCorner-text"><span data-text="搜尋">搜尋</span></span>
+      </button>
+        <a class="btnText text-decoration-none" href="cases.html">清除條件</a>
+      </div>
+      <a class="btnCutCorner is-fill is-sm has-icon filterRow-add" href="case-edit.html?state=new">
+        <span class="btnCutCorner-bg" aria-hidden="true"></span>
+        <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="btnCutCorner-text"><span data-text="新增案例">新增案例</span></span>
+      </a>
+    </form>
+
+    <!-- 調整順序的說明；移動的結果寫在右邊 -->
+    <div class="d-flex flex-wrap column-gap-4 row-gap-1">
+      <p class="m-0" data-order-hint data-demo-empty="要調整順序，請先清掉關鍵字，狀態選「全部」。">每個業務類型的前 5 件會顯示在首頁，第 1 件是主打。按上移、下移，會在同類型裡換位置，前台馬上更新。</p>
+      <p class="m-0" role="status" data-order-message></p>
+    </div>
+
+    <!-- 表格：先照業務類型，同類型照前台的順序，一頁 10 件。每列的 data-order-* 說明在 js/modules/row-order.js 開頭。
+         有關鍵字，或狀態不是全部時不能調整順序：table 拿掉 has-order，欄名寫「業務類型」、儲存格只寫類型，不輸出上移、下移，上方的說明換成
+         「要調整順序，請先清掉關鍵字，狀態選「全部」。」 -->
+    <table class="tableRows has-media has-order" role="table" data-order data-order-home="5" data-demo-hide="empty" data-demo-list data-demo-marks="is-done is-draft">
+      <caption class="sr-only">成功案例列表</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">圖片</th><th role="columnheader" scope="col">案名／委託單位</th><th role="columnheader" scope="col" data-order-head>業務類型／順序</th><th role="columnheader" scope="col">主要功能</th><th role="columnheader" scope="col">狀態</th><th role="columnheader" scope="col">操作</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row" data-order-id="0" data-order-group="0" data-order-place="1" data-order-count="9" data-order-rank="1" data-demo-cat="0" data-demo-place="1">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-preschool-admission.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市公立及非營利幼兒園招生 e 點通</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 1 件</b><span class="dotLabel" data-order-note>首頁主打</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能"><b>已填</b></td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市公立及非營利幼兒園招生 e 點通"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市公立及非營利幼兒園招生 e 點通" data-order-move="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市公立及非營利幼兒園招生 e 點通" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="13" data-order-group="0" data-order-place="2" data-order-count="9" data-order-rank="2" data-demo-cat="0" data-demo-place="2">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-nonprofit-preschool-admission.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市非營利幼兒園招生系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 2 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市非營利幼兒園招生系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市非營利幼兒園招生系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市非營利幼兒園招生系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="20" data-order-group="0" data-order-place="3" data-order-count="9" data-order-rank="3" data-demo-cat="0" data-demo-place="3">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taichung-preschool-locations.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺中市公共化幼兒園設置據點資訊系統</b><span class="tableRows-sub">臺中市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 3 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺中市公共化幼兒園設置據點資訊系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺中市公共化幼兒園設置據點資訊系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺中市公共化幼兒園設置據點資訊系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="26" data-order-group="0" data-order-place="4" data-order-count="9" data-order-rank="4" data-demo-cat="0" data-demo-place="4">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taichung-preschool-admission.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統</b><span class="tableRows-sub">臺中市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 4 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="31" data-order-group="0" data-order-place="5" data-order-count="9" data-order-rank="5" data-demo-cat="0" data-demo-place="5">
+          <td class="tableRows-media" role="cell"><img src="../img/case/newtaipei-preschool-admission.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>新北市公立及非營利幼兒園招生 E23</b><span class="tableRows-sub">新北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 5 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：新北市公立及非營利幼兒園招生 E23"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：新北市公立及非營利幼兒園招生 E23" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：新北市公立及非營利幼兒園招生 E23" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="34" data-order-group="0" data-order-place="6" data-order-count="9" data-order-rank="6" data-demo-cat="0" data-demo-place="6">
+          <td class="tableRows-media" role="cell"><img src="../img/case/tainan-preschool-admission.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺南市公共化幼兒園招生資訊網</b><span class="tableRows-sub">臺南市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 6 件</b><span class="tableRows-sub" data-order-note hidden></span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺南市公共化幼兒園招生資訊網"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺南市公共化幼兒園招生資訊網" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺南市公共化幼兒園招生資訊網" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="36" data-order-group="0" data-order-place="7" data-order-count="9" data-order-rank="7" data-demo-cat="0" data-demo-place="7">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taichung-preschool-admission-live.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺中市公立幼兒園及非營利幼兒園招生資訊即時揭示系統</b><span class="tableRows-sub">臺中市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 7 件</b><span class="tableRows-sub" data-order-note hidden></span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺中市公立幼兒園及非營利幼兒園招生資訊即時揭示系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺中市公立幼兒園及非營利幼兒園招生資訊即時揭示系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺中市公立幼兒園及非營利幼兒園招生資訊即時揭示系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="38" data-order-group="0" data-order-place="8" data-order-count="9" data-order-rank="8" data-demo-cat="0" data-demo-place="8">
+          <td class="tableRows-media" role="cell"><img src="../img/case/hsinchu-preschool-admission.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>新竹市公立暨非營利幼兒園招生資訊網</b><span class="tableRows-sub">新竹市政府教育處</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 8 件</b><span class="tableRows-sub" data-order-note hidden></span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：新竹市公立暨非營利幼兒園招生資訊網"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：新竹市公立暨非營利幼兒園招生資訊網" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：新竹市公立暨非營利幼兒園招生資訊網" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="40" data-order-group="0" data-order-place="9" data-order-count="9" data-order-rank="9" data-demo-cat="0" data-demo-place="9">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taichung-preschool-admission-old.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統（舊版）</b><span class="tableRows-sub">臺中市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">招生與入學</span> <b class="text-nowrap" data-order-number>第 9 件</b><span class="tableRows-sub" data-order-note hidden></span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span><span class="tableRows-sub">報修選不到</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統（舊版）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統（舊版）" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺中市公立幼兒園及非營利幼兒園招生 E 化作業系統（舊版）" data-order-move="1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="1" data-order-group="1" data-order-place="1" data-order-count="6" data-order-rank="1" data-demo-cat="1" data-demo-place="1">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-elementary-teacher-selection.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市公立國民小學教師聯合甄選</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">甄選與人才</span> <b class="text-nowrap" data-order-number>第 1 件</b><span class="dotLabel" data-order-note>首頁主打</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市公立國民小學教師聯合甄選"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市公立國民小學教師聯合甄選" data-order-move="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市公立國民小學教師聯合甄選" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="7" data-order-group="1" data-order-place="2" data-order-count="6" data-order-rank="2" data-demo-cat="1" data-demo-place="2">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-preschool-teacher-selection.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市公立幼兒園教師暨契約進用教保員聯合甄選</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">甄選與人才</span> <b class="text-nowrap" data-order-number>第 2 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市公立幼兒園教師暨契約進用教保員聯合甄選"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市公立幼兒園教師暨契約進用教保員聯合甄選" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市公立幼兒園教師暨契約進用教保員聯合甄選" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="21" data-order-group="1" data-order-place="3" data-order-count="6" data-order-rank="3" data-demo-cat="1" data-demo-place="3">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-elementary-director-selection.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市公立國民小學候用主任甄選系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">甄選與人才</span> <b class="text-nowrap" data-order-number>第 3 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市公立國民小學候用主任甄選系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市公立國民小學候用主任甄選系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市公立國民小學候用主任甄選系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="27" data-order-group="1" data-order-place="4" data-order-count="6" data-order-rank="4" data-demo-cat="1" data-demo-place="4">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-teaching-support-staff.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市教學支援工作人員平台</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">甄選與人才</span> <b class="text-nowrap" data-order-number>第 4 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市教學支援工作人員平台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市教學支援工作人員平台" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市教學支援工作人員平台" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="39" data-order-group="1" data-order-place="5" data-order-count="6" data-order-rank="5" data-demo-cat="1" data-demo-place="5">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-elementary-teacher-selection-109.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市 109 學年度公立國民小學教師聯合甄選</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">甄選與人才</span> <b class="text-nowrap" data-order-number>第 5 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市 109 學年度公立國民小學教師聯合甄選"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市 109 學年度公立國民小學教師聯合甄選" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市 109 學年度公立國民小學教師聯合甄選" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="14" data-order-group="1" data-order-place="6" data-order-count="6" data-order-rank="" data-demo-cat="1" data-demo-place="6">
+          <td class="tableRows-media" role="cell"><img src="../img/case/case-default.svg" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市公立國民中學候用主任甄選系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">甄選與人才</span> <b class="text-nowrap" data-order-number>第 6 件</b><span class="tableRows-sub" data-order-note>草稿不顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-draft">草稿</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html?state=draft" title="編輯" aria-label="編輯：臺北市公立國民中學候用主任甄選系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市公立國民中學候用主任甄選系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市公立國民中學候用主任甄選系統" data-order-move="1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="2" data-order-group="2" data-order-place="1" data-order-count="6" data-order-rank="1" data-demo-cat="2" data-demo-place="1">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-gifted-identification.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市國民小學一般智能資賦優異學生鑑定安置系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">鑑定與安置</span> <b class="text-nowrap" data-order-number>第 1 件</b><span class="dotLabel" data-order-note>首頁主打</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市國民小學一般智能資賦優異學生鑑定安置系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市國民小學一般智能資賦優異學生鑑定安置系統" data-order-move="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市國民小學一般智能資賦優異學生鑑定安置系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="8" data-order-group="2" data-order-place="2" data-order-count="6" data-order-rank="2" data-demo-cat="2" data-demo-place="2">
+          <td class="tableRows-media" role="cell"><img src="../img/case/keelung-gifted.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>基隆市資優系統</b><span class="tableRows-sub">基隆市政府教育處</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">鑑定與安置</span> <b class="text-nowrap" data-order-number>第 2 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：基隆市資優系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：基隆市資優系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：基隆市資優系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="15" data-order-group="2" data-order-place="3" data-order-count="6" data-order-rank="3" data-demo-cat="2" data-demo-place="3">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-arts-talent-class.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>國中小藝術才能班鑑定報名系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">鑑定與安置</span> <b class="text-nowrap" data-order-number>第 3 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：國中小藝術才能班鑑定報名系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：國中小藝術才能班鑑定報名系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：國中小藝術才能班鑑定報名系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="22" data-order-group="2" data-order-place="4" data-order-count="6" data-order-rank="4" data-demo-cat="2" data-demo-place="4">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-early-enrollment.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市未足齡兒童申請提早入國民小學鑑定報名系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">鑑定與安置</span> <b class="text-nowrap" data-order-number>第 4 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市未足齡兒童申請提早入國民小學鑑定報名系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市未足齡兒童申請提早入國民小學鑑定報名系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市未足齡兒童申請提早入國民小學鑑定報名系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="28" data-order-group="2" data-order-place="5" data-order-count="6" data-order-rank="5" data-demo-cat="2" data-demo-place="5">
+          <td class="tableRows-media" role="cell"><img src="../img/case/newtaipei-special-education.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>新北市身障鑑定安置系統</b><span class="tableRows-sub">新北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">鑑定與安置</span> <b class="text-nowrap" data-order-number>第 5 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：新北市身障鑑定安置系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：新北市身障鑑定安置系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：新北市身障鑑定安置系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="32" data-order-group="2" data-order-place="6" data-order-count="6" data-order-rank="6" data-demo-cat="2" data-demo-place="6">
+          <td class="tableRows-media" role="cell"><img src="../img/case/newtaipei-preschool-special-education.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>新北市學前特殊教育幼兒鑑定安置系統</b><span class="tableRows-sub">新北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">鑑定與安置</span> <b class="text-nowrap" data-order-number>第 6 件</b><span class="tableRows-sub" data-order-note hidden></span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：新北市學前特殊教育幼兒鑑定安置系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：新北市學前特殊教育幼兒鑑定安置系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：新北市學前特殊教育幼兒鑑定安置系統" data-order-move="1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="3" data-order-group="3" data-order-place="1" data-order-count="5" data-order-rank="1" data-demo-cat="3" data-demo-place="1">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-homeschool-review.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市非學校型態實驗教育申請暨審議系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">申請、審議與補助</span> <b class="text-nowrap" data-order-number>第 1 件</b><span class="dotLabel" data-order-note>首頁主打</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市非學校型態實驗教育申請暨審議系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市非學校型態實驗教育申請暨審議系統" data-order-move="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市非學校型態實驗教育申請暨審議系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="9" data-order-group="3" data-order-place="2" data-order-count="5" data-order-rank="2" data-demo-cat="3" data-demo-place="2">
+          <td class="tableRows-media" role="cell"><img src="../img/case/yilan-homeschool.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>宜蘭非學系統</b><span class="tableRows-sub">宜蘭縣政府教育處</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">申請、審議與補助</span> <b class="text-nowrap" data-order-number>第 2 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：宜蘭非學系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：宜蘭非學系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：宜蘭非學系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="16" data-order-group="3" data-order-place="3" data-order-count="5" data-order-rank="3" data-demo-cat="3" data-demo-place="3">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taoyuan-homeschool.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>桃園非學系統</b><span class="tableRows-sub">桃園市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">申請、審議與補助</span> <b class="text-nowrap" data-order-number>第 3 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：桃園非學系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：桃園非學系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：桃園非學系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="23" data-order-group="3" data-order-place="4" data-order-count="5" data-order-rank="4" data-demo-cat="3" data-demo-place="4">
+          <td class="tableRows-media" role="cell"><img src="../img/case/tainan-homeschool.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺南市非學校型態實驗教育</b><span class="tableRows-sub">臺南市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">申請、審議與補助</span> <b class="text-nowrap" data-order-number>第 4 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺南市非學校型態實驗教育"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺南市非學校型態實驗教育" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺南市非學校型態實驗教育" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="29" data-order-group="3" data-order-place="5" data-order-count="5" data-order-rank="5" data-demo-cat="3" data-demo-place="5">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-tuition-subsidy.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市幼兒學費補助系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">申請、審議與補助</span> <b class="text-nowrap" data-order-number>第 5 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市幼兒學費補助系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市幼兒學費補助系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市幼兒學費補助系統" data-order-move="1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="4" data-order-group="4" data-order-place="1" data-order-count="4" data-order-rank="1" data-demo-cat="4" data-demo-place="1">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-arts-competition.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市五項藝術比賽</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">競賽與獎項</span> <b class="text-nowrap" data-order-number>第 1 件</b><span class="dotLabel" data-order-note>首頁主打</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市五項藝術比賽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市五項藝術比賽" data-order-move="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市五項藝術比賽" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="10" data-order-group="4" data-order-place="2" data-order-count="4" data-order-rank="2" data-demo-cat="4" data-demo-place="2">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-mayor-award.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市畢業生市長獎資訊網</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">競賽與獎項</span> <b class="text-nowrap" data-order-number>第 2 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市畢業生市長獎資訊網"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市畢業生市長獎資訊網" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市畢業生市長獎資訊網" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="17" data-order-group="4" data-order-place="3" data-order-count="4" data-order-rank="3" data-demo-cat="4" data-demo-place="3">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-action-research-competition.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市教育專業創新及行動研究競賽管理系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">競賽與獎項</span> <b class="text-nowrap" data-order-number>第 3 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市教育專業創新及行動研究競賽管理系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市教育專業創新及行動研究競賽管理系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市教育專業創新及行動研究競賽管理系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="24" data-order-group="4" data-order-place="4" data-order-count="4" data-order-rank="4" data-demo-cat="4" data-demo-place="4">
+          <td class="tableRows-media" role="cell"><img src="../img/case/newtaipei-science-competition.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>新北區數理暨資訊學科能力競賽複賽報名系統</b><span class="tableRows-sub">新北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">競賽與獎項</span> <b class="text-nowrap" data-order-number>第 4 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：新北區數理暨資訊學科能力競賽複賽報名系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：新北區數理暨資訊學科能力競賽複賽報名系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：新北區數理暨資訊學科能力競賽複賽報名系統" data-order-move="1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="5" data-order-group="5" data-order-place="1" data-order-count="3" data-order-rank="1" data-demo-cat="5" data-demo-place="1">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-school-building-records.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市校舍履歷及工程採購管理系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">校務與設施管理</span> <b class="text-nowrap" data-order-number>第 1 件</b><span class="dotLabel" data-order-note>首頁主打</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市校舍履歷及工程採購管理系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市校舍履歷及工程採購管理系統" data-order-move="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市校舍履歷及工程採購管理系統" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="11" data-order-group="5" data-order-place="2" data-order-count="3" data-order-rank="2" data-demo-cat="5" data-demo-place="2">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-playground-management.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市校園遊戲場管理平台</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">校務與設施管理</span> <b class="text-nowrap" data-order-number>第 2 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市校園遊戲場管理平台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市校園遊戲場管理平台" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市校園遊戲場管理平台" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="18" data-order-group="5" data-order-place="3" data-order-count="3" data-order-rank="3" data-demo-cat="5" data-demo-place="3">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-preschool-survey.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市幼兒園線上問卷調查系統</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">校務與設施管理</span> <b class="text-nowrap" data-order-number>第 3 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市幼兒園線上問卷調查系統"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市幼兒園線上問卷調查系統" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市幼兒園線上問卷調查系統" data-order-move="1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="6" data-order-group="6" data-order-place="1" data-order-count="8" data-order-rank="1" data-demo-cat="6" data-demo-place="1">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-experimental-education-center.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市實驗教育創新發展中心網站</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">資訊與活動網站</span> <b class="text-nowrap" data-order-number>第 1 件</b><span class="dotLabel" data-order-note>首頁主打</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市實驗教育創新發展中心網站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市實驗教育創新發展中心網站" data-order-move="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市實驗教育創新發展中心網站" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="12" data-order-group="6" data-order-place="2" data-order-count="8" data-order-rank="2" data-demo-cat="6" data-demo-place="2">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-new-immigrant-education.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市新住民子女教育資源網</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">資訊與活動網站</span> <b class="text-nowrap" data-order-number>第 2 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市新住民子女教育資源網"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市新住民子女教育資源網" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市新住民子女教育資源網" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="19" data-order-group="6" data-order-place="3" data-order-count="8" data-order-rank="3" data-demo-cat="6" data-demo-place="3">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-elementary-teaching-improvement.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市國小教師精進教學網</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">資訊與活動網站</span> <b class="text-nowrap" data-order-number>第 3 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市國小教師精進教學網"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市國小教師精進教學網" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市國小教師精進教學網" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="25" data-order-group="6" data-order-place="4" data-order-count="8" data-order-rank="4" data-demo-cat="6" data-demo-place="4">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-teacher-training.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>臺北市教師在職研習網</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">資訊與活動網站</span> <b class="text-nowrap" data-order-number>第 4 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：臺北市教師在職研習網"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：臺北市教師在職研習網" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：臺北市教師在職研習網" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="30" data-order-group="6" data-order-place="5" data-order-count="8" data-order-rank="5" data-demo-cat="6" data-demo-place="5">
+          <td class="tableRows-media" role="cell"><img src="../img/case/taipei-lantern-festival-2023.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>2023 光源台北 台灣燈會在台北全國花燈競賽報名網站</b><span class="tableRows-sub">臺北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">資訊與活動網站</span> <b class="text-nowrap" data-order-number>第 5 件</b><span class="tableRows-sub" data-order-note>首頁會顯示</span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span><span class="tableRows-sub">報修選不到</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：2023 光源台北 台灣燈會在台北全國花燈競賽報名網站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：2023 光源台北 台灣燈會在台北全國花燈競賽報名網站" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：2023 光源台北 台灣燈會在台北全國花燈競賽報名網站" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="33" data-order-group="6" data-order-place="6" data-order-count="8" data-order-rank="6" data-demo-cat="6" data-demo-place="6">
+          <td class="tableRows-media" role="cell"><img src="../img/case/newtaipei-12year-education.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>新北市十二年國民基本教育資訊網</b><span class="tableRows-sub">新北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">資訊與活動網站</span> <b class="text-nowrap" data-order-number>第 6 件</b><span class="tableRows-sub" data-order-note hidden></span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：新北市十二年國民基本教育資訊網"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：新北市十二年國民基本教育資訊網" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：新北市十二年國民基本教育資訊網" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="35" data-order-group="6" data-order-place="7" data-order-count="8" data-order-rank="7" data-demo-cat="6" data-demo-place="7">
+          <td class="tableRows-media" role="cell"><img src="../img/case/newtaipei-secondary-education.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>新北市中等教育資源網</b><span class="tableRows-sub">新北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">資訊與活動網站</span> <b class="text-nowrap" data-order-number>第 7 件</b><span class="tableRows-sub" data-order-note hidden></span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：新北市中等教育資源網"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：新北市中等教育資源網" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：新北市中等教育資源網" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="37" data-order-group="6" data-order-place="8" data-order-count="8" data-order-rank="8" data-demo-cat="6" data-demo-place="8">
+          <td class="tableRows-media" role="cell"><img src="../img/case/newtaipei-education-expo-2020.webp" width="1200" height="600" loading="lazy" alt=""></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>2020 新北市高級中等學校教育博覽會線上版</b><span class="tableRows-sub">新北市政府教育局</span></th>
+          <td class="tableRows-text" role="cell"><span class="text-nowrap">資訊與活動網站</span> <b class="text-nowrap" data-order-number>第 8 件</b><span class="tableRows-sub" data-order-note hidden></span></td>
+          <td class="tableRows-note" role="cell" data-label="主要功能">沒填</td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">已發布</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="case-edit.html" title="編輯" aria-label="編輯：2020 新北市高級中等學校教育博覽會線上版"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：2020 新北市高級中等學校教育博覽會線上版" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：2020 新北市高級中等學校教育博覽會線上版" data-order-move="1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 查無資料 -->
+    <div class="boxEmpty align-items-center" data-demo-show="empty" hidden>
+      <p class="fs-5 fw-bold">沒有符合條件的案例</p>
+      <a class="btnCutCorner is-line" href="cases.html">
+        <span class="btnCutCorner-bg" aria-hidden="true"></span>
+        <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="btnCutCorner-text"><span data-text="清除條件">清除條件</span></span>
+      </a>
+    </div>
+
+    <!-- 分頁：只有一頁時不輸出 nav -->
+    <div class="pageNumbers">
+      <p role="status" data-demo-empty="共 0 件">第 1–10 件，共 41 件</p>
+      <nav aria-label="分頁" data-demo-hide="empty">
+        <ul>
+          <li><span>上一頁</span></li>
+          <li><a href="cases.html" aria-current="page" aria-label="第 1 頁">1</a></li>
+          <li><a href="cases.html?page=2" aria-label="第 2 頁">2</a></li>
+          <li><a href="cases.html?page=3" aria-label="第 3 頁">3</a></li>
+          <li><a href="cases.html?page=4" aria-label="第 4 頁">4</a></li>
+          <li><a href="cases.html?page=5" aria-label="第 5 頁">5</a></li>
+          <li><a href="cases.html?page=2">下一頁</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+</body>
+</html>

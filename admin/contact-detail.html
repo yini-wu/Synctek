@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聯絡 林志偉｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="contact">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：返回連結寫在最前面，桌機排到右邊、手機在標題上面 -->
+  <div class="titleBar has-back" data-top-after>
+    <a class="linkBack" href="contact.html">回聯絡我們列表</a>
+    <div class="titleBar-text">
+      <h1 class="titleBar-title">林志偉</h1>
+      <span class="statusMark is-progress" data-record-current>處理中</span>
+      <p><time datetime="2026-12-17T09:32">2026-12-17 09:32</time> 送出</p>
+    </div>
+  </div>
+
+  <div class="splitAside">
+    <!-- 左邊：客戶填的內容，只能看 -->
+    <div class="sheetPlain is-roomy">
+      <!-- 想談什麼 -->
+      <section aria-labelledby="topic-h">
+        <h2 class="titleRow is-sm" id="topic-h">想談什麼</h2>
+        <dl class="dataRows">
+          <div><dt>洽談類型</dt><dd>開發新系統</dd></div>
+          <div><dt>想談的內容</dt><dd>我們每年辦一次全市學生運動會，現在各校用 Excel 報名，承辦人再一份一份合併，常常漏掉選手或重複報名。想改成線上報名，學校可以自己修改名單，我們可以審查和匯出秩序冊。每年大約 200 所學校、4,000 位選手。</dd></div>
+          <!-- 希望上線：選填，沒填就整列不輸出 -->
+          <div data-demo-remove="wait"><dt>希望上線</dt><dd>明年 8 月底，9 月初開始報名</dd></div>
+          <!-- 附件：0～3 個，沒有就整列不輸出。清單加 text-wrap，不沿用 dd 保留換行的設定 -->
+          <div data-demo-remove="wait"><dt>附件</dt><dd><ul class="rowList text-wrap">
+            <li>
+              <a class="fileRow" href="../img/admin/demo-contact-flow.pdf" download="運動會報名流程說明.pdf">
+                <span class="fileRow-type">PDF</span>
+                <span class="fileRow-main">
+                  <span class="fileRow-name"><span class="sr-only">下載</span>運動會報名流程說明</span>
+                  <span class="fileRow-note">1.2 MB</span>
+                </span>
+                <span class="arrowCircle is-download" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M8 1h2v6h4.5L9 13 3.5 7H8zM2 15h14v2H2z" fill="currentColor"/></svg></span>
+              </a>
+            </li>
+            <li data-demo-remove="one">
+              <a class="fileRow" href="../img/admin/demo-contact-form.docx" download="目前使用的報名表.docx">
+                <span class="fileRow-type">DOCX</span>
+                <span class="fileRow-main">
+                  <span class="fileRow-name"><span class="sr-only">下載</span>目前使用的報名表</span>
+                  <span class="fileRow-note">86 KB</span>
+                </span>
+                <span class="arrowCircle is-download" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M8 1h2v6h4.5L9 13 3.5 7H8zM2 15h14v2H2z" fill="currentColor"/></svg></span>
+              </a>
+            </li>
+            <li data-demo-show="three" hidden>
+              <a class="fileRow" href="../img/admin/demo-contact-booklet.jpg" download="114學年度全市學生運動會秩序冊封面與各校選手名單版面範例_體育科修正版_final_v3.jpg">
+                <span class="fileRow-type">JPG</span>
+                <span class="fileRow-main">
+                  <span class="fileRow-name"><span class="sr-only">下載</span>114學年度全市學生運動會秩序冊封面與各校選手名單版面範例_體育科修正版_final_v3</span>
+                  <span class="fileRow-note">3.4 MB</span>
+                </span>
+                <span class="arrowCircle is-download" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M8 1h2v6h4.5L9 13 3.5 7H8zM2 15h14v2H2z" fill="currentColor"/></svg></span>
+              </a>
+            </li>
+          </ul></dd></div>
+        </dl>
+      </section>
+
+      <!-- 怎麼聯絡 -->
+      <section aria-labelledby="person-h">
+        <h2 class="titleRow is-sm" id="person-h">怎麼聯絡</h2>
+        <dl class="dataRows">
+          <div><dt>姓名</dt><dd>林志偉</dd></div>
+          <div><dt>單位名稱</dt><dd>示範市政府教育局體育科</dd></div>
+          <div><dt>聯絡電話</dt><dd><a class="linkText" href="tel:+886200000000,6208">(02)0000-0000</a> 分機 6208</dd></div>
+          <div><dt>電子信箱</dt><dd><a class="linkText" href="mailto:demo22@example.com">demo22@example.com</a></dd></div>
+        </dl>
+      </section>
+
+      <!-- 刪除：按了原地展開確認 -->
+      <div data-confirm>
+        <button class="btnText is-danger" type="button" data-confirm-open>刪除這筆聯絡</button>
+        <div class="boxDanger is-confirm" role="group" aria-labelledby="delete-t" aria-describedby="delete-d" data-confirm-box hidden>
+          <p><b id="delete-t">確定要刪除這筆聯絡嗎？</b><span id="delete-d">客戶填的內容、附件和處理紀錄會一起刪除，刪除後無法復原。</span></p>
+          <form class="boxDanger-actions" method="post" action="contact-detail.html">
+            <button class="btnCutCorner is-fill is-danger" type="submit">
+              <span class="btnCutCorner-bg" aria-hidden="true"></span>
+              <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="btnCutCorner-text"><span data-text="刪除這筆聯絡">刪除這筆聯絡</span></span>
+            </button>
+            <button class="btnText" type="button" data-confirm-cancel>取消</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 底部固定列：寬 1180 以下才出現 -->
+      <div class="barBottom">
+        <a class="btnCutCorner is-line" href="tel:+886200000000,6208">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="打電話">打電話</span></span>
+        </a>
+        <a class="btnCutCorner is-fill" href="#handle">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="處理這筆聯絡">處理這筆聯絡</span></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 右邊：動手處理 -->
+    <div class="splitAside-side">
+      <!-- 處理這筆聯絡 -->
+      <section class="panelBlue" id="handle" tabindex="-1" aria-labelledby="handle-h">
+        <h2 class="panelBlue-title titleRow is-sm is-white" id="handle-h">處理這筆聯絡</h2>
+        <form class="panelBlue-body" method="post" action="contact-detail.html" aria-labelledby="handle-h" autocomplete="off" novalidate data-record-form>
+          <fieldset class="field">
+            <legend class="fieldLabel">處理狀態</legend>
+            <div class="radioTileList is-stacked">
+            <label class="radioTile is-wait"><input type="radio" name="status" value="0"><span class="statusMark is-wait">待處理</span></label>
+            <label class="radioTile is-progress"><input type="radio" name="status" value="1" checked><span class="statusMark is-progress">處理中</span></label>
+            <label class="radioTile is-done"><input type="radio" name="status" value="2"><span class="statusMark is-done">已完成</span></label>
+            </div>
+          </fieldset>
+          <div class="field" data-record-by data-error-status="請先填處理人，再改狀態" data-error-note="請先填處理人，再儲存紀錄">
+            <label class="fieldLabel" for="by">處理人</label>
+            <div class="comboBox" data-combo>
+              <input class="inputBox" id="by" name="by" type="text" value="陳志明" role="combobox" placeholder="輸入名字，或選用過的名字" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="by-l" aria-required="true" aria-describedby="by-e">
+              <button type="button" class="comboBox-button" tabindex="-1" aria-label="打開用過的名字" title="打開用過的名字" data-combo-toggle></button>
+              <!-- 用過的名字：由後端輸出 -->
+              <ul class="comboBox-list" id="by-l" role="listbox" aria-label="用過的名字" data-combo-list hidden>
+                <li role="option">林怡君</li>
+                <li role="option">陳志明</li>
+              </ul>
+              <div role="status"><p class="comboBox-empty" data-combo-empty hidden>沒有用過這個名字，沒關係，會照您填的儲存。</p></div>
+            </div>
+            <p class="fieldError" id="by-e" data-error hidden></p>
+          </div>
+          <div class="field">
+            <label class="fieldLabel" for="note">處理紀錄 <span class="fieldLabel-note">選填</span></label>
+            <textarea class="inputBox" id="note" name="note" rows="4" placeholder="例如：已打電話，約下週二到局裡討論"></textarea>
+          </div>
+          <div class="panelBlue-actions">
+            <p class="boxDanger" role="alert" data-record-failed hidden><b>沒有儲存成功</b>您填的內容還在，請再試一次。</p>
+            <div class="submitRow">
+              <button class="btnCutCorner is-fill" type="submit">
+                <span class="btnCutCorner-bg" aria-hidden="true"></span>
+                <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="btnCutCorner-text"><span data-text="儲存">儲存</span></span>
+              </button>
+              <p class="mb-0" role="status" data-record-message></p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- 過去的紀錄：新的在最上面；還沒有紀錄時整塊加 hidden，第一次儲存後才出現 -->
+      <section class="recordList" aria-labelledby="record-h" data-record-area>
+        <h2 class="titleRow is-sm" id="record-h">過去的紀錄</h2>
+        <ol>
+          <li>
+            <p class="recordList-head"><time datetime="2026-12-17T10:20" data-record="time">2026-12-17 10:20</time><b data-record="by">陳志明</b></p>
+            <p data-record="status">狀態改成「處理中」</p>
+            <p data-record="text">打電話給林先生，約 12 月 22 日下午 2 點到教育局討論。</p>
+          </li>
+        </ol>
+        <template>
+          <li>
+            <p class="recordList-head"><time datetime="" data-record="time"></time><b data-record="by"></b></p>
+            <p data-record="status"></p>
+            <p data-record="text"></p>
+          </li>
+        </template>
+      </section>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+
+<!-- 登入逾時：填到一半按儲存才會出現 -->
+<div class="modal fade" id="sessionModal" tabindex="-1" aria-labelledby="session-h" aria-describedby="session-d" aria-hidden="true" data-bs-backdrop="static" data-session-modal>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <h2 class="titleRow is-sm" id="session-h">登入已逾時，您填的內容還在</h2>
+        <p class="mt-2 mb-4" id="session-d">請在新的分頁重新登入，再回到這裡按一次儲存。</p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a class="btnCutCorner is-fill" href="login.html" target="_blank" rel="noopener" data-session-login>
+            <span class="btnCutCorner-bg" aria-hidden="true"></span>
+            <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="btnCutCorner-text"><span data-text="重新登入">重新登入</span></span><span class="sr-only">（另開新視窗）</span>
+          </a>
+          <button class="btnText" type="button" data-bs-dismiss="modal">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

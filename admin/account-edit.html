@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>編輯帳號｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="accounts">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：返回連結寫在最前面，桌機排到右邊、手機在標題上面。
+       新增：標題「新增帳號」、狀態「還沒儲存」（is-draft）。自己的帳號：標題「編輯我的帳號」，並輸出「目前登入」 -->
+  <div class="titleBar has-back" data-top-after>
+    <a class="linkBack" href="accounts.html">回帳號列表</a>
+    <div class="titleBar-text">
+      <h1 class="titleBar-title" data-edit-title>編輯帳號</h1>
+      <span class="statusMark is-done" data-edit-mark>使用中</span>
+      <span class="tagRound" data-account-self hidden>目前登入</span>
+    </div>
+  </div>
+
+  <!-- 左邊的欄位用 form="editForm" 連到右邊的表單。帳號只能停用，沒有刪除 -->
+  <div class="splitAside is-sticky">
+    <!-- 左邊：基本資料、密碼 -->
+    <div class="splitAside-main">
+      <!-- 基本資料 -->
+      <section class="sheetPlain is-roomy" aria-labelledby="basic-h">
+        <div>
+          <h2 class="titleRow is-sm" id="basic-h">基本資料</h2>
+          <p class="fieldHint">登入和收通知信用的資料</p>
+        </div>
+        <div class="fieldGrid">
+          <div class="field is-wide" data-field="name" data-required="請填寫姓名">
+            <label class="fieldLabel" for="name">姓名</label>
+            <p class="fieldHint" id="name-h">登入後，右上角的「你好」前面會顯示這個名字。</p>
+            <input class="inputBox is-title" id="name" name="name" type="text" value="示範同仁一" form="editForm" required aria-describedby="name-h name-e" placeholder="例如：王小明" autocomplete="off">
+            <p class="fieldError" id="name-e" data-error hidden></p>
+          </div>
+          <div class="field is-wide" data-field="account" data-required="請填寫帳號" data-pattern="\s*[\w.\-]{4,}\s*" data-pattern-error="帳號要 4 個字以上，只能用英文、數字和 . _ -">
+            <label class="fieldLabel" for="account">帳號</label>
+            <p class="fieldHint" id="account-h">登入時輸入的名稱，4 個字以上，只能用英文、數字和 . _ -</p>
+            <input class="inputBox" id="account" name="account" type="text" value="demo01" form="editForm" required aria-describedby="account-h account-e" placeholder="例如：demo01" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+            <p class="fieldError" id="account-e" data-error hidden></p>
+          </div>
+          <div class="field is-wide" data-field="email" data-required="請填寫信箱" data-pattern="\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*" data-pattern-error="信箱看起來不完整，請再檢查一次">
+            <label class="fieldLabel" for="email">信箱</label>
+            <p class="fieldHint" id="email-h">報修和聯絡的通知信會寄到這裡。</p>
+            <input class="inputBox" id="email" name="email" type="email" value="demo01@example.com" form="editForm" required aria-describedby="email-h email-e" placeholder="例如：name@example.com" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <p class="fieldError" id="email-e" data-error hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 密碼：編輯時先只有一顆按鈕，按了才出現欄位；新增時直接打開（js/modules/password-fold.js） -->
+      <section class="sheetPlain is-roomy" aria-labelledby="password-t" data-password>
+        <div>
+          <h2 class="titleRow is-sm" id="password-t">密碼</h2>
+          <p class="fieldHint" data-password-next="忘記密碼時，在這裡幫對方換一組新的" data-account-text="note">忘記密碼時，在這裡幫對方換一組新的</p>
+        </div>
+        <!-- 自己的帳號：按鈕寫「修改密碼」、取消寫「取消修改」 -->
+        <div data-password-open>
+          <button class="btnCutCorner is-line" type="button">
+            <span class="btnCutCorner-bg" aria-hidden="true"></span>
+            <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="btnCutCorner-text"><span data-text="重設密碼">重設密碼</span></span>
+          </button>
+        </div>
+        <div class="fieldGrid" data-password-fields hidden>
+          <!-- 目前的密碼、再輸入一次：只有自己的帳號才輸出，並拿掉 hidden -->
+          <div class="field is-wide" data-field="currentPassword" data-required="請輸入目前的密碼" data-account-self hidden>
+            <label class="fieldLabel" for="currentPassword">目前的密碼</label>
+            <p class="fieldHint" id="currentPassword-h">忘記的話，請其他同事在帳號管理幫您重設。</p>
+            <input class="inputBox" id="currentPassword" name="currentPassword" type="password" form="editForm" required disabled aria-describedby="currentPassword-h currentPassword-e" placeholder="請輸入目前的密碼" autocomplete="current-password">
+            <p class="fieldError" id="currentPassword-e" data-error hidden></p>
+          </div>
+          <!-- 新增時標籤寫「密碼」、漏填寫「請設定密碼」；自己的帳號加 data-differ -->
+          <div class="field is-wide" data-field="password" data-required="請輸入新密碼" data-pattern="(?=.*[A-Za-z])(?=.*\d).{12,}" data-pattern-error="密碼要 12 個字以上，而且要有英文和數字" data-differ-error="新密碼跟目前的一樣，請換一組">
+            <label class="fieldLabel" for="password" data-password-next="新密碼" data-account-text="label">新密碼</label>
+            <p class="fieldHint" id="password-h">至少 12 個字，要有英文和數字。</p>
+            <input class="inputBox" id="password" name="password" type="password" form="editForm" required disabled aria-describedby="password-h password-e" placeholder="至少 12 個字，要有英文和數字" autocomplete="new-password">
+            <p class="fieldError" id="password-e" data-error hidden></p>
+          </div>
+          <div class="field is-wide" data-field="passwordAgain" data-required="請再輸入一次新密碼" data-same="password" data-same-error="兩次輸入的新密碼不一樣，請再檢查一次" data-account-self hidden>
+            <label class="fieldLabel" for="passwordAgain">再輸入一次新密碼</label>
+            <input class="inputBox" id="passwordAgain" name="passwordAgain" type="password" form="editForm" required disabled aria-describedby="passwordAgain-e" placeholder="請再輸入一次新密碼" autocomplete="new-password">
+            <p class="fieldError" id="passwordAgain-e" data-error hidden></p>
+          </div>
+          <div class="field is-wide d-flex flex-wrap align-items-center justify-content-between">
+            <label class="checkRow"><input type="checkbox" data-show-password="currentPassword password passwordAgain">顯示密碼</label>
+            <button class="btnText m-0" type="button" data-password-cancel>取消重設</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 底部固定列：寬 1180 以下才出現 -->
+      <div class="barBottom align-items-center">
+        <span class="statusMark is-done" data-edit-mark>使用中</span>
+        <a class="btnCutCorner is-fill" href="#publish">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="前往儲存">前往儲存</span></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 右邊：帳號狀態、通知信與儲存，跟著捲動停在畫面上 -->
+    <div class="splitAside-side">
+      <section class="panelBlue" id="publish" tabindex="-1" aria-labelledby="publish-h">
+        <h2 class="panelBlue-title titleRow is-sm is-white" id="publish-h">帳號狀態</h2>
+        <form class="panelBlue-body" id="editForm" method="post" action="account-edit.html" aria-labelledby="publish-h" autocomplete="off" novalidate
+              data-edit-form data-edit-status="0" data-edit-heading="編輯帳號" data-status-list="is-done 使用中,is-off 已停用" data-demo-account>
+          <!-- 自己的帳號：開關保持打開，加 aria-disabled="true"，說明換成 data-locked 的文字 -->
+          <div class="field">
+            <label class="switchRow">使用中<input type="checkbox" role="switch" name="active" value="1" checked aria-describedby="active-h" data-switch="active-h"></label>
+            <p class="fieldHint" id="active-h" aria-live="polite" data-on="可以登入後台" data-off="儲存後就不能登入，也不會再收到通知信。以前的處理紀錄會留著" data-locked="您正在用這個帳號，所以不能停用。需要停用時，請其他同事幫忙">可以登入後台</p>
+          </div>
+          <!-- 收通知信 -->
+          <div class="field panelBlue-group" role="group" aria-labelledby="notify-l">
+            <p class="fieldLabel" id="notify-l">收通知信</p>
+            <label class="switchRow fw-normal">線上報修<input type="checkbox" role="switch" name="notify" value="repair" checked></label>
+            <label class="switchRow fw-normal m-0">聯絡我們<input type="checkbox" role="switch" name="notify" value="contact"></label>
+          </div>
+          <div class="panelBlue-actions">
+            <p class="boxDanger" role="alert" data-edit-wrong hidden><b>還有地方需要補上</b>請看紅字的說明。</p>
+            <p class="boxDanger" role="alert" data-edit-failed hidden><b>沒有儲存成功</b>您填的內容還在，請再試一次。</p>
+            <div class="actionGrid">
+              <button class="btnCutCorner is-fill" type="submit" name="action" value="save">
+                <span class="btnCutCorner-bg" aria-hidden="true"></span>
+                <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="btnCutCorner-text"><span data-text="儲存">儲存</span></span>
+              </button>
+            </div>
+            <p class="mt-3 mb-0" role="status" data-edit-message></p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+
+<!-- 登入逾時：填到一半按儲存才會出現 -->
+<div class="modal fade" id="sessionModal" tabindex="-1" aria-labelledby="session-h" aria-describedby="session-d" aria-hidden="true" data-bs-backdrop="static" data-session-modal>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <h2 class="titleRow is-sm" id="session-h">登入已逾時，您填的內容還在</h2>
+        <p class="mt-2 mb-4" id="session-d">請在新的分頁重新登入，再回到這裡按一次剛才的按鈕。</p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a class="btnCutCorner is-fill" href="login.html" target="_blank" rel="noopener" data-session-login>
+            <span class="btnCutCorner-bg" aria-hidden="true"></span>
+            <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="btnCutCorner-text"><span data-text="重新登入">重新登入</span></span><span class="sr-only">（另開新視窗）</span>
+          </a>
+          <button class="btnText" type="button" data-bs-dismiss="modal">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

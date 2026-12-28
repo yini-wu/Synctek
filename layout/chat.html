@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>共用區塊：AI 聊天「問問辛太」</title>
+</head>
+<body>
+<!-- AI 聊天：收合按鈕 -->
+<button type="button" class="chatDock" aria-label="問問辛太，AI 聊天" aria-expanded="false" aria-controls="chatPanel" data-chat-toggle>
+  <svg class="chatDock-doll" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><clipPath id="chatDockClip"><path d="M-10 -40H110V54H92A42 42 0 0 1 8 54H-10Z"/></clipPath></defs>
+    <circle class="chatDock-disc" cx="50" cy="54" r="43"/>
+    <g clip-path="url(#chatDockClip)"><g class="chatDock-rise">
+      <g class="chatDock-edge"><g class="chatDock-arm"><path d="M60 57Q77 53 84 31"/></g><circle cx="50" cy="29" r="17"/></g>
+      <g class="chatDock-arm"><path class="is-limb" d="M60 57Q77 53 84 31"/></g>
+      <path class="is-limb" d="M41 57Q30 70 27 92"/>
+      <path class="is-body" d="M38 53Q50 46 62 53L74 124H26Z"/>
+      <circle class="is-body" cx="50" cy="29" r="15"/>
+      <path class="is-gear" d="M33.5 29a16.5 16.5 0 0 1 33 0M66 33q0 9-9 9"/>
+      <path class="is-gear is-ear" d="M33.5 26v7M66.5 26v7"/>
+    </g></g>
+  </svg>
+  <svg class="chatDock-close" viewBox="0 0 100 100" aria-hidden="true"><circle class="chatDock-disc" cx="50" cy="50" r="46"/><path d="M32 42L50 60L68 42"/></svg>
+  <span class="chatDock-new" aria-hidden="true"></span>
+</button>
+<span class="chatDock-tip" aria-hidden="true" data-chat-tip data-greeting="有問題可以問我">問問辛太</span>
+
+<!-- AI 聊天：視窗 -->
+<dialog class="chatPanel" id="chatPanel" aria-label="問問辛太，AI 聊天" data-chat>
+  <svg class="chatPanel-doll" viewBox="0 0 100 100" aria-hidden="true">
+    <g class="is-edge"><g class="chatPanel-arm"><path d="M60 57Q77 53 84 31"/></g><path d="M41 57Q30 70 27 100"/></g>
+    <path class="is-edge-body" d="M38 53Q50 46 62 53L72 110H28Z"/>
+    <circle class="is-edge-head" cx="50" cy="29" r="22"/>
+    <g class="chatPanel-arm"><path class="is-limb" d="M60 57Q77 53 84 31"/></g>
+    <path class="is-limb" d="M41 57Q30 70 27 100"/>
+    <path class="is-body" d="M38 53Q50 46 62 53L72 110H28Z"/>
+    <circle class="is-body" cx="50" cy="29" r="15"/>
+    <path class="is-gear" d="M33.5 29a16.5 16.5 0 0 1 33 0M66 33q0 9-9 9"/>
+    <path class="is-gear is-ear" d="M33.5 26v7M66.5 26v7"/>
+  </svg>
+
+  <div class="chatPanel-paper">
+    <!-- 標題列 -->
+    <div class="chatPanel-head">
+      <div class="chatPanel-heading">
+        <h2 class="chatPanel-title">問問辛太<span class="titleDot" aria-hidden="true"></span></h2>
+        <p>AI 助理，依這個網站的內容回答</p>
+      </div>
+      <button type="button" class="chatPanel-tool" aria-label="重新開始對話" title="重新開始對話" data-chat-reset hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+      <button type="button" class="chatPanel-tool" aria-label="收起聊天" title="收起聊天" data-chat-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div>
+
+    <!-- 對話內容：招呼與三個常見問題寫在這裡，其他訊息由 js/modules/chat.js 用下面的 template 加進來 -->
+    <div class="chatPanel-log" role="log" aria-live="polite" aria-label="對話內容" tabindex="0" data-chat-log>
+      <div class="chatMessage"><p class="chatBubble"><span class="sr-only">AI 說：</span><span class="chatBubble-text">您好，我是辛太的 AI 助理。想找案例、了解怎麼合作，或系統遇到問題，都可以直接問我。</span></p></div>
+      <div class="chatMessage" data-chat-starters>
+        <button type="button" class="chatLink" data-chat-ask>有做過幼兒園招生系統嗎？</button>
+        <button type="button" class="chatLink" data-chat-ask>想做一個新系統，要怎麼開始？</button>
+        <button type="button" class="chatLink" data-chat-ask>系統打不開，怎麼辦？</button>
+      </div>
+    </div>
+
+    <!-- 語音輸入 -->
+    <div class="chatVoice" data-chat-voice hidden>
+      <p class="chatVoice-state" id="chatVoiceState"><span class="chatVoice-wave" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>正在聽，請說</p>
+      <p class="chatVoice-heard" data-chat-heard>…</p>
+      <div class="chatVoice-actions">
+        <button type="button" class="chatButton is-line" data-chat-voice-cancel>取消</button>
+        <button type="button" class="chatButton is-fill" aria-describedby="chatVoiceState" data-chat-voice-done>說完了</button>
+      </div>
+    </div>
+
+    <!-- 輸入列 -->
+    <div class="chatPanel-foot" data-chat-foot>
+      <p class="chatPanel-hint" role="status" data-chat-hint></p>
+      <form class="chatInput" data-chat-form>
+        <textarea rows="1" aria-label="輸入想問的事" placeholder="輸入想問的事" data-chat-input></textarea>
+        <button type="button" class="chatInput-button" aria-label="用說的輸入" title="用說的輸入" data-chat-voice-start><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+        <button type="submit" class="chatInput-button is-fill" aria-label="送出" title="送出"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+      <p class="chatPanel-note">AI 可能會答錯，重要的事請再跟我們確認。請不要輸入密碼或學生的個人資料。<a class="linkText" href="privacy.html">隱私權政策</a></p>
+    </div>
+  </div>
+
+  <!-- 訊息樣板 -->
+  <template data-chat-template="ai"><div class="chatMessage"><p class="chatBubble"><span class="sr-only">AI 說：</span><span class="chatBubble-text" data-text></span></p></div></template>
+  <template data-chat-template="me"><div class="chatMessage is-me"><p class="chatBubble is-me"><span class="sr-only">您說：</span><span class="chatBubble-text" data-text></span></p></div></template>
+  <template data-chat-template="waiting"><div class="chatMessage"><p class="chatWaiting"><span class="sr-only">正在回覆</span><i></i><i></i><i></i></p></div></template>
+  <template data-chat-template="link"><a class="chatLink" data-text></a></template>
+  <template data-chat-template="failed"><p class="chatFailed">沒有送出<button type="button" data-chat-retry>再送一次</button></p></template>
+  <template data-chat-template="card">
+    <div class="chatCard">
+      <h3 class="chatCard-title">先幫您整理好了</h3>
+      <dl>
+        <div><dt>系統名稱</dt><dd data-card="sys"></dd></div>
+        <div><dt>問題類型</dt><dd data-card="kind"></dd></div>
+        <div><dt>問題描述</dt><dd data-card="desc"></dd></div>
+      </dl>
+      <a class="chatButton is-fill" href="repair.html" data-chat-repair>帶到線上報修確認</a>
+      <p class="chatCard-note">還沒有送出。到表單可以修改，再補上聯絡方式。</p>
+    </div>
+  </template>
+</dialog>
+</body>
+</html>

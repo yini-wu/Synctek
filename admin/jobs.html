@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>職缺｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="jobs">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：頁籤用左右鍵切換，按 Tab 進到下方內容；件數由後端計算 -->
+  <div class="titleBar" data-top-after>
+    <h1 class="titleBar-title">職缺<span class="titleDot" aria-hidden="true"></span></h1>
+    <ul class="tabsPaper" role="tablist" aria-label="招募狀態" data-tabs data-tabs-param="status" data-tabs-load>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tabAll" aria-controls="listPanel" aria-selected="true" data-tab="">全部<b><span data-tab-count>4</span><span class="sr-only"> 個</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab0" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="0">招募中<b><span data-tab-count>3</span><span class="sr-only"> 個</span></b></button></li>
+      <li role="presentation"><button class="tabPaper" type="button" role="tab" id="tab1" aria-controls="listPanel" aria-selected="false" tabindex="-1" data-tab="1">已關閉<b><span data-tab-count>1</span><span class="sr-only"> 個</span></b></button></li>
+    </ul>
+  </div>
+
+  <!-- 職缺列表：不分頁；招募中的排前面，順序就是前台的順序，已關閉的排最後 -->
+  <div class="sheetPlain is-wide" id="listPanel" role="tabpanel" aria-labelledby="tabAll" data-demo-jobs>
+    <h2 class="sr-only" id="list-h">職缺列表</h2>
+
+    <!-- 還可以開幾個、移動的結果、新增；左邊那句依招募中的個數輸出 -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 mb-md-0">
+      <div class="d-flex flex-wrap column-gap-4 row-gap-1">
+        <p class="m-0 fw-bold" data-demo-cap>招募中已滿 3 個，要開新的請先關閉一個</p>
+        <p class="m-0" role="status" data-order-message></p>
+      </div>
+      <a class="btnCutCorner is-fill is-sm has-icon flex-grow-1 flex-md-grow-0" href="job-edit.html?state=new" data-demo-new>
+        <span class="btnCutCorner-bg" aria-hidden="true"></span>
+        <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="btnCutCorner-text"><span data-text="新增職缺">新增職缺</span></span>
+      </a>
+    </div>
+
+    <!-- 表格：招募中的 <tr> 才有 data-order-* 與上移、下移，說明在 js/modules/row-order.js 開頭 -->
+    <table class="tableRows has-order" role="table" data-order data-order-unit="個">
+      <caption class="sr-only">職缺列表</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">前台順序</th><th role="columnheader" scope="col">職缺名稱／一句話說明</th><th role="columnheader" scope="col">工作性質／薪資</th><th role="columnheader" scope="col">狀態</th><th role="columnheader" scope="col">操作</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row" data-order-id="1" data-order-place="1" data-order-count="3" data-order-rank="1">
+          <td class="tableRows-order" role="cell"><b data-order-number>第 1 個</b></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>網頁前端工程師</b><span class="tableRows-sub">從畫面設計做到切版，讓第一次用的人也看得懂。</span></th>
+          <td class="tableRows-text" role="cell">全職<span class="tableRows-sub">面議，經常性薪資 4 萬元以上</span></td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">招募中</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="job-edit.html" title="編輯" aria-label="編輯：網頁前端工程師"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：網頁前端工程師" data-order-move="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：網頁前端工程師" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="2" data-order-place="2" data-order-count="3" data-order-rank="2">
+          <td class="tableRows-order" role="cell"><b data-order-number>第 2 個</b></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>.NET 工程師</b><span class="tableRows-sub">前台畫面到後端資料，一個功能從頭做到尾。</span></th>
+          <td class="tableRows-text" role="cell">全職<span class="tableRows-sub">面議，經常性薪資 4 萬元以上</span></td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">招募中</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="job-edit.html" title="編輯" aria-label="編輯：.NET 工程師"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：.NET 工程師" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：.NET 工程師" data-order-move="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row" data-order-id="3" data-order-place="3" data-order-count="3" data-order-rank="3">
+          <td class="tableRows-order" role="cell"><b data-order-number>第 3 個</b></td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>專案經理</b><span class="tableRows-sub">跟承辦人把流程談清楚，再帶著團隊準時上線。</span></th>
+          <td class="tableRows-text" role="cell">全職<span class="tableRows-sub">面議，經常性薪資 4 萬元以上</span></td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-done">招募中</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="job-edit.html" title="編輯" aria-label="編輯：專案經理"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a><span class="tableRows-move">
+            <button class="btnText" type="button" aria-label="上移：專案經理" data-order-move="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上移</button>
+            <button class="btnText" type="button" aria-label="下移：專案經理" data-order-move="1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下移</button>
+          </span></td>
+        </tr>
+        <tr role="row">
+          <td class="tableRows-order" role="cell">前台不顯示</td>
+          <th class="tableRows-title" role="rowheader" scope="row"><b>示範職缺</b><span class="tableRows-sub">示範文字：關閉的職缺內容會留著，要用時再打開。</span></th>
+          <td class="tableRows-text" role="cell">全職<span class="tableRows-sub">面議，經常性薪資 4 萬元以上</span></td>
+          <td class="tableRows-status" role="cell"><span class="statusMark is-off">已關閉</span></td>
+          <td class="tableRows-action" role="cell"><a class="btnIcon" href="job-edit.html?state=full" title="編輯" aria-label="編輯：示範職缺"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19zM14 6.5l3.5 3.5"/></svg></a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 沒有資料：有資料時不輸出 -->
+    <div class="boxEmpty align-items-center" hidden>
+      <p class="fs-5 fw-bold">還沒有職缺</p>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+</body>
+</html>

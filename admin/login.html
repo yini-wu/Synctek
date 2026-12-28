@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登入｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid is-center">
+<a class="skipLink" href="#goCenter" data-go-main title="進入主要內容區">跳到主要內容</a>
+
+<!-- 登入卡片：看各狀態用 ?state=wrong、locked、timeout -->
+<main class="sheetPlain is-narrow" id="goCenter" tabindex="-1">
+
+  <!-- Logo 與標題 -->
+  <a class="guideBrick" id="AU" href="#AU" accesskey="U" tabindex="-1" data-guide title="上方功能區（快速鍵 Alt＋U）" aria-label="上方功能區">:::</a>
+  <div class="sheetPlain-head">
+    <img src="../img/logo/logo.png" width="453" height="111" alt="辛太科技">
+    <h1>後台管理<span class="titleDot" aria-hidden="true"></span></h1>
+  </div>
+
+  <!-- 提示：正式站只輸出符合的那一塊，並拿掉 hidden 與 data-demo-show -->
+  <p class="sheetPlain-notice boxDanger" id="login-wrong" role="alert" data-demo-show="wrong" hidden><b>帳號或密碼不正確</b>請再試一次，還可以試 3 次。</p>
+  <p class="sheetPlain-notice boxDanger" role="alert" data-demo-show="locked" hidden><b>已經輸入錯誤 5 次，暫時不能登入</b>請在 15 分鐘後再試，或請同事幫您重設密碼。</p>
+  <div class="sheetPlain-notice noteBar" role="status" data-demo-show="timeout" hidden><p>太久沒有操作，請重新登入。</p></div>
+
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+  <!-- 登入表單 -->
+  <form method="post" novalidate data-check>
+    <div class="field" data-field data-required="請輸入帳號">
+      <label class="fieldLabel" for="account">帳號</label>
+      <input class="inputBox" id="account" name="account" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="請輸入帳號" required aria-describedby="account-e" data-demo-disable="locked">
+      <p class="fieldError" id="account-e" data-error hidden></p>
+    </div>
+    <div class="field" data-field data-required="請輸入密碼">
+      <label class="fieldLabel" for="password">密碼</label>
+      <input class="inputBox" id="password" name="password" type="password" autocomplete="current-password" enterkeyhint="go" placeholder="請輸入密碼" required aria-describedby="password-e" data-demo-disable="locked">
+      <p class="fieldError" id="password-e" data-error hidden></p>
+      <label class="checkRow is-corner"><input type="checkbox" data-show-password="password" data-demo-disable="locked">顯示密碼</label>
+    </div>
+    <button class="btnCutCorner is-fill w-100" type="submit" data-demo-disable="locked">
+      <span class="btnCutCorner-bg" aria-hidden="true"></span>
+      <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="btnCutCorner-text"><span data-text="登入">登入</span></span>
+    </button>
+  </form>
+
+  <!-- 忘記密碼 -->
+  <p class="sheetPlain-foot"><b>忘記密碼？</b>請其他同事登入後，到「帳號管理」幫您重設。</p>
+</main>
+
+<!-- 回前台 -->
+<footer>  <a class="guideBrick" id="AZ" href="#AZ" accesskey="Z" tabindex="-1" data-guide title="下方功能區（快速鍵 Alt＋Z）" aria-label="下方功能區">:::</a>
+<a class="linkText fw-bold d-inline-block py-2" href="../index.html">回官網首頁</a></footer>
+</body>
+</html>

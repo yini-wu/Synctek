@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>補答案｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="chat">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：返回連結寫在最前面，桌機排到右邊、手機在標題上面。
+       三種用途共用這一份：
+       補答案　標題「補答案」、返回「回待補答案」、藍色標題「寫下答案」；輸出「這題不用補」
+       修正回答　標題「修正回答」、返回「回這則對話」、藍色標題「寫下正確的答案」；「這題不用補」與刪除都加 hidden
+       編輯答案　標題「編輯答案」、返回「回已補答案」、藍色標題「修改答案」；輸出刪除，「這題不用補」加 hidden -->
+  <div class="titleBar has-back" data-top-after>
+    <a class="linkBack" href="chat.html">回待補答案</a>
+    <div class="titleBar-text">
+      <h1 class="titleBar-title"><span data-edit-title>補答案</span><span class="titleDot" aria-hidden="true"></span></h1>
+    </div>
+  </div>
+
+  <div class="splitAside">
+    <!-- 左邊：客戶怎麼問、AI 怎麼回答，只能看 -->
+    <div class="sheetPlain is-roomy">
+      <!-- 客戶怎麼問：對話刪除（含滿 90 天）後，那一句不輸出；全部都沒有時改輸出下面那一句 -->
+      <section aria-labelledby="ask-h">
+        <h2 class="titleRow is-sm" id="ask-h">客戶怎麼問</h2>
+        <ul class="listLined" data-demo-asks>
+          <li>
+            <p><span data-demo-ask>想把紙本的午餐補助申請改成線上，大概要多少錢？</span><time class="listLined-note" datetime="2026-12-21T10:42">2026-12-21 10:42</time></p>
+            <a class="btnText text-decoration-none" href="chat-detail.html?id=1" aria-label="查看對話：想把紙本的午餐補助申請改成線上，大概要多少錢？"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>查看對話</a>
+          </li>
+          <li>
+            <p><span data-demo-ask>鑑定的系統大概多少錢可以做？</span><time class="listLined-note" datetime="2026-12-14T10:20">2026-12-14 10:20</time></p>
+            <a class="btnText text-decoration-none" href="chat-detail.html?id=12" aria-label="查看對話：鑑定的系統大概多少錢可以做？"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>查看對話</a>
+          </li>
+          <li>
+            <p><span data-demo-ask>有沒有報價單可以參考？</span><time class="listLined-note" datetime="2026-12-08T15:47">2026-12-08 15:47</time></p>
+            <a class="btnText text-decoration-none" href="chat-detail.html?id=17" aria-label="查看對話：有沒有報價單可以參考？"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>查看對話</a>
+          </li>
+        </ul>
+        <p class="fieldHint" data-demo-gone hidden>原本的對話已經刪除</p>
+      </section>
+
+      <!-- AI 怎麼回答：編輯答案時標題寫 data-edit-next 的文字；對話都刪除後整塊不輸出 -->
+      <section aria-labelledby="reply-h" data-demo-reply>
+        <h2 class="titleRow is-sm" id="reply-h" data-edit-next="還沒補之前，AI 怎麼回答">AI 當時怎麼回答</h2>
+        <div class="foldRow-talk m-0">
+          <div class="chatMessage"><p class="chatBubble">費用要看功能和規模，網站上沒有寫價格，我不想隨便回答您。可以填聯絡表單，請同事跟您討論。</p></div>
+        </div>
+      </section>
+
+      <!-- 寫之前先看 -->
+      <section aria-labelledby="tip-h">
+        <h2 class="titleRow is-sm" id="tip-h">寫之前先看</h2>
+        <ul class="listMark">
+          <li>存檔後，客戶問到就會看到這個答案。</li>
+          <li>不要寫客戶的姓名、電話或個別案件的內容。</li>
+          <li>價格和時程還不能公開的話，寫請客戶聯絡我們就好。</li>
+        </ul>
+      </section>
+
+      <!-- 「這題會回到待補答案」：從修正回答來的不輸出 -->
+      <!-- 刪除：按了原地展開確認 -->
+      <div data-confirm data-edit-delete hidden>
+        <button class="btnText is-danger" type="button" data-confirm-open>刪除這個答案</button>
+        <div class="boxDanger is-confirm" role="group" aria-labelledby="delete-t" aria-describedby="delete-d" data-confirm-box hidden>
+          <p><b id="delete-t">確定要刪除這個答案嗎？</b><span id="delete-d">刪除後 AI 就不會再用，也無法復原。<span data-demo-back-note>這題會回到待補答案。</span></span></p>
+          <form class="boxDanger-actions" method="post" action="chat-answer.html">
+            <button class="btnCutCorner is-fill is-danger" type="submit">
+              <span class="btnCutCorner-bg" aria-hidden="true"></span>
+              <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="btnCutCorner-text"><span data-text="刪除這個答案">刪除這個答案</span></span>
+            </button>
+            <button class="btnText" type="button" data-confirm-cancel>取消</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 底部固定列：寬 1180 以下才出現 -->
+      <div class="barBottom">
+        <a class="btnCutCorner is-fill" href="#answer">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="寫下答案">寫下答案</span></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 右邊：寫下答案 -->
+    <div class="splitAside-side">
+      <section class="panelBlue" id="answer" tabindex="-1" aria-labelledby="answer-h">
+        <h2 class="panelBlue-title titleRow is-sm is-white" id="answer-h" data-edit-next="修改答案">寫下答案</h2>
+        <form class="panelBlue-body" id="editForm" method="post" action="chat-answer.html" aria-labelledby="answer-h" autocomplete="off" novalidate
+              data-edit-form data-edit-status="" data-edit-heading="編輯答案" data-status-list="is-done 已補答案" data-demo-answer>
+          <div class="field" data-field="ask" data-required="請填寫問題">
+            <label class="fieldLabel" for="ask">問題</label>
+            <input class="inputBox" id="ask" name="ask" type="text" value="做一個系統大概要多少錢？" required aria-describedby="ask-e" placeholder="例如：可以先看系統展示嗎？">
+            <p class="fieldError" id="ask-e" data-error hidden></p>
+          </div>
+          <div class="field" data-field="answer" data-required="請填寫答案">
+            <label class="fieldLabel" for="reply">答案</label>
+            <p class="fieldHint" id="reply-d">AI 會照這個意思回答，用字可能不同。</p>
+            <textarea class="inputBox" id="reply" name="answer" rows="7" required aria-describedby="reply-d reply-e" placeholder="像平常回客戶那樣寫就好"></textarea>
+            <p class="fieldError" id="reply-e" data-error hidden></p>
+          </div>
+          <div class="field">
+            <label class="fieldLabel" for="link">回答下面附上連結 <span class="fieldLabel-note">選填</span></label>
+            <span class="selectBox is-large">
+              <select id="link" name="link">
+                <option value="">不附連結</option>
+                <option value="contact">聯絡我們</option>
+                <option value="repair">線上報修</option>
+                <option value="cases">成功案例</option>
+                <option value="news">最新消息</option>
+                <option value="join">加入我們</option>
+              </select>
+            </span>
+          </div>
+          <div class="field" data-field="by" data-required="請填寫人名，之後才知道要問誰">
+            <label class="fieldLabel" for="by">填寫人</label>
+            <div class="comboBox" data-combo>
+              <input class="inputBox" id="by" name="by" type="text" role="combobox" placeholder="輸入名字，或選用過的名字" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="by-l" required aria-describedby="by-e">
+              <button type="button" class="comboBox-button" tabindex="-1" aria-label="打開用過的名字" title="打開用過的名字" data-combo-toggle></button>
+              <!-- 用過的名字：由後端輸出 -->
+              <ul class="comboBox-list" id="by-l" role="listbox" aria-label="用過的名字" data-combo-list hidden>
+                <li role="option">林怡君</li>
+                <li role="option">陳志明</li>
+              </ul>
+              <div role="status"><p class="comboBox-empty" data-combo-empty hidden>沒有用過這個名字，沒關係，會照您填的儲存。</p></div>
+            </div>
+            <p class="fieldError" id="by-e" data-error hidden></p>
+          </div>
+          <div class="panelBlue-actions">
+            <p class="boxDanger" role="alert" data-edit-wrong hidden><b>還有地方需要補上</b>請看紅字的說明。</p>
+            <p class="boxDanger" role="alert" data-edit-failed hidden><b>沒有儲存成功</b>您填的內容還在，請再試一次。</p>
+            <div class="submitRow">
+              <button class="btnCutCorner is-fill" type="submit" name="action" value="save">
+                <span class="btnCutCorner-bg" aria-hidden="true"></span>
+                <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="btnCutCorner-text"><span data-text="儲存">儲存</span></span>
+              </button>
+              <p class="mb-0" role="status" data-edit-message></p>
+            </div>
+          </div>
+          <!-- 這題不用補：只有補答案才輸出，第一次存好後由前端收起。按鈕屬於下面的 skipForm，不檢查答案有沒有填 -->
+          <div class="panelBlue-group" data-edit-first>
+            <p class="boxDanger mb-3" role="alert" data-skip-failed hidden><b>沒有儲存成功</b>請再試一次。</p>
+            <button class="btnText" type="submit" form="skipForm" data-on="改回待補" data-off="這題不用補">這題不用補</button>
+            <p class="fieldHint" role="status" data-skip-hint data-on="已經標成不用補，不會再列進待補答案。" data-off="例如跟業務無關的問題。AI 還是會請客戶聯絡我們。">例如跟業務無關的問題。AI 還是會請客戶聯絡我們。</p>
+          </div>
+        </form>
+        <!-- 按下去要送的值：1 不用補、0 改回待補 -->
+        <form id="skipForm" method="post" action="chat-answer.html" data-skip-form><input type="hidden" name="skip" value="1"></form>
+      </section>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+
+<!-- 登入逾時：填到一半按儲存才會出現 -->
+<div class="modal fade" id="sessionModal" tabindex="-1" aria-labelledby="session-h" aria-describedby="session-d" aria-hidden="true" data-bs-backdrop="static" data-session-modal>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <h2 class="titleRow is-sm" id="session-h">登入已逾時，您填的內容還在</h2>
+        <p class="mt-2 mb-4" id="session-d">請在新的分頁重新登入，再回到這裡按一次剛才的按鈕。</p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a class="btnCutCorner is-fill" href="login.html" target="_blank" rel="noopener" data-session-login>
+            <span class="btnCutCorner-bg" aria-hidden="true"></span>
+            <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="btnCutCorner-text"><span data-text="重新登入">重新登入</span></span><span class="sr-only">（另開新視窗）</span>
+          </a>
+          <button class="btnText" type="button" data-bs-dismiss="modal">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

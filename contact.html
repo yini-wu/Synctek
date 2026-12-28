@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 手機看電腦版：要在畫面出現前決定，避免先閃手機版 */
+try{if(localStorage.getItem('synctek-view')==='pc'&&Math.min(screen.width,screen.height)<=760)document.querySelector('meta[name=viewport]').setAttribute('content','width=1280');}catch(e){}</script>
+<title>聯絡我們｜辛太科技</title>
+<link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">
+<meta name="description" content="想開發系統、改版網站，或有合作想談，都寫在這裡。留下聯絡方式，我們三個工作天內回覆。">
+<link rel="stylesheet" href="css/vendor/bootstrap.css">
+<link rel="stylesheet" href="css/all.css">
+<script type="module" src="js/all.js"></script>
+</head>
+<body data-page="contact">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div data-layout="layout/header.html"></div>
+<main id="goCenter" tabindex="-1">
+
+  <!-- 頁首 -->
+  <section class="pageHead" aria-labelledby="page-h" data-top-after>
+    <div class="pageHead-paper">
+      <div class="container-page">
+        <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+        <nav aria-label="目前位置">
+          <ol class="crumbs">
+            <li><a href="index.html">首頁</a></li>
+            <li aria-current="page">聯絡我們</li>
+          </ol>
+        </nav>
+        <div class="pageHead-row">
+          <h1 class="pageTitle" id="page-h"><span class="pageTitle-a">聯絡</span><span class="pageTitle-b">我們</span><span class="titleDot" aria-hidden="true"></span></h1>
+          <p class="lead"><span>想開發系統、改版網站，</span><span>或有合作想談，都寫在這裡。</span><br><span>留下聯絡方式，</span><span>我們三個工作天內回覆。</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pageHead-fold" aria-hidden="true"></div>
+  </section>
+
+  <!-- 深藍帶 -->
+  <div class="sectionNavy" data-head-deep></div>
+
+  <!-- 聯絡表單：data-state 由 js/modules/form-check.js 切換，看各狀態用 ?form=error、file、chat、failed、done -->
+  <div class="sectionOverlap">
+    <div class="container-page" data-form-box data-state="fill">
+
+      <!-- 填寫中 -->
+      <div data-form-view="fill">
+
+        <!-- 兩格捷徑：直接打電話、系統有問題改填線上報修 -->
+        <div class="quickSplit">
+          <a class="quickSplit-item" href="tel:+886227487499">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>
+            <span>想直接談？打電話給我們<b>(02)2748-7499</b></span>
+          </a>
+          <a class="quickSplit-item" href="repair.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v12h-17zM8.5 20h7M12 16.5V20M12 7.5V11M12 13.5v.01"/></svg>
+            <span>使用中的系統遇到問題<b>請改填線上報修</b></span>
+          </a>
+        </div>
+
+        <!-- 聯絡表單 -->
+        <div class="paperSheet">
+          <!-- 從聊天帶入內容時的提示 -->
+          <div role="status">
+            <div class="pt-5" data-carry-note hidden>
+              <div class="noteBar" tabindex="-1">
+                <p><b>已經帶入您剛才問的問題</b>請選洽談類型，再補上聯絡方式就能送出。</p>
+                <button type="button" class="btnText" data-carry-clear>清空，自己重填</button>
+              </div>
+            </div>
+          </div>
+
+          <form action="contact.html" method="post" enctype="multipart/form-data" aria-labelledby="page-h" novalidate data-form="contact" data-carry="synctek-contact">
+
+            <!-- 想談什麼 -->
+            <section class="rowSplit" aria-labelledby="topic-h">
+              <div class="rowSplit-side">
+                <h2 class="titleRow" id="topic-h">想談什麼</h2>
+                <p class="fieldHint">標示「必填」的欄位都要填寫，才能送出。</p>
+              </div>
+              <div class="rowSplit-main fieldGrid">
+                <fieldset class="field is-wide" role="radiogroup" aria-required="true" aria-describedby="kind-e" data-field="kind" data-required="請選一個最接近的洽談類型">
+                  <legend class="fieldLabel">洽談類型 <span class="tagFlat">必填</span></legend>
+                  <div class="radioTileList">
+                    <label class="radioTile"><input type="radio" name="kind" value="開發新系統"><span>開發新系統</span></label>
+                    <label class="radioTile"><input type="radio" name="kind" value="網站設計改版"><span>網站設計<span class="text-nowrap">改版</span></span></label>
+                    <label class="radioTile"><input type="radio" name="kind" value="系統維運"><span>系統維運</span></label>
+                    <label class="radioTile"><input type="radio" name="kind" value="合作提案"><span>合作提案</span></label>
+                    <label class="radioTile"><input type="radio" name="kind" value="其他"><span>其他</span></label>
+                  </div>
+                  <p class="fieldError" id="kind-e" data-error hidden></p>
+                </fieldset>
+                <!-- 洽談類型選「其他」才出現 -->
+                <div class="field is-wide is-follow" data-field="other" data-required="請簡單說明想談的類型" data-show-when="kind=其他" hidden>
+                  <label class="fieldLabel" for="other">請說明想談的類型 <span class="tagFlat">必填</span></label>
+                  <input class="inputBox" id="other" name="other" type="text" maxlength="50" placeholder="例如：系統移轉、資料介接" autocomplete="off" aria-required="true" aria-describedby="other-e">
+                  <p class="fieldError" id="other-e" data-error hidden></p>
+                </div>
+                <div class="field is-wide" data-field="desc" data-required="請簡單寫下想談的內容">
+                  <label class="fieldLabel" for="desc">想談的內容 <span class="tagFlat">必填</span></label>
+                  <p class="fieldHint" id="desc-h">要辦什麼業務、給誰使用、現在怎麼做。還沒有完整規劃也沒關係，先寫您知道的。</p>
+                  <textarea class="inputBox" id="desc" name="desc" rows="6" placeholder="例如：目前用紙本收件，想改成線上報名、審查和公告結果，每年大約 500 件。" aria-required="true" aria-describedby="desc-h desc-e"></textarea>
+                  <p class="fieldError" id="desc-e" data-error hidden></p>
+                </div>
+                <div class="field is-wide">
+                  <label class="fieldLabel" for="when">希望上線的時間 <span class="fieldLabel-note">選填</span></label>
+                  <input class="inputBox" id="when" name="when" type="text" maxlength="50" placeholder="例如：明年 3 月報名開始前，或還沒確定" autocomplete="off">
+                </div>
+                <!-- 附件 -->
+                <div class="field is-wide" role="group" aria-labelledby="att-l" data-drop data-max-files="3" data-max-mb="10" data-types="pdf,doc,docx,odt,jpg,jpeg,png" data-error-type="不是可以上傳的格式" data-error-count="最多 3 個，多的沒有加入。">
+                  <p class="fieldLabel" id="att-l">附件 <span class="fieldLabel-note">選填</span></p>
+                  <div class="dropBox" data-drop-zone>
+                    <input class="sr-only" id="att" name="att" type="file" accept=".pdf,.doc,.docx,.odt,.jpg,.jpeg,.png" multiple tabindex="-1" aria-hidden="true">
+                    <button class="btnCutCorner is-line is-sm" type="button" aria-describedby="att-h" data-drop-button>
+                      <span class="btnCutCorner-bg" aria-hidden="true"></span>
+                      <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="btnCutCorner-text"><span data-text="選擇檔案">選擇檔案</span></span>
+                    </button>
+                    <p class="fieldHint" id="att-h">例如需求說明書、招標文件，也可以把檔案拖進來。最多 3 個，每個 10 MB 以內，PDF、Word、ODT、JPG 或 PNG。請先遮住學生的個人資料。</p>
+                  </div>
+                  <ul class="dropBox-list" aria-label="已選的檔案" data-drop-list hidden></ul>
+                  <template data-drop-template><li><span class="dropBox-name"><span data-drop-name></span><span class="dropBox-size" data-drop-size></span></span><button type="button" class="dropBox-remove" data-drop-remove><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></li></template>
+                  <div role="alert"><p class="fieldError" data-drop-error hidden></p></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 怎麼聯絡您 -->
+            <section class="rowSplit" aria-labelledby="person-h">
+              <div class="rowSplit-side">
+                <h2 class="titleRow" id="person-h">怎麼聯絡您</h2>
+                <p class="fieldHint">我們會用電話或信箱回覆您。</p>
+              </div>
+              <div class="rowSplit-main fieldGrid">
+                <div class="field" data-field="who" data-required="請填寫姓名" data-keep>
+                  <label class="fieldLabel" for="who">姓名 <span class="tagFlat">必填</span></label>
+                  <input class="inputBox" id="who" name="who" type="text" placeholder="例如：王小明" aria-required="true" aria-describedby="who-e" autocomplete="name">
+                  <p class="fieldError" id="who-e" data-error hidden></p>
+                </div>
+                <div class="field" data-field="org" data-required="請填寫單位名稱" data-keep>
+                  <label class="fieldLabel" for="org">單位名稱 <span class="tagFlat">必填</span></label>
+                  <input class="inputBox" id="org" name="org" type="text" placeholder="例如：○○市政府教育局" aria-required="true" aria-describedby="org-e" autocomplete="organization">
+                  <p class="fieldError" id="org-e" data-error hidden></p>
+                </div>
+                <div class="field" data-field="tel" data-required="請填寫聯絡電話" data-pattern="(?:\D*\d){8,}\D*" data-pattern-error="電話號碼好像少了幾碼，市話請加區碼，例如 (02)2748-7499" data-keep>
+                  <label class="fieldLabel" for="tel">聯絡電話 <span class="tagFlat">必填</span></label>
+                  <input class="inputBox" id="tel" name="tel" type="tel" placeholder="例如：(02)2748-7499" aria-required="true" aria-describedby="tel-e" autocomplete="tel">
+                  <p class="fieldError" id="tel-e" data-error hidden></p>
+                </div>
+                <div class="field" data-field="ext" data-pattern="\d+" data-pattern-error="分機請填數字，例如 123" data-keep>
+                  <label class="fieldLabel" for="ext">分機 <span class="fieldLabel-note">選填</span></label>
+                  <input class="inputBox" id="ext" name="ext" type="text" placeholder="例如：123" aria-describedby="ext-e" autocomplete="tel-extension" inputmode="numeric">
+                  <p class="fieldError" id="ext-e" data-error hidden></p>
+                </div>
+                <div class="field is-wide" data-field="mail" data-required="請填寫電子信箱" data-pattern="\S+@\S+\.\S+" data-pattern-error="信箱格式不完整，例如 name@example.com" data-keep>
+                  <label class="fieldLabel" for="mail">電子信箱 <span class="tagFlat">必填</span></label>
+                  <input class="inputBox" id="mail" name="mail" type="email" placeholder="例如：name@example.com" aria-required="true" aria-describedby="mail-e" autocomplete="email" autocapitalize="none" spellcheck="false">
+                  <p class="fieldError" id="mail-e" data-error hidden></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 確認後送出 -->
+            <section class="rowSplit" aria-labelledby="send-h">
+              <div class="rowSplit-side"><h2 class="titleRow" id="send-h">確認後送出</h2></div>
+              <div class="rowSplit-main fieldGrid">
+                <!-- 驗證碼：圖片與語音由後端產生 -->
+                <div class="field is-wide" data-field="code" data-required="請輸入圖片裡的 5 個數字" data-pattern="\d{5}" data-pattern-error="請輸入圖片裡的 5 個數字">
+                  <label class="fieldLabel" for="code">驗證碼 <span class="tagFlat">必填</span></label>
+                  <p class="fieldHint" id="code-h">請輸入圖片裡的 5 個數字。看不清楚可以換一張，或用聽的。</p>
+                  <div class="captchaRow">
+                    <img class="captchaRow-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 56'/%3E" width="176" height="56" alt="驗證碼圖片，共 5 個數字，可用旁邊的播放語音收聽" data-captcha-image>
+                    <input class="inputBox" id="code" name="code" type="text" inputmode="numeric" maxlength="5" placeholder="請輸入數字" autocomplete="off" aria-required="true" aria-describedby="code-h code-e">
+                    <div class="captchaRow-tools">
+                      <button type="button" class="btnText" data-captcha="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4v5h-5"/></svg>換一張</button>
+                      <button type="button" class="btnText" data-captcha="say"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>播放語音</button>
+                    </div>
+                  </div>
+                  <p class="fieldError" id="code-e" data-error hidden></p>
+                </div>
+                <!-- 送出 -->
+                <div class="field is-wide submitRow">
+                  <p class="alertSum" data-form-summary data-text="還有 {n} 個地方需要補上，請看上面紅字的說明。" data-failed="現在送不出去，您填的內容還留著，可以再送一次。急的話請直接打電話 (02)2748-7499。" hidden></p>
+                  <span class="sr-only" role="alert" data-form-alert></span>
+                  <button class="btnCutCorner is-fill" type="submit">
+                    <span class="btnCutCorner-bg" aria-hidden="true"></span>
+                    <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <span class="btnCutCorner-text"><span data-text="送出">送出</span></span>
+                  </button>
+                  <p class="fieldHint">您填的資料只用來回覆這次聯絡，詳見<a class="linkText" href="privacy.html">隱私權政策</a>。</p>
+                </div>
+              </div>
+            </section>
+          </form>
+        </div>
+      </div>
+
+      <!-- 送出完成：收執聯 -->
+      <div class="ticketSheet" data-form-view="done" hidden>
+        <div class="ticketSheet-top">
+          <div class="ticketSheet-text">
+            <h2 class="titleSection" tabindex="-1" data-receipt-title>已收到您的訊息<span class="titleDot" aria-hidden="true"></span></h2>
+            <p>我們會在三個工作天內，用您留下的電話或信箱回覆。想先談的話，也可以直接打 <a class="linkText text-nowrap" href="tel:+886227487499">(02)2748-7499</a>。</p>
+          </div>
+        </div>
+        <div class="ticketSheet-tear" aria-hidden="true"></div>
+        <div class="ticketSheet-stub">
+          <h3 class="ticketSheet-subtitle">您填寫的內容</h3>
+          <dl class="dataRows">
+            <div><dt>洽談類型</dt><dd><span data-receipt="kind"></span><span data-receipt="other" data-prefix="："></span></dd></div>
+            <div><dt>想談的內容</dt><dd data-receipt="desc"></dd></div>
+            <div><dt>希望上線</dt><dd data-receipt="when" data-empty="沒有填寫"></dd></div>
+            <div><dt>附件</dt><dd data-receipt="att" data-names data-empty="沒有附上"></dd></div>
+            <div><dt>聯絡人</dt><dd><span data-receipt="who"></span><span data-receipt="org" data-prefix="，"></span></dd></div>
+            <div><dt>聯絡電話</dt><dd><span data-receipt="tel"></span><span data-receipt="ext" data-prefix=" 分機 "></span></dd></div>
+            <div><dt>電子信箱</dt><dd data-receipt="mail"></dd></div>
+          </dl>
+          <div class="ticketSheet-actions">
+            <a class="btnCutCorner is-fill" href="index.html">
+              <span class="btnCutCorner-bg" aria-hidden="true"></span>
+              <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="btnCutCorner-text"><span data-text="回首頁">回首頁</span></span>
+            </a>
+            <a class="btnCutCorner is-line" href="cases.html">
+              <span class="btnCutCorner-bg" aria-hidden="true"></span>
+              <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="btnCutCorner-text"><span data-text="看成功案例">看成功案例</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 結尾引導 -->
+  <section class="sectionCta" aria-labelledby="ask-h">
+    <div class="container-page">
+      <h2 class="titleSection" id="ask-h">想先看看我們做過什麼？</h2>
+      <p class="sectionCta-text">招生、甄選、鑑定、補助等業務，都可以依類型找到做過的案例。</p>
+      <div class="sectionCta-actions">
+        <a class="btnCutCorner is-fill" href="cases.html">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="看成功案例">看成功案例</span></span>
+        </a>
+        <a class="btnCutCorner is-line" href="index.html#services">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="看服務項目">看服務項目</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div data-layout="layout/chat.html"></div>
+<div data-layout="layout/footer.html"></div>
+</body>
+</html>

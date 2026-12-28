@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>編輯職缺｜辛太科技後台</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo/favicon.svg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/vendor/bootstrap.css">
+<link rel="stylesheet" href="../css/all.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script type="module" src="../js/admin.js"></script>
+</head>
+<body class="pageGrid" data-page="jobs">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div class="pageGrid-head" data-layout="../layout/admin-header.html"></div>
+<main class="container-wide" id="goCenter" tabindex="-1">
+  <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+
+  <!-- 標題列：返回連結寫在最前面，桌機排到右邊、手機在標題上面。新增時標題寫「新增職缺」、狀態寫「還沒儲存」 -->
+  <div class="titleBar has-back" data-top-after>
+    <a class="linkBack" href="jobs.html">回職缺列表</a>
+    <div class="titleBar-text">
+      <h1 class="titleBar-title" data-edit-title>編輯職缺</h1>
+      <span class="statusMark is-done" data-edit-mark>招募中</span>
+    </div>
+  </div>
+
+  <!-- 左邊的欄位用 form="editForm" 連到右邊的表單，刪除確認才能是獨立的表單 -->
+  <div class="splitAside is-sticky">
+    <!-- 左邊：職缺內容，分成還沒點開與點開後兩塊 -->
+    <div class="splitAside-main">
+      <!-- 職缺清單 -->
+      <section class="sheetPlain is-roomy" aria-labelledby="list-h">
+        <div>
+          <h2 class="titleRow is-sm" id="list-h">職缺清單</h2>
+          <p class="fieldHint">「加入我們」還沒點開時看到的內容</p>
+        </div>
+        <div class="fieldGrid" data-live>
+          <div class="field is-wide" data-field="title" data-required="請填寫職缺名稱">
+            <label class="fieldLabel" for="title">職缺名稱</label>
+            <p class="fieldHint" id="title-h">寄履歷的按鈕和信件主旨會自動帶入這個名稱。</p>
+            <input class="inputBox is-title" id="title" name="title" type="text" value="網頁前端工程師" form="editForm" required aria-describedby="title-h title-e" placeholder="例如：網頁前端工程師" autocomplete="off">
+            <p class="fieldError" id="title-e" data-error hidden></p>
+          </div>
+          <div class="field is-wide" data-field="summary" data-required="請填寫一句話說明" data-only="publish">
+            <label class="fieldLabel" for="summary">一句話說明</label>
+            <input class="inputBox" id="summary" name="summary" type="text" value="從畫面設計做到切版，讓第一次用的人也看得懂。" form="editForm" required aria-describedby="summary-e" placeholder="這個工作主要在做什麼" autocomplete="off">
+            <p class="fieldError" id="summary-e" data-error hidden></p>
+          </div>
+          <div class="field">
+            <label class="fieldLabel" for="kind">工作性質</label>
+            <span class="selectBox is-large">
+              <select id="kind" name="kind" form="editForm" required>
+                <option value="全職" selected>全職</option>
+                <option value="兼職">兼職</option>
+                <option value="實習">實習</option>
+              </select>
+            </span>
+          </div>
+          <div class="field" data-field="place" data-required="請填寫上班地點" data-only="publish">
+            <label class="fieldLabel" for="place">上班地點</label>
+            <input class="inputBox" id="place" name="place" type="text" value="臺北市信義區" form="editForm" required aria-describedby="place-e" placeholder="例如：臺北市信義區" autocomplete="off">
+            <p class="fieldError" id="place-e" data-error hidden></p>
+          </div>
+          <div class="field is-wide" data-field="pay" data-required="請填寫薪資" data-only="publish">
+            <label class="fieldLabel" for="pay">薪資</label>
+            <p class="fieldHint" id="pay-h">會直接顯示在前台，請跟 104 上寫的一致。</p>
+            <input class="inputBox" id="pay" name="pay" type="text" value="面議，經常性薪資 4 萬元以上" form="editForm" required aria-describedby="pay-h pay-e" placeholder="例如：面議，經常性薪資 4 萬元以上" autocomplete="off">
+            <p class="fieldError" id="pay-e" data-error hidden></p>
+          </div>
+          <!-- 前台會顯示成：跟著填的內容變，有一欄空白就隱藏 -->
+          <div class="field is-wide" data-live-text="{kind}，{place}。薪資{pay}" data-live-once="薪資">
+            <p class="noteSky"><b>前台會顯示成</b><span data-live-out>全職，臺北市信義區。薪資面議，經常性薪資 4 萬元以上</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 點開後的內容 -->
+      <section class="sheetPlain is-roomy" aria-labelledby="detail-h">
+        <div>
+          <h2 class="titleRow is-sm" id="detail-h">點開後的內容</h2>
+          <p class="fieldHint">一點寫一件事，前台會自動加上項目符號</p>
+        </div>
+        <div class="fieldGrid">
+          <!-- 您會做的事：最多 6 點，招募中至少一點 -->
+          <div class="field is-wide" role="group" aria-labelledby="duty-l" data-field="duty" data-rows-error="至少要寫一點" data-rows-needed data-only="publish"
+               data-rows data-rows-max="6">
+            <p class="fieldLabel" id="duty-l">您會做的事</p>
+            <p class="fieldHint" id="duty-h">建議 3～5 點，最多 6 點。</p>
+            <ul class="editRows" aria-labelledby="duty-l" data-rows-list>
+              <li class="editRow">
+                <textarea class="inputBox is-fit" id="duty-1" name="duty" rows="1" form="editForm" aria-label="您會做的事，第 1 點" aria-describedby="duty-e" placeholder="例如：設計網站和系統的版面與操作流程" data-one-line data-rows-count="您會做的事，第 {n} 點">設計網站和系統的版面與操作流程</textarea>
+                <button class="btnIcon is-danger" type="button" title="移除" aria-label="移除您會做的事第 1 點" data-rows-remove data-rows-count="移除您會做的事第 {n} 點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+              </li>
+              <li class="editRow">
+                <textarea class="inputBox is-fit" id="duty-2" name="duty" rows="1" form="editForm" aria-label="您會做的事，第 2 點" aria-describedby="duty-e" placeholder="例如：設計網站和系統的版面與操作流程" data-one-line data-rows-count="您會做的事，第 {n} 點">把設計稿切成網頁，電腦和手機都好用</textarea>
+                <button class="btnIcon is-danger" type="button" title="移除" aria-label="移除您會做的事第 2 點" data-rows-remove data-rows-count="移除您會做的事第 {n} 點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+              </li>
+              <li class="editRow">
+                <textarea class="inputBox is-fit" id="duty-3" name="duty" rows="1" form="editForm" aria-label="您會做的事，第 3 點" aria-describedby="duty-e" placeholder="例如：設計網站和系統的版面與操作流程" data-one-line data-rows-count="您會做的事，第 {n} 點">檢查鍵盤操作、對比和報讀，讓網頁符合無障礙規範</textarea>
+                <button class="btnIcon is-danger" type="button" title="移除" aria-label="移除您會做的事第 3 點" data-rows-remove data-rows-count="移除您會做的事第 {n} 點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+              </li>
+            </ul>
+            <template data-rows-template>
+              <li class="editRow">
+                <textarea class="inputBox is-fit" id="duty-{n}" name="duty" rows="1" form="editForm" aria-label="您會做的事，第 {n} 點" aria-describedby="duty-e" placeholder="例如：設計網站和系統的版面與操作流程" data-one-line data-rows-count="您會做的事，第 {n} 點"></textarea>
+                <button class="btnIcon is-danger" type="button" title="移除" aria-label="移除您會做的事第 {n} 點" data-rows-remove data-rows-count="移除您會做的事第 {n} 點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+              </li>
+            </template>
+            <p class="fieldError" id="duty-e" data-error hidden></p>
+            <button class="btnCutCorner is-line is-sm" type="button" aria-describedby="duty-h" data-rows-add>
+              <span class="btnCutCorner-bg" aria-hidden="true"></span>
+              <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="btnCutCorner-text"><span data-text="新增一點工作">新增一點工作</span></span>
+            </button>
+            <p class="fieldHint" role="status" data-rows-full hidden>已經有 6 點，要換請先移除一點</p>
+          </div>
+
+          <!-- 希望您具備：最多 6 點，招募中至少一點 -->
+          <div class="field is-wide" role="group" aria-labelledby="need-l" data-field="need" data-rows-error="至少要寫一點" data-rows-needed data-only="publish"
+               data-rows data-rows-max="6">
+            <p class="fieldLabel" id="need-l">希望您具備</p>
+            <p class="fieldHint" id="need-h">建議 3～5 點，最多 6 點。</p>
+            <ul class="editRows" aria-labelledby="need-l" data-rows-list>
+              <li class="editRow">
+                <textarea class="inputBox is-fit" id="need-1" name="need" rows="1" form="editForm" aria-label="希望您具備，第 1 點" aria-describedby="need-e" placeholder="例如：熟悉 HTML、CSS、JavaScript" data-one-line data-rows-count="希望您具備，第 {n} 點">熟悉 HTML、CSS、JavaScript</textarea>
+                <button class="btnIcon is-danger" type="button" title="移除" aria-label="移除希望您具備第 1 點" data-rows-remove data-rows-count="移除希望您具備第 {n} 點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+              </li>
+              <li class="editRow">
+                <textarea class="inputBox is-fit" id="need-2" name="need" rows="1" form="editForm" aria-label="希望您具備，第 2 點" aria-describedby="need-e" placeholder="例如：熟悉 HTML、CSS、JavaScript" data-one-line data-rows-count="希望您具備，第 {n} 點">會用 Figma 或其他設計工具，有 UI/UX 的概念</textarea>
+                <button class="btnIcon is-danger" type="button" title="移除" aria-label="移除希望您具備第 2 點" data-rows-remove data-rows-count="移除希望您具備第 {n} 點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+              </li>
+              <li class="editRow">
+                <textarea class="inputBox is-fit" id="need-3" name="need" rows="1" form="editForm" aria-label="希望您具備，第 3 點" aria-describedby="need-e" placeholder="例如：熟悉 HTML、CSS、JavaScript" data-one-line data-rows-count="希望您具備，第 {n} 點">願意跟工程師和 PM 一起討論怎麼做比較好用</textarea>
+                <button class="btnIcon is-danger" type="button" title="移除" aria-label="移除希望您具備第 3 點" data-rows-remove data-rows-count="移除希望您具備第 {n} 點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+              </li>
+            </ul>
+            <template data-rows-template>
+              <li class="editRow">
+                <textarea class="inputBox is-fit" id="need-{n}" name="need" rows="1" form="editForm" aria-label="希望您具備，第 {n} 點" aria-describedby="need-e" placeholder="例如：熟悉 HTML、CSS、JavaScript" data-one-line data-rows-count="希望您具備，第 {n} 點"></textarea>
+                <button class="btnIcon is-danger" type="button" title="移除" aria-label="移除希望您具備第 {n} 點" data-rows-remove data-rows-count="移除希望您具備第 {n} 點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+              </li>
+            </template>
+            <p class="fieldError" id="need-e" data-error hidden></p>
+            <button class="btnCutCorner is-line is-sm" type="button" aria-describedby="need-h" data-rows-add>
+              <span class="btnCutCorner-bg" aria-hidden="true"></span>
+              <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="btnCutCorner-text"><span data-text="新增一點條件">新增一點條件</span></span>
+            </button>
+            <p class="fieldHint" role="status" data-rows-full hidden>已經有 6 點，要換請先移除一點</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 刪除：按了原地展開確認；新增時加 hidden，存好後才出現 -->
+      <div data-confirm data-edit-delete>
+        <button class="btnText is-danger" type="button" data-confirm-open>刪除這個職缺</button>
+        <div class="boxDanger is-confirm" role="group" aria-labelledby="delete-t" aria-describedby="delete-d" data-confirm-box hidden>
+          <p><b id="delete-t">確定要刪除這個職缺嗎？</b><span id="delete-d">刪除後無法復原。只是暫時不找人，把「招募中」關掉就好，內容會留著。</span></p>
+          <form class="boxDanger-actions" method="post" action="job-edit.html" data-demo-back="jobs.html">
+            <button class="btnCutCorner is-fill is-danger" type="submit">
+              <span class="btnCutCorner-bg" aria-hidden="true"></span>
+              <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="btnCutCorner-text"><span data-text="刪除這個職缺">刪除這個職缺</span></span>
+            </button>
+            <button class="btnText" type="button" data-confirm-cancel>取消</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 底部固定列：寬 1180 以下才出現 -->
+      <div class="barBottom align-items-center">
+        <span class="statusMark is-done" data-edit-mark>招募中</span>
+        <a class="btnCutCorner is-fill" href="#publish">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="前往儲存">前往儲存</span></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 右邊：招募狀態與儲存，跟著捲動停在畫面上 -->
+    <div class="splitAside-side">
+      <section class="panelBlue" id="publish" tabindex="-1" aria-labelledby="publish-h">
+        <h2 class="panelBlue-title titleRow is-sm is-white" id="publish-h">招募狀態</h2>
+        <form class="panelBlue-body" id="editForm" method="post" action="job-edit.html" aria-labelledby="publish-h" autocomplete="off" novalidate
+              data-edit-form data-edit-switch="open" data-edit-status="0" data-edit-heading="編輯職缺" data-status-list="is-done 招募中,is-off 已關閉">
+          <!-- 招募中已滿 3 個、這個又不在裡面時：開關不勾，加 aria-disabled="true"，說明換成 data-locked 的文字 -->
+          <div class="field">
+            <label class="switchRow">招募中<input type="checkbox" role="switch" name="open" value="1" checked aria-describedby="open-h" data-switch="open-h"></label>
+            <p class="fieldHint" id="open-h" aria-live="polite" data-on="儲存後會出現在前台的「加入我們」" data-off="儲存後前台不會顯示，內容會留著，之後可以再打開" data-locked="已經有三個職缺在招募，要先關閉一個才能打開。這個職缺可以先存起來">儲存後會出現在前台的「加入我們」</p>
+          </div>
+          <div class="panelBlue-actions">
+            <p class="boxDanger" role="alert" data-edit-wrong hidden><b>還有地方需要補上</b>請看紅字的說明。</p>
+            <p class="boxDanger" role="alert" data-edit-failed hidden><b>沒有儲存成功</b>您填的內容還在，請再試一次。</p>
+            <div class="actionGrid">
+              <button class="btnCutCorner is-fill" type="submit" name="action" value="save">
+                <span class="btnCutCorner-bg" aria-hidden="true"></span>
+                <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="btnCutCorner-text"><span data-text="儲存">儲存</span></span>
+              </button>
+              <button class="btnCutCorner is-line" type="submit" name="action" value="preview" formaction="../join.html" formtarget="_blank" aria-describedby="preview-h">
+                <span class="btnCutCorner-bg" aria-hidden="true"></span>
+                <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="btnCutCorner-text"><span data-text="預覽">預覽</span></span><span class="sr-only">（另開新視窗）</span>
+              </button>
+            </div>
+            <p class="fieldHint" id="preview-h">預覽會另開分頁，用前台的樣子顯示目前填的內容，不會存檔</p>
+            <p class="mt-3 mb-0" role="status" data-edit-message></p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+<div data-layout="../layout/admin-footer.html"></div>
+
+<!-- 登入逾時：填到一半按儲存才會出現 -->
+<div class="modal fade" id="sessionModal" tabindex="-1" aria-labelledby="session-h" aria-describedby="session-d" aria-hidden="true" data-bs-backdrop="static" data-session-modal>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <h2 class="titleRow is-sm" id="session-h">登入已逾時，您填的內容還在</h2>
+        <p class="mt-2 mb-4" id="session-d">請在新的分頁重新登入，再回到這裡按一次剛才的按鈕。</p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a class="btnCutCorner is-fill" href="login.html" target="_blank" rel="noopener" data-session-login>
+            <span class="btnCutCorner-bg" aria-hidden="true"></span>
+            <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="btnCutCorner-text"><span data-text="重新登入">重新登入</span></span><span class="sr-only">（另開新視窗）</span>
+          </a>
+          <button class="btnText" type="button" data-bs-dismiss="modal">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

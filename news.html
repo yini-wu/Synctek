@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<script>if(/^#(goCenter|AU|AC|AZ)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 手機看電腦版：要在畫面出現前決定，避免先閃手機版 */
+try{if(localStorage.getItem('synctek-view')==='pc'&&Math.min(screen.width,screen.height)<=760)document.querySelector('meta[name=viewport]').setAttribute('content','width=1280');}catch(e){}</script>
+<title>最新消息｜辛太科技</title>
+<link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">
+<meta name="description" content="辛太科技的系統上線、公告和活動消息。">
+<link rel="stylesheet" href="css/vendor/bootstrap.css">
+<link rel="stylesheet" href="css/all.css">
+<script type="module" src="js/all.js"></script>
+</head>
+<body data-page="news">
+<a class="skipLink" href="#goCenter" data-go-main title="跳過導覽列，進入主要內容區">跳到主要內容</a>
+<div data-layout="layout/header.html"></div>
+<main id="goCenter" tabindex="-1">
+
+  <!-- 頁首 -->
+  <section class="pageHead" aria-labelledby="page-h" data-top-after>
+    <div class="pageHead-paper">
+      <div class="container-page">
+        <a class="guideBrick" id="AC" href="#AC" accesskey="C" tabindex="-1" data-guide title="中央內容區（快速鍵 Alt＋C）" aria-label="中央內容區">:::</a>
+        <nav aria-label="目前位置">
+          <ol class="crumbs">
+            <li><a href="index.html">首頁</a></li>
+            <li aria-current="page">最新消息</li>
+          </ol>
+        </nav>
+        <div class="pageHead-row">
+          <h1 class="pageTitle" id="page-h"><span class="pageTitle-a">最新</span><span class="pageTitle-b">消息</span><span class="titleDot" aria-hidden="true"></span></h1>
+          <p class="lead"><span>系統上線、公告和活動消息，</span><span>都整理在這裡。</span><br><span>重要的維護公告，</span><span>會固定放在最上面。</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pageHead-fold" aria-hidden="true"></div>
+  </section>
+
+  <!-- 深藍帶 -->
+  <div class="sectionNavy" data-head-deep></div>
+
+  <!-- 消息列表 -->
+  <section class="sectionOverlap" aria-labelledby="list-h">
+    <div class="container-page">
+      <h2 class="sr-only" id="list-h">消息列表</h2>
+      <ul class="rowList" id="newsList" data-more-list data-more-step="8">
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><span class="rowCutCorner-pin">置頂</span><time datetime="2026-09-15">2026.09.15</time></span>
+              <span class="rowCutCorner-title">歲末系統維護公告：12/27（日）02:00–06:00 部分服務暫停</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><time datetime="2026-12-08">2026.12.08</time></span>
+              <span class="rowCutCorner-title">臺北市 116 學年度公立幼兒園招生系統完成壓力測試，預計 1 月開放試辦登記</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><time datetime="2026-11-20">2026.11.20</time></span>
+              <span class="rowCutCorner-title">新北市身障鑑定安置系統新增線上簽核功能，承辦端審查時間縮短近半</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><time datetime="2025-03-13">2025.03.13</time></span>
+              <span class="rowCutCorner-title">辛太科技通過 ISO/IEC 27001:2022 資訊安全管理認證</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><span>（待填）日期</span></span>
+              <span class="rowCutCorner-title">（待填）活動消息標題，例如參加的展覽、說明會或研討會</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><span>（待填）日期</span></span>
+              <span class="rowCutCorner-title">（待填）系統上線消息標題，寫清楚哪個縣市、哪一套系統</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><span>（待填）日期</span></span>
+              <span class="rowCutCorner-title">（待填）公告標題，例如服務時間調整、連假客服安排</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><time datetime="2024-07-02">2024.07.02</time></span>
+              <span class="rowCutCorner-title">2024 臺北市教育博覽會</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><span>（待填）日期</span></span>
+              <span class="rowCutCorner-title">（待填）系統上線消息標題</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="rowCutCorner" href="news-detail.html">
+            <span class="rowCutCorner-main">
+              <span class="rowCutCorner-meta"><time datetime="2023-02-10">2023.02.10</time></span>
+              <span class="rowCutCorner-title">歡迎對資訊系統開發有興趣的優秀人才加入辛太科技</span>
+            </span>
+            <span class="arrowCircle" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- 收尾列 -->
+      <div class="listFooter" data-more-footer="newsList">
+        <p class="listFooter-count" id="newsCount">已顯示 <b data-more-shown>8</b> 則，共 <span data-more-total>10</span> 則</p>
+        <span class="listFooter-line" aria-hidden="true"></span>
+        <button class="btnCutCorner is-line has-mark is-down" type="button" aria-describedby="newsCount" data-more-button>
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="顯示更多消息">顯示更多消息</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 結尾引導 -->
+  <section class="sectionCta" aria-labelledby="ask-h">
+    <div class="container-page">
+      <h2 class="titleSection" id="ask-h">系統遇到問題，或有業務要談？</h2>
+      <p class="sectionCta-text">使用系統時遇到狀況，請填線上報修。有新的業務要辦，留下聯絡方式，三個工作天內回覆。</p>
+      <div class="sectionCta-actions">
+        <a class="btnCutCorner is-fill" href="contact.html">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="聯絡我們">聯絡我們</span></span>
+        </a>
+        <a class="btnCutCorner is-line" href="repair.html">
+          <span class="btnCutCorner-bg" aria-hidden="true"></span>
+          <span class="btnCutCorner-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="btnCutCorner-text"><span data-text="線上報修">線上報修</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div data-layout="layout/chat.html"></div>
+<div data-layout="layout/footer.html"></div>
+</body>
+</html>
