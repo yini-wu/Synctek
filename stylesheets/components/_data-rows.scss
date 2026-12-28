@@ -1,0 +1,43 @@
+// 資料列：<dl class="dataRows">，每列用 <div> 包住 dt、dd。用在表單收執聯、案例詳頁、關於辛太。
+@use "../helpers" as *;
+
+.dataRows {
+  @include data-rows;
+  dd { overflow-wrap: anywhere; white-space: pre-line; }
+  // 深藍底用：欄位較窄，手機也維持左右兩欄
+  &.is-white {
+    border-top: 0;
+    > div {
+      grid-template-columns: 5.5em minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0 12px;
+      border-bottom-color: rgba($sky-300, .28);
+      &:first-child { padding-top: 0; }
+    }
+    dt { color: $on-deep-muted; font-size: 16px; font-weight: 400; }
+    dd { color: $white; font-weight: 500; }
+  }
+  // 一排兩組，放在 .paperSheet 裡；≤760 一排一組，項目與內容維持左右（關於辛太基本資料）
+  &.is-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+    padding-block: 20px;
+    border-top: 0;
+    dd { text-wrap: balance; }      // 換行時不會只剩一個字
+    > div {
+      grid-template-columns: 5.5em minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0 12px;
+      &:nth-last-child(-n + 2) { border-bottom: 0; }
+    }
+    @include down("sm") {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 10px;
+      > div:nth-last-child(2) { border-bottom: 1px solid $line; }
+    }
+  }
+}
+
+// 內容下方的一句補充
+.dataRows-note { display: block; color: $ink-soft; font-size: 16px; line-height: 1.75; }

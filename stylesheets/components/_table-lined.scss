@@ -1,0 +1,86 @@
+// 對照表：表頭下方深藍粗線、每列一條細線；≤760 改成一筆一筆往下排。用在隱私權政策、網站導覽。
+// 儲存格加 .tableLined-fit 只佔內容寬度、不換行；.tableLined-mark 粗體加橘點；裡面的小字用 .tableLined-note。
+// HTML 要寫 role（table、rowgroup、row、columnheader、rowheader、cell）：改成直排後，讀螢幕軟體才仍當成表格。
+@use "../helpers" as *;
+
+.tableLined {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  :is(th, td) {
+    padding: 22px 48px 22px 0;
+    vertical-align: baseline;
+    &:last-child { padding-right: 0; }
+  }
+  thead th {
+    padding-block: 0 12px;
+    border-bottom: 2px solid $navy-900;
+    color: $ink-muted;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  tbody :is(th, td) { border-bottom: 1px solid $line; }
+  tbody th {
+    color: $navy-900;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  a { text-underline-offset: .2em; }
+  // 表格在最後時，由外層的留白或分隔線收尾
+  &:last-child tbody tr:last-child > * { border-bottom: 0; }
+
+  @include down("sm") {
+    &, tbody, tr, tbody :is(th, td) { display: block; }
+    // 表頭只留給讀螢幕軟體
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-block: 20px;
+      border-bottom: 1px solid $line;
+      &:first-child { border-top: 1px solid $line; }
+    }
+    tbody :is(th, td) { padding: 0; border: 0; }
+    tbody th { font-size: 18px; }
+    &:last-child tbody tr:last-child { padding-bottom: 0; border-bottom: 0; }
+  }
+}
+
+.tableLined-fit {
+  width: 1%;
+  white-space: nowrap;
+  @include down("sm") { width: auto; }
+}
+
+.tableLined-mark {
+  color: $navy-900;
+  font-weight: 700;
+  > span { display: block; position: relative; padding-left: 22px; }
+  > span::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(.95em - 5px);        // 行高 1.9 的一半，再扣掉圓點的一半
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $orange;
+  }
+}
+
+.tableLined-note {
+  display: block;
+  color: $ink-muted;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+}

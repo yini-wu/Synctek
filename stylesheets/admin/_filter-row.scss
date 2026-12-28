@@ -1,0 +1,92 @@
+// 篩選列：一排欄位加按鈕，放在白色區塊最上面。用在後台列表頁。
+// 手機：搜尋框一排，下一排是「篩選」與按鈕；其他條件（-more）收在「篩選」（.btnFold）裡，由 js/modules/filter-fold.js 切換 aria-expanded。
+@use "../helpers" as *;
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 20px;
+  @include down("sm") { align-items: center; gap: 8px 12px; }
+}
+
+.filterRow-field {
+  flex: 1 1 260px;
+  min-width: 0;
+  label { display: block; margin-bottom: 8px; color: $navy-900; font-weight: 700; line-height: 1.6; }
+  .selectBox { min-width: 0; }
+  select { text-overflow: ellipsis; }
+  &.is-short { flex: .5 1 180px; }
+}
+
+.filterRow-more { display: contents; }
+.filterRow-actions { display: flex; align-items: center; gap: 8px; }
+
+.btnFold {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $blue-700;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  &::after {
+    content: "";
+    width: 12px;
+    height: 9px;
+    background: currentColor;
+    @include triangle("down");
+    transition: transform .25s;
+  }
+  &[aria-expanded="true"]::after { transform: rotate(180deg); }
+}
+
+@include down("sm") {
+  // 不用 order 調換位置，Tab 順序才會跟畫面一致
+  .btnFold { display: inline-flex; margin-right: auto; }
+  .filterRow-field { flex-basis: 100%; }
+  .filterRow > .filterRow-field {
+    label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  .filterRow-actions { margin-left: auto; .btnText { margin-right: -14px; } }
+  .filterRow-more { display: none; width: 100%; }
+  .btnFold[aria-expanded="true"] ~ .filterRow-more { display: grid; gap: 16px; }
+}
+
+// .is-brief：只有一個關鍵字欄位，右邊多一顆新增按鈕（-add）。用在最新消息。
+// 手機：搜尋框與「搜尋」同一排，下一排是「清除條件」與新增按鈕。
+.filterRow.is-brief {
+  > .filterRow-field { flex: 0 1 480px; }
+  > .filterRow-add { margin-left: auto; }
+  @include down("sm") {
+    > .filterRow-actions { display: contents; .btnText { margin: 0 auto 0 -14px; } }
+    > .filterRow-field { flex: 1 1 calc(100% - 120px); }
+    > .filterRow-add { margin-left: 0; }
+  }
+}
+
+// .is-open：關鍵字加一、兩個下拉條件，手機不收合，右邊可以多一顆新增按鈕（-add）。用在成功案例、AI 對話。
+// 手機：關鍵字一排、條件一排（標籤留著），下一排是「搜尋」「清除條件」與新增按鈕。
+.filterRow.is-open {
+  > .filterRow-field { flex: 1 1 260px; max-width: 380px; }
+  > .filterRow-field.is-short { flex: 1 1 200px; max-width: 260px; }
+  > .filterRow-add { margin-left: auto; }
+  @include down("sm") {
+    > .filterRow-field, > .filterRow-field.is-short { flex: 1 1 100%; max-width: none; }
+    > .filterRow-field.is-short label { position: static; width: auto; height: auto; margin: 0 0 4px; clip-path: none; }
+    > .filterRow-actions { margin: 0; .btnText { margin: 0; padding-inline: 8px; } }
+  }
+}
+
+// 沒有新增按鈕時（AI 對話），欄位撐滿整排
+@media (min-width: 761px) {
+  .filterRow.is-brief:not(:has(> .filterRow-add)) > .filterRow-field { flex: 1 1 480px; }
+  .filterRow.is-open:not(:has(> .filterRow-add)) {
+    > .filterRow-field { flex: 2 1 260px; max-width: none; }
+    > .filterRow-field.is-short { flex: 1 1 200px; max-width: none; }
+  }
+}

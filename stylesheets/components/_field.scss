@@ -1,0 +1,98 @@
+// 表單欄位：標籤、提示、錯誤文字，加上兩欄排列與送出列。用在線上報修、聯絡我們。
+// 一個欄位是一個 .field（單選用 <fieldset class="field">），放在 .fieldGrid 裡；.is-wide 佔滿整列。
+@use "../helpers" as *;
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 24px;
+  @include down("sm") { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+.field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  > * + * { margin-top: 10px; }
+  &.is-wide { grid-column: 1 / -1; }
+}
+
+// 選「其他」才出現的說明欄：貼近上面的選項
+.field.is-follow {
+  margin-top: -16px;
+  animation: fieldFollow .3s $ease-out;
+}
+@keyframes fieldFollow { from { opacity: 0; transform: translateY(-8px); } }
+
+.fieldLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  width: 100%;
+  margin-bottom: 0;
+  padding: 0;
+  color: $navy-900;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  @include down("sm") { font-size: 16px; }
+}
+
+// <legend> 下方的外距會被瀏覽器吃掉，改用內距
+legend.fieldLabel { padding-bottom: 10px; }
+
+// 「選填」
+.fieldLabel-note { color: $ink-muted; font-size: 16px; font-weight: 400; }
+
+// 提示。也用在 .rowSplit-side 的列標題下方
+.fieldHint {
+  margin: 6px 0 0;
+  color: $ink-muted;
+  font-size: 16px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.fieldError {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+  color: $danger;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  &::before {
+    content: "!";
+    content: "!" / "";
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background: $danger;
+    color: $white;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+  }
+}
+
+// 送出列：提示、按鈕、一句說明
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 28px;
+  > .alertSum { flex: 0 0 100%; }
+  > .fieldHint { flex: 1 1 300px; margin: 0; }
+  @include down("sm") {
+    gap: 16px;
+    > .btnCutCorner { width: 100%; }
+    > .fieldHint { flex-basis: 100%; }
+  }
+}

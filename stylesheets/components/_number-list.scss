@@ -1,0 +1,59 @@
+// 編號清單：編號、名稱，一排三個；.is-leader 改兩欄（由上往下排），名稱與件數之間用點線連起來。≤760 都改一欄。
+// 用在網站導覽。
+@use "../helpers" as *;
+
+.numberList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  > li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-height: 44px;
+    font-weight: 500;
+    line-height: 44px;
+  }
+  a { @include link-quiet; }
+  .tagFlat { align-self: center; }
+  @include down("md") { column-gap: 32px; }
+  @include down("sm") { grid-template-columns: minmax(0, 1fr); }
+}
+
+.numberList.is-leader {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  @include down("sm") {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+}
+
+.numberList-number {
+  flex: none;
+  width: 30px;
+  color: $blue-700;
+  font-family: $font-number;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.numberList-line {
+  flex: 1;
+  min-width: 20px;
+  height: 4px;
+  background: radial-gradient(circle, $mark-soft 1.4px, transparent 1.7px) 0 50% / 9px 4px repeat-x;
+}
+
+.numberList-count {
+  flex: none;
+  color: $ink-soft;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}

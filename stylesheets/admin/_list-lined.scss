@@ -1,0 +1,20 @@
+// 一列一條線的清單：左邊文字與時間（-note），右邊一個連結。用在後台補答案頁的「客戶怎麼問」。
+@use "../helpers" as *;
+
+.listLined {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid $line;
+  list-style: none;
+  > li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid $line;
+  }
+  p { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .btnText { flex: none; margin-right: -14px; }      // 文字對齊右緣
+}
+.listLined-note { display: block; color: $ink-muted; font-variant-numeric: tabular-nums; }

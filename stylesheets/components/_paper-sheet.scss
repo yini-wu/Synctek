@@ -1,0 +1,85 @@
+// 白紙與左右分欄（版型 B 紙張頁）：消息內頁、線上報修、聯絡我們、隱私權政策、網站導覽、加入我們上半。
+// 一張 .paperSheet 裡放多個 .rowSplit：左欄標題 200、右欄內容，區塊之間一條線。≤980 改單欄。
+@use "../helpers" as *;
+
+.paperSheet {
+  padding-inline: 72px;
+  background: $white;
+  @include down("md") { padding-inline: 48px; }
+  @include down("sm") { padding-inline: 20px; }
+}
+
+.rowSplit {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px 64px;
+  padding-block: 64px;
+  + .rowSplit { border-top: 1px solid $line; }
+  @include down("md") {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 48px;
+  }
+  @include down("sm") { gap: 16px; padding-block: 40px; }
+}
+
+// 不分左右欄：標題在上、內容佔滿整張紙（隱私權政策的對照表）
+.rowSplit.is-full { grid-template-columns: minmax(0, 1fr); }
+// 左右兩欄的第一行文字對齊同一條基線（網站導覽的目錄）
+.rowSplit.is-baseline { align-items: baseline; }
+
+// 上下留白較小，一張紙裡有很多列時用（加入我們的福利制度）
+.rowSplit.is-compact {
+  padding-block: 32px;
+  @include down("sm") { padding-block: 24px; }
+}
+// 淺藍底的一塊，左欄 300 跟 .accordionRow 對齊，往左右凸出但文字仍對齊紙內其他內容（加入我們的怎麼寄履歷）
+.rowSplit.is-panel {
+  grid-template-columns: 300px minmax(0, 1fr);
+  column-gap: 40px;
+  margin-inline: -44px;
+  padding: 48px 44px;
+  border-top: 0;
+  background: $sky-100;
+  @include down("md") {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+  @include down("sm") { margin-inline: -12px; padding: 32px 12px; }
+}
+// 淺藍塊在最後時，下面露出一段白紙，跟左右一樣寬
+.paperSheet:has(> .rowSplit.is-panel:last-child) {
+  padding-bottom: 28px;
+  @include down("sm") { padding-bottom: 8px; }
+}
+
+.rowSplit-main { min-width: 0; }
+
+// 右欄的一句說明
+.rowSplit-note {
+  margin: 0;
+  color: $ink-soft;
+  + .numberList { margin-top: 14px; }
+}
+
+// 左欄的日期：桌機分兩行，改單欄後排成一行
+.rowSplit-date {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: $ink-muted;
+  font-size: 16px;
+  line-height: 1.7;
+  time {
+    color: $navy-900;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  @include down("md") {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 0 12px;
+  }
+  @include down("sm") { time { font-size: 18px; } }
+}

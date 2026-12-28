@@ -1,0 +1,54 @@
+/*! Bootstrap 5.3.9（MIT）客製版，由 stylesheets/vendor/bootstrap.scss 編譯，不可手改。 */
+// Bootstrap 客製入口：輸出 css/vendor/bootstrap.css。
+// 原始檔在 vendor/bootstrap/，不可修改；要改斷點、顏色、字體，改 helpers/_variables.scss 或這裡。
+// 需要更多 Bootstrap 元件時，在最下面加一行 @import（按鈕、卡片、導覽列本站有自己的元件，不要加）。
+@use "sass:map";
+@use "../helpers" as token;
+
+// ---- 變數覆寫 ----
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: map.get(token.$breakpoints, "sm") + 1px,     // 761
+  lg: map.get(token.$breakpoints, "md") + 1px,     // 981
+  xl: map.get(token.$breakpoints, "lg") + 1px,     // 1181
+  xxl: map.get(token.$breakpoints, "xl") + 1px     // 1401
+);
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px);
+$primary: token.$blue-700;
+$danger: token.$danger;
+$body-color: token.$ink;
+$link-color: token.$blue-700;
+$link-hover-color: token.$blue-800;
+$font-family-sans-serif: token.$font-body;
+$enable-smooth-scroll: false;
+$enable-rfs: false;
+
+// 視窗：直角、沒有框線與陰影，按鈕靠左
+$modal-md: 480px;
+$modal-inner-padding: 32px;
+$modal-content-color: token.$ink;
+$modal-content-border-width: 0;
+$modal-content-border-radius: 0;
+$modal-content-box-shadow-xs: none;
+$modal-content-box-shadow-sm-up: none;
+$modal-backdrop-bg: token.$navy-950;
+$modal-backdrop-opacity: .6;
+
+// ---- 必要設定（順序不可改）----
+@import "bootstrap/functions";
+@import "bootstrap/variables";
+@import "bootstrap/variables-dark";
+@import "bootstrap/maps";
+@import "bootstrap/mixins";
+@import "bootstrap/utilities";
+
+// ---- 用到的部分 ----
+@import "bootstrap/root";
+@import "bootstrap/reboot";
+@import "bootstrap/containers";
+@import "bootstrap/grid";
+@import "bootstrap/transitions";
+@import "bootstrap/close";
+@import "bootstrap/modal";
+@import "bootstrap/utilities/api";

@@ -1,0 +1,75 @@
+// 單選方塊：整塊都能點，選中轉主藍。用在線上報修的問題類型、聯絡我們的洽談類型。
+@use "../helpers" as *;
+
+.radioTileList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  @include down("sm") {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.radioTile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 22px 10px 18px;
+  border-radius: $radius-control;
+  box-shadow: inset 0 0 0 1.5px $control;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, box-shadow .25s;
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 2px solid $ink-placeholder;
+    border-radius: 50%;
+    appearance: none;
+    background: $white;
+    cursor: pointer;
+    &:focus-visible { outline: none; }                 // 外框畫在整塊上
+    &:checked { border-color: $white; background: radial-gradient(circle, $blue-700 0 4.5px, $white 5.5px); }
+  }
+  &:hover { background: $sky-75; box-shadow: inset 0 0 0 2px $blue-700; }
+  &:has(input:checked) { background: $blue-700; box-shadow: inset 0 0 0 1.5px $blue-700; color: $white; }
+  &:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  @include down("sm") { gap: 10px; padding: 10px 8px 10px 14px; }
+}
+
+// 直排，一列一個（後台處理狀態）
+.radioTileList.is-stacked { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+
+// 處理狀態三選一：裡面放 .statusMark。沒選中三顆都一樣（淺灰框、灰圖形），選中才換成該狀態的底色、圖形與文字變白
+.radioTile:is(.is-wait, .is-progress, .is-done) {
+  --mark: #{$ink-muted};
+  --mark-text: #{$ink};
+  --mark-weight: 500;
+  &:not(:hover, :has(input:checked)) { box-shadow: inset 0 0 0 1.5px $option-line; }
+  &:has(input:checked) {
+    --mark: #{$white};
+    --mark-text: #{$white};
+    --mark-weight: 700;
+    background: var(--tile);
+    box-shadow: none;
+  }
+  input:checked { background: radial-gradient(circle, var(--tile) 0 4.5px, $white 5.5px); }
+}
+.radioTile.is-wait { --tile: #{$status-wait}; }
+.radioTile.is-progress { --tile: #{$status-progress}; }
+.radioTile.is-done { --tile: #{$status-done}; }
+
+[aria-invalid="true"] > .radioTileList > .radioTile:not(:hover) { box-shadow: inset 0 0 0 2px $danger; }
+
+// 高對比模式會拿掉底色與陰影，改用系統的單選鈕
+@media (forced-colors: active) {
+  .radioTile { border: 1px solid; }
+  .radioTile input { appearance: auto; }
+}

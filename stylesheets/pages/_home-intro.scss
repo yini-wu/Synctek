@@ -1,0 +1,108 @@
+// 首頁進場動畫：Logo 拼合 → 橘點落下、紙角翻開 → Logo 飛到頁首、橘點飛到標題句尾 → 副標與按鈕浮上。
+// html.is-intro：等頁首載入，內容先不顯示；html.is-intro-run：開始播。兩個 class 播完都會移除。
+// 要不要播由 index.html 的 <head> 決定，終點座標由 js/modules/home-intro.js 量測後寫進變數。
+// 頁首的淡入寫在 components/_site-head.scss。
+@use "../helpers" as *;
+
+.homeIntro { display: none; }
+
+.is-intro {
+  .homeIntro {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 5;
+    display: block;
+    height: var(--hh);
+    pointer-events: none;
+  }
+}
+
+// 等待時：文字不顯示，紙角還沒翻開
+.is-intro:not(.is-intro-run) {
+  .homeIntro { visibility: hidden; }
+  .homeCover-copy, .homeCover-next { opacity: 0; }
+  .homeCover-fold { clip-path: var(--flat); animation: none; }
+}
+
+// 合體位置：水平置中，垂直在 43%（比正中央略高，看起來較平衡）
+.homeIntro-mark {
+  position: absolute;
+  left: calc(50% - .9855em);
+  top: calc(43% - .96em);
+  width: 1.971em;
+  height: 1.92em;
+  font-size: clamp(64px, 7.6vw, 112px);
+  line-height: 1;
+  @include down("sm") { font-size: 61px; }
+}
+.homeIntro-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 0 0;
+  .is-dot { display: none; }
+}
+.homeIntro-dot {
+  position: absolute;
+  left: 1.6445em;
+  top: 1.587em;
+  width: .333em;
+  height: .333em;
+  border-radius: 50%;
+  background: $orange;
+}
+
+.is-intro-run {
+  .homeIntro-logo {
+    animation: introFly .8s cubic-bezier(.65, 0, .3, 1) 1.5s forwards, introOut .22s linear 2.25s forwards;
+    .is-upper { --slide: -20.8px; --settle: .6px; animation: introJoin .42s linear .1s both; }
+    .is-lower { --slide: 20.8px; --settle: -.6px; animation: introJoin .42s linear .2s both; }
+  }
+  .homeIntro-dot {
+    animation:
+      introDrop .2s cubic-bezier(.55, 0, 1, .6) .8s both,
+      introToTitle .8s cubic-bezier(.65, 0, .3, 1) 1.5s forwards,
+      introOut .01s linear 2.32s forwards;
+  }
+  .homeCover-fold, .homeCover-fold.is-end { animation: coverFold .55s $ease-fold .8s backwards; }
+  .homeCover-next { animation: introShow .3s linear 1.3s backwards; }
+  .heroTitle { animation: introRise .7s $ease-out 1.5s both; }
+  .heroTitle .titleDot { animation: introShow .01s linear 2.3s backwards; }   // 橘點飛到定位才換成標題裡的句號
+  .homeCover-copy > .lead { animation: introRise .6s $ease-out 2.4s both; }
+  .homeCover-actions { animation: introRise .6s $ease-out 2.5s both; }
+
+  // 手機：橘點跟著 Logo 一起飛，不當句號
+  @include down("sm") {
+    .homeIntro-dot { display: none; }
+    .homeIntro-logo {
+      animation: introFly .7s cubic-bezier(.65, 0, .3, 1) 1s forwards, introOut .2s linear 1.62s forwards;
+      .is-dot { display: inline; animation: introDropSmall .2s cubic-bezier(.55, 0, 1, .6) .8s both; }
+    }
+    .heroTitle { animation-delay: 1.75s; }
+    .heroTitle .titleDot { animation: none; }
+    .homeCover-copy > .lead { animation-delay: 1.95s; }
+    .homeCover-actions { animation-delay: 2.05s; }
+  }
+}
+
+// Logo 上下兩塊沿 60° 斜角滑入，略過頭再回正
+@keyframes introJoin {
+  0% { opacity: 0; transform: translate(-12px, var(--slide)); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  25% { opacity: 1; }
+  82% { transform: translate(.35px, var(--settle)); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes introFly { to { transform: translate(var(--logo-x, 0), var(--logo-y, 0)) scale(var(--logo-scale, 1)); } }
+@keyframes introOut { to { opacity: 0; visibility: hidden; } }
+@keyframes introDrop {
+  from { opacity: 0; transform: translate(0, -.214em); }
+  40% { opacity: 1; }
+}
+@keyframes introDropSmall {
+  from { opacity: 0; transform: translate(0, -3.5px); }
+  40% { opacity: 1; }
+}
+@keyframes introToTitle { to { transform: translate(var(--dot-x, 0), var(--dot-y, 0)) scale(var(--dot-scale, 1)); } }
+@keyframes introRise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes introShow { from { opacity: 0; } }

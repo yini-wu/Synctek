@@ -1,0 +1,33 @@
+// 跳段連結：頁首裡的一排連結，跳到同一頁的各段。用在關於辛太。
+@use "../helpers" as *;
+
+.jumpList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    color: $blue-700;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 8px;
+    transition: text-decoration-color $dur-color;
+    &:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+    &::after {
+      content: "";
+      width: 11px;
+      height: 8px;
+      background: $orange;
+      @include triangle("down");
+    }
+  }
+  @include down("sm") { flex-direction: column; gap: 0; margin-top: 14px; }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+}

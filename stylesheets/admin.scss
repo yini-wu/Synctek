@@ -1,0 +1,32 @@
+// 後台編譯入口：Live Sass Compiler 會輸出 css/admin.css（不可手改）。只有後台頁面載入，排在 all.css 後面。
+// 這裡只放後台新增的元件；前台元件的修飾 class 寫在 components/ 原本的檔案。
+
+@use "admin/page-grid";
+@use "admin/sheet-plain";
+@use "admin/title-bar";
+@use "admin/tabs-paper";
+@use "admin/filter-row";
+@use "admin/table-rows";
+@use "admin/status-mark";
+@use "admin/dot-label";
+@use "admin/tag-round";
+@use "admin/count-badge";
+@use "admin/btn-icon";
+@use "admin/page-numbers";
+@use "admin/check-row";
+@use "admin/box-danger";
+@use "admin/link-back";
+@use "admin/split-aside";
+@use "admin/panel-blue";
+@use "admin/bar-bottom";
+@use "admin/edit-rows";
+@use "admin/action-grid";
+@use "admin/note-sky";
+@use "admin/editor-box";
+@use "admin/record-list";
+@use "admin/list-lined";
+@use "admin/switch-row";
+@use "admin/photo-frame";
+@use "admin/photo-thumb";
+@use "admin/photo-viewer";
+@use "admin/fold-row";

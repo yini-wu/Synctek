@@ -1,0 +1,74 @@
+// 置頂按鈕（全站）：右下角圓形，外圈是捲動進度。何時出現由 js/modules/btn-top.js 加上 is-shown。
+@use "../helpers" as *;
+
+.btnTop {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: $z-top;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: $white;
+  box-shadow: $shadow-float;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity $dur-color, transform $dur-color $ease-out, visibility 0s $dur-color, background-color .3s;
+  &.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity $dur-color, transform $dur-color $ease-out, visibility 0s, background-color .3s;
+  }
+  // 會浮在白底也會浮在深藍頁尾上：深藍圈外再加一圈白，兩種底色都看得到
+  &:focus-visible {
+    outline: 3px solid $navy-900;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px $white, 0 0 0 8px $white;
+  }
+  @include down("sm") { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+}
+
+.btnTop-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: $sky-100;
+  stroke-width: 3;
+  .is-bar { stroke: $blue-700; stroke-linecap: round; stroke-dasharray: 100 100; }
+}
+
+.btnTop-arrow {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: $navy-900;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s $ease-out;
+}
+
+.btnTop:is(:hover, :focus-visible) {
+  background: $navy-900;
+  .btnTop-ring { stroke: rgba($white, .18); }
+  .is-bar { stroke: $sky-300; }
+  .btnTop-arrow { stroke: $white; transform: translateY(-3px); }
+}
+
+// 不支援捲動動畫時，外圈直接是完整一圈
+@supports (animation-timeline: scroll()) {
+  .btnTop-ring .is-bar { animation: topRing linear both; animation-timeline: scroll(root block); }
+}
+@keyframes topRing {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}

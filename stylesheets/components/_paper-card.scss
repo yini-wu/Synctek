@@ -1,0 +1,191 @@
+// 案例卡片：一張紙，圖 2:1、標籤、標題、一行說明、單位。用在成功案例、案例詳頁的同類型案例。
+// 三層疊放：最底 -under（主藍與箭頭）、中間 -face（紙，被切掉一角）、最上 -fold（翻起的紙背），共用 --fold（掀開的邊長）。
+// 桌機滑過、聚焦時上移並掀角；手機按下才掀，由 js/modules/card-press.js 加上 is-pressed。
+@use "../helpers" as *;
+
+@property --fold { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+.gridCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include down("lg") { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @include down("sm") { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  &.is-three { @include up("lg") { grid-template-columns: repeat(3, minmax(0, 1fr)); } }      // 一排三張：放在 .sideSplit 右邊
+  &.is-swap { animation: gridCardsIn .45s ease-out; }      // 換篩選條件時淡入
+}
+@keyframes gridCardsIn { from { opacity: 0; } }
+
+.paperCard { display: flex; min-width: 0; }
+
+.paperCard-link {
+  --fold: 0px;
+  position: relative;
+  display: flex;
+  width: 100%;
+  color: $ink;
+  text-decoration: none;
+  transition: --fold $dur-move $ease-out, transform $dur-move $ease-out;
+  &:hover { color: $ink; }
+  @include down("sm") {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+}
+
+.paperCard-under,
+.paperCard-fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--fold);
+  height: var(--fold);
+}
+.paperCard-under {
+  overflow: hidden;
+  background: $blue-700;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  &::before {
+    content: "";
+    position: absolute;
+    right: 13px;
+    bottom: 13px;
+    width: 11px;
+    height: 13px;
+    background: $white;
+    @include triangle;
+    @include down("sm") { right: 9px; bottom: 9px; }
+  }
+}
+.paperCard-fold {
+  background: $grad-card-fold;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  pointer-events: none;
+}
+
+.paperCard-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: $white;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
+  &::after {                          // 底線：平常 18%，滑過拉滿
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: $grad-line;
+    transform: scaleX(.18);
+    transform-origin: left;
+    transition: transform .5s $ease-out;
+    @include down("sm") { height: 3px; }
+  }
+}
+
+.paperCard-photo {
+  display: block;
+  border-bottom: 1px solid $line-soft;      // 截圖底色是白的時候，跟下面的白底分開
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2;
+    object-fit: cover;
+  }
+}
+
+.paperCard-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 20px 16px;
+  @include down("sm") { padding: 12px 12px 14px; }
+}
+
+.paperCard-title {
+  margin-top: 10px;
+  color: $navy-900;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: pretty;
+  @include down("sm") { margin: 8px 0 12px; font-size: 16px; }
+}
+
+// 一句話說明固定一行，超過以 … 收尾；手機不顯示
+.paperCard-text {
+  max-width: 100%;
+  margin: 6px 0 12px;
+  overflow: hidden;
+  color: $ink-soft;
+  font-size: 16px;
+  line-height: 1.7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @include down("sm") { display: none; }
+}
+
+.paperCard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  color: $ink-muted;
+  font-size: 14px;
+  line-height: 1.5;
+  .arrowCircle { transition: opacity .2s; }
+  @include down("sm") {
+    gap: 8px;
+    font-size: 14px;
+    .arrowCircle { width: auto; height: auto; padding: 0; background: none; }      // 只留小三角，寬度讓給單位名稱
+  }
+}
+
+// ---- 掀開 ----
+@mixin lifted($fold) {
+  --fold: #{$fold};
+  .paperCard-face::after { transform: none; }
+  .arrowCircle { opacity: 0; }
+}
+// 滑過掛在外層 li，卡片上移時游標才不會掉出去而閃動
+@include up("sm") {
+  .paperCard:hover .paperCard-link,
+  .paperCard-link:focus-visible {
+    @include lifted(68px);
+    transform: translateY(-8px);
+  }
+}
+@include down("sm") {
+  .paperCard-link:focus-visible { @include lifted(52px); }
+  .paperCard-link.is-pressed {
+    @include lifted(52px);
+    transition: --fold .22s $ease-out;
+    .paperCard-face::after { transition-duration: .22s; }
+  }
+}
+
+// 卡片會跨在深藍與淺藍的交界上，外框改用 ::after 畫在內側（outline 會被裡面的紙蓋住），再加一圈白線，壓在截圖上也看得清楚
+.paperCard-link:focus-visible {
+  outline: none;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid $navy-900;
+    box-shadow: inset 0 0 0 2px $white;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paperCard:hover .paperCard-link,
+  .paperCard-link:focus-visible { transform: none; }
+}

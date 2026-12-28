@@ -1,0 +1,24 @@
+// 區塊標題列：區塊大標加一句說明，預設置中，.is-split 左右分開。用在首頁。
+@use "../helpers" as *;
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  .lead { max-width: 33em; text-wrap: balance; }      // 最後一行不會只剩兩三個字
+  @include down("sm") { gap: 16px; }
+}
+
+// 標題與說明上下排成一組，右邊放按鈕時用
+.sectionHead-text { display: flex; flex-direction: column; gap: 10px; }
+
+// 標題在左、說明（或按鈕）在右，同一列；手機改成上下
+.sectionHead.is-split {
+  flex-flow: row wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 48px;
+  text-align: left;
+}

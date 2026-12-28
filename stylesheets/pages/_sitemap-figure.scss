@@ -1,0 +1,64 @@
+// 網站導覽：縮小版的頁面，標出上方（U）、中央（C）、下方（Z）三個區塊的位置。
+@use "../helpers" as *;
+
+.sitemapFigure {
+  width: 100%;
+  max-width: 320px;
+  margin: 0;
+  figcaption {
+    margin-top: 14px;
+    color: $ink-muted;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+.sitemapFigure-page {
+  border: 1.5px solid $line;
+  background: $white;
+  > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px 64px 20px 20px;
+  }
+  i { display: block; height: 6px; background: $line-soft; }
+  b {
+    position: absolute;
+    right: 16px;
+    top: calc(50% - 18px);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: $blue-700;
+    color: $white;
+    font: 800 16px/36px #{$font-number};
+    text-align: center;
+  }
+  > .is-top {
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1.5px dashed $mark-soft;
+    i { width: 26px; }
+    i:first-child {
+      width: 18px;
+      height: 17px;
+      margin-right: 12px;
+      background: $blue-700;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+  }
+  > .is-center {
+    padding-block: 34px 40px;
+    border-bottom: 1.5px dashed $mark-soft;
+    i:first-child { width: 56%; height: 14px; margin-bottom: 8px; background: $navy-900; }
+    i:last-of-type { width: 66%; }
+  }
+  > .is-bottom {
+    background: $navy-900;
+    i { width: 70%; background: $net-deep-dot; }
+    i:first-child { width: 38%; }
+    b { background: $white; color: $navy-900; }
+  }
+}

@@ -1,0 +1,14 @@
+// 查無資料：白底方塊，一句標題、一句建議、一顆按鈕。用在成功案例篩選沒有結果時。
+@use "../helpers" as *;
+
+.boxEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 48px 44px;
+  background: $white;
+  color: $ink-soft;
+  > p { margin: 0; }
+  @include down("sm") { padding: 32px 24px; }
+}

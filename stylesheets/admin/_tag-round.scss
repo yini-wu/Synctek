@@ -1,0 +1,14 @@
+// 圓角淺藍標籤：標在名稱旁邊，例如「目前登入」。用在後台帳號列表、編輯自己的帳號。
+@use "../helpers" as *;
+
+.tagRound {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 14px;
+  background: $sky-100;
+  color: $blue-800;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}

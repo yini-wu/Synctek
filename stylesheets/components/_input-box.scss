@@ -1,0 +1,43 @@
+// 輸入框：單行 <input> 與多行 <textarea>。用在線上報修、聯絡我們。錯誤狀態看 aria-invalid="true"。
+@use "../helpers" as *;
+
+.inputBox {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 1.5px solid $control;
+  border-radius: $radius-control;
+  appearance: none;
+  background: $white;
+  color: $ink;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.6;
+  &:hover { border-color: $blue-700; }
+  &:focus { border-color: $navy-900; outline: 3px solid var(--focus); outline-offset: 2px; }
+  &::placeholder { color: $ink-placeholder; opacity: 1; }
+  &[aria-invalid="true"] { border: 2px solid $danger; background: $danger-bg; }
+  &:disabled { border-color: $line; background: $control-off; color: $ink-muted; opacity: 1; }
+  &.is-sm { min-height: 48px; padding: 8px 16px; font-size: 16px; }      // 篩選列：跟下拉選單、小型按鈕等高
+  @include down("sm") { padding-inline: 16px; font-size: 16px; }      // 不可小於 16，iPhone 會自動放大畫面
+}
+
+// 標題欄位（後台編輯頁）
+.inputBox.is-title {
+  min-height: 62px;
+  color: $navy-900;
+  font-size: 20px;
+  font-weight: 700;
+  &::placeholder { font-weight: 400; }
+  @include down("sm") { min-height: 56px; font-size: 18px; }
+}
+
+textarea.inputBox { padding-block: 16px; line-height: 1.8; resize: vertical; }
+
+// .is-fit：<textarea rows="1">，平常跟單行一樣高，字多了自動變高（替代文字、功能說明）。不支援的瀏覽器維持一行、可以自己拉高
+textarea.inputBox.is-fit {
+  padding-block: 12px;
+  line-height: 1.6;
+  @supports (field-sizing: content) { field-sizing: content; height: auto; resize: none; }
+}

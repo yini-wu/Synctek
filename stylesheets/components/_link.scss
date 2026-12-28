@@ -1,0 +1,13 @@
+// 句中連結：常駐底線。用在全站內文與說明。
+@use "../helpers" as *;
+
+.linkText {
+  color: $blue-700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  &:hover { color: $blue-800; }
+  .on-deep & {
+    color: $white;
+    &:hover { color: $sky-300; }
+  }
+}

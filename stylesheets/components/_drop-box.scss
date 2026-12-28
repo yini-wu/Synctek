@@ -1,0 +1,59 @@
+// 上傳區：按鈕、說明，可以拖放；下面是已選的檔案。用在線上報修的截圖、聯絡我們的附件。行為在 js/modules/file-drop.js。
+@use "../helpers" as *;
+
+.dropBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  padding: 24px;
+  border: 1.5px dashed $control;
+  border-radius: $radius-control;
+  background: $sky-25;
+  transition: background-color .25s, border-color .25s;
+  &.is-over { border-color: $blue-700; background: $sky-100; }
+  > .fieldHint { flex: 1 1 260px; margin: 0; }
+  @include down("sm") {
+    padding: 20px;
+    > .btnCutCorner { width: 100%; }
+    > .fieldHint { flex-basis: 100%; }
+  }
+}
+
+.dropBox-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  > li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 8px 8px 20px;
+    border-radius: $radius-control;
+    background: $sky-75;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+.dropBox-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dropBox-remove {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-control;
+  background: none;
+  color: $danger;
+  cursor: pointer;
+  transition: background-color .25s, color .25s;
+  svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  &:is(:hover, :focus-visible) { background: $danger; color: $white; }
+}
+
+.dropBox-size { margin-left: 10px; color: $ink-muted; white-space: nowrap; }

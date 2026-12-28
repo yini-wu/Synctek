@@ -1,0 +1,292 @@
+// AI 聊天的視窗（全站）：標題列、對話泡泡、連結、報修卡片、輸入列、語音輸入。
+// 桌機在按鈕左邊，高度由內容撐開、太長時對話區自己捲；寬 600 以下佔滿畫面。行為在 js/modules/chat.js。
+@use "../helpers" as *;
+
+.chatPanel {
+  position: fixed;
+  inset: auto 110px 28px auto;
+  z-index: $z-chat-panel;
+  flex-direction: column;
+  width: min(420px, 100% - 134px);
+  max-width: none;
+  height: auto;
+  max-height: calc(100% - 128px);      // 上方留給頁首選單
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $ink;
+  font-size: 16px;
+  line-height: 1.75;
+  overflow: visible;
+  &[open] { display: flex; animation: chatIn $dur-color $ease-out; }
+  &::backdrop { background: transparent; }
+  p, dl, dd { margin: 0; }
+  button, textarea { color: inherit; font: inherit; }
+  button { cursor: pointer; }
+  @media (max-height: 700px) { max-height: calc(100% - 44px); }
+  @include down("sm") { inset: auto 88px 16px auto; width: min(420px, 100% - 108px); }
+  @include down("chat") {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding-top: 20px;
+    background: $sky-100;
+  }
+}
+@keyframes chatIn { from { opacity: 0; transform: translateY(20px); } }
+
+// ---- 站在視窗上緣的紙娃娃 ----
+.chatPanel-doll {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 92px;
+  margin: 0 0 -30px 26px;
+  overflow: visible;
+  animation: chatPop .5s cubic-bezier(.2, .9, .3, 1.2) .12s backwards;
+  path, circle { stroke-linecap: round; }
+  .is-edge { fill: none; stroke: $white; stroke-width: 18; }
+  .is-edge-body { fill: $white; stroke: $white; stroke-width: 9; }
+  .is-edge-head { fill: $white; }
+  .is-limb { fill: none; stroke: $blue-700; stroke-width: 9; }
+  .is-body { fill: $blue-700; }
+  .is-gear { fill: none; stroke: $orange; stroke-width: 4; }
+  .is-ear { stroke-width: 7; }
+}
+.chatPanel-arm { transform-origin: 60px 57px; }
+.chatPanel.is-waiting .chatPanel-arm { animation: chatWave .5s ease-in-out 10 alternate; }   // 裝飾，5 秒停下
+@keyframes chatPop { from { transform: translateY(70%); } }
+
+.chatPanel-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: $radius-chat;
+  background: $white;
+  box-shadow: 0 0 0 1px $line, $shadow-panel;
+  overflow: hidden;
+  @include down("chat") { flex: 1; border-radius: $radius-chat $radius-chat 0 0; box-shadow: none; }
+}
+
+// ---- 標題列 ----
+.chatPanel-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 14px 14px 24px;
+  border-bottom: 1px solid $line-soft;
+  p { color: $ink-muted; font-size: 14px; line-height: 1.6; }
+  @include down("chat") { padding-left: 20px; }
+}
+.chatPanel-heading { flex: 1; min-width: 0; }
+.chatPanel-title {
+  margin: 0;
+  color: $navy-900;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .05em;
+}
+.chatPanel-tool, .chatInput-button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color .25s;
+  &:hover { background: $sky-100; }
+  &:focus-visible { outline-offset: -3px; }      // 貼著視窗邊緣，外框畫在內側才不會被切掉
+  svg { width: 22px; height: 22px; fill: none; stroke: $navy-900; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+// ---- 對話區 ----
+.chatPanel-log {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 22px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  &:focus-visible { outline-offset: -3px; }
+  @include down("chat") { padding: 20px; }
+}
+.chatMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-right: 28px;
+  &.is-me { align-items: flex-end; margin: 0 0 0 48px; }
+}
+.chatBubble {
+  padding: 11px 16px;
+  border-radius: 4px 16px 16px;
+  background: $sky-band;
+  overflow-wrap: anywhere;
+  &.is-me { border-radius: 16px 16px 4px; background: $blue-700; color: $white; }
+  &.is-error { background: $white; box-shadow: inset 0 0 0 1.5px $danger; color: $ink; }
+}
+.chatBubble-text { white-space: pre-line; }
+
+// 等待回覆：三個點，最後一個是品牌橘點。表示「還在處理」，會持續到回覆為止
+.chatWaiting {
+  display: flex;
+  gap: 7px;
+  padding: 16px 18px;
+  border-radius: 4px 16px 16px;
+  background: $sky-band;
+  i { width: 9px; height: 9px; border-radius: 50%; background: $mark-soft; animation: chatDot 1s ease-in-out infinite alternate; }
+  i:nth-of-type(2) { animation-delay: .2s; }
+  i:nth-of-type(3) { background: $orange; animation-delay: .4s; }
+}
+@keyframes chatDot {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-4px); }
+}
+
+// 可以點的一列：常見問題（按鈕）、站內連結與電話（連結）
+.chatLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1.5px solid $line;
+  border-radius: $radius-control;
+  background: $white;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color .25s, border-color .25s;
+  .chatPanel & { color: $navy-900; font-size: 16px; font-weight: 500; line-height: 1.6; }
+  &:hover { background: $sky-100; border-color: $blue-700; }
+  &::after { content: ""; flex: none; width: 8px; height: 11px; background: $blue-700; @include triangle; }
+}
+
+.chatFailed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: $danger;
+  font-size: 16px;
+  font-weight: 500;
+  button {
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: $radius-control;
+    background: transparent;
+    color: $blue-700;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+// ---- 整理好的報修內容 ----
+.chatCard {
+  width: 100%;
+  padding: 18px 18px 20px;
+  border: 1.5px solid $line;
+  border-radius: 12px;
+  dl { display: grid; gap: 8px; margin-bottom: 16px; }
+  dt { color: $ink-muted; font-size: 14px; font-weight: 400; line-height: 1.6; }
+  dd { font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+}
+.chatCard-title { margin: 0 0 10px; color: $navy-900; font-size: 16px; font-weight: 700; line-height: 1.75; }
+.chatPanel .chatCard-note { margin-top: 10px; color: $ink-muted; font-size: 14px; line-height: 1.6; }
+
+// ---- 視窗裡的按鈕：圓角，跟對話泡泡一致（全站其他地方用 .btnCutCorner）----
+.chatButton {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 4px 18px;
+  border: 1.5px solid $blue-700;
+  border-radius: $radius-control;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .25s, border-color .25s;
+  .chatPanel & { font-weight: 700; }
+  .chatPanel &.is-line { background: $white; color: $blue-700; }
+  .chatPanel &.is-line:hover { background: $sky-100; }
+  .chatPanel &.is-fill { background: $blue-700; color: $white; }
+  .chatPanel &.is-fill:hover { background: $navy-900; border-color: $navy-900; }
+}
+
+// ---- 輸入列 ----
+.chatPanel-foot { flex: none; padding: 14px 16px; border-top: 1px solid $line-soft; }
+.chatPanel-hint {
+  color: $blue-800;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  .chatPanel &:not(:empty) { margin: 0 4px 10px; }
+  &.is-error { color: $danger; }
+}
+.chatPanel .chatPanel-note { margin: 10px 4px 0; color: $ink-muted; font-size: 14px; line-height: 1.65; }
+
+.chatInput {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 5px;
+  border: 1.5px solid $control;
+  border-radius: 14px;
+  background: $white;
+  &:has(textarea:focus) { border-color: $navy-900; box-shadow: 0 0 0 2px $navy-900; }
+  textarea {
+    flex: 1;
+    min-width: 0;
+    max-height: 7em;
+    padding: 8px 4px 8px 12px;
+    border: 0;
+    outline: 0;                  // 焦點外框由 .chatInput 整塊顯示
+    background: transparent;
+    line-height: 1.65;
+    resize: none;
+    field-sizing: content;
+  }
+  textarea::placeholder { color: $ink-placeholder; opacity: 1; }
+}
+.chatInput-button {
+  background: $sky-100;
+  &:hover { background: $fold-dark; }
+  &:focus-visible { outline-offset: 2px; }
+  &.is-fill { background: $blue-700; }
+  &.is-fill svg { stroke: $white; }
+  &.is-fill:hover { background: $navy-900; }
+}
+
+// ---- 語音輸入：橘點帶頭的聲波（裝飾，不代表真的音量），下面即時顯示聽到的字 ----
+.chatVoice { flex: none; padding: 20px 24px 22px; border-top: 1px solid $line-soft; background: $sky-band; }
+.chatPanel .chatVoice-state { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; color: $blue-800; font-size: 16px; font-weight: 700; }
+.chatVoice-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  b { width: 14px; height: 14px; border-radius: 50%; background: $orange; }
+  i { width: 4px; height: 22px; border-radius: 2px; background: $blue-700; animation: chatBar .55s ease-in-out infinite alternate; }
+  i:nth-of-type(2n) { height: 14px; animation-delay: .18s; }
+  i:nth-of-type(3n) { height: 28px; animation-delay: .3s; }
+}
+@keyframes chatBar { to { transform: scaleY(.35); } }
+.chatPanel .chatVoice-heard { margin-bottom: 18px; color: $navy-900; font-size: 20px; font-weight: 500; line-height: 1.7; overflow-wrap: anywhere; }
+.chatVoice-actions { display: flex; gap: 12px; }
+
+.chatPanel [hidden] { display: none; }

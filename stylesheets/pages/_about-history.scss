@@ -1,0 +1,276 @@
+// 關於辛太：發展歷程。一疊紙，每個階段一張，下緣是一排手牽手的紙娃娃。
+// 預設是往下排的攤開版；紙放得進畫面、沒開減少動態時，js/modules/page-peel.js 加上 is-pinned 變成翻頁版。
+// 寬 1100 以下的翻頁版：年份按鈕橫排在紙的上方。
+// 祖先不可用 overflow: hidden，會讓 sticky 失效。
+@use "../helpers" as *;
+
+.peelBox {
+  position: relative;
+  overflow: clip;
+  padding-block: 112px 184px;
+  background: $grad-history;
+  .lead { margin-top: 8px; }
+  @include down("sm") { padding-block: 72px 124px; }
+}
+
+// ---- 背景：兩張淡淡的大紙、紙張顆粒、紙娃娃 ----
+.peelBox-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.peelBox-scene {
+  position: relative;
+  flex: none;
+  height: 900px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: $paper-grain;
+  }
+  @include down("sm") {
+    height: 560px;
+    > svg { inset: 0 -190px auto auto; width: 900px; height: 506px; }
+  }
+}
+
+.peelPeople {
+  flex: none;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  @include down("sm") { width: 960px; }
+  .is-person { transition: transform .7s cubic-bezier(.2, .9, .3, 1.15); }
+  .is-link { transition: opacity .35s .55s; }
+  .is-wave { opacity: 0; transition: opacity .3s; }      // 最後一個人舉手等下一批，只在翻頁版出現
+  @for $i from 1 through 4 {
+    .is-late-#{$i} { transition-delay: $i * .09s; }
+  }
+}
+
+// ---- 紙 ----
+.peelTrack { position: relative; }
+// 標題與副標：翻頁時跟紙一起停在畫面上，疊在翻起的紙上面
+.peelHead {
+  position: relative;
+  z-index: 6;
+  margin-bottom: 40px;
+  pointer-events: none;
+  @include down("sm") { margin-bottom: 28px; }
+}
+.peelMark { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
+// 量手機畫面的高度：網址列展開時的高度，不隨收放改變
+.peelProbe { position: absolute; left: 0; top: 0; width: 1px; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
+.peelPile {
+  position: relative;
+  > ol { display: grid; min-width: 0; margin: 0; padding: 0; list-style: none; }
+}
+
+.peelSheet {
+  --fold-w: 130px;
+  --fold-h: 104px;
+  --flap-dark: #{$flap-dark};
+  --flap-mid: #{$flap-mid};
+  --flap-light: #{$flap-light};
+  position: relative;
+  display: flex;
+  min-width: 0;
+  @for $i from 1 through 5 {
+    &:nth-child(#{$i}) { z-index: 6 - $i; }
+  }
+  + .peelSheet { margin-top: calc(var(--fold-h) * -1); }
+  @include down("sm") { --fold-w: 84px; --fold-h: 68px; }
+}
+
+.peelSheet-face {
+  position: relative;
+  width: 100%;
+  background: $white;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold-h)), calc(100% - var(--fold-w)) 100%, 0 100%);
+  .peelSheet.is-deep & { background: $grad-deep; color: $on-deep-soft; }
+  .peelSheet:last-child & { clip-path: none; }
+}
+
+.peelSheet-flap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--fold-w);
+  height: calc(var(--fold-h) * 1.22);
+  background: linear-gradient(334.04deg, var(--flap-dark) calc(var(--fold-w) * .5787), var(--flap-mid) calc(var(--fold-w) * .931), var(--flap-light) calc(var(--fold-w) * 1.219));
+  clip-path: polygon(0 100%, 100% calc(100% - var(--fold-h)), calc(100% - var(--fold-w) * .7803) calc(100% - var(--fold-w) * .9757));
+  pointer-events: none;
+  .peelSheet:last-child & { display: none; }
+}
+
+// 紙紋：稿紙、表單、連續報表紙、方格紙、深藍的連線
+.peelSheet-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  // 線條到文字後面就變淡，不干擾閱讀
+  &.is-faded {
+    opacity: .3;
+    -webkit-mask-image: linear-gradient(90deg, #000 26%, rgba(0, 0, 0, .28) 42% 78%, #000 96%);
+    mask-image: linear-gradient(90deg, #000 26%, rgba(0, 0, 0, .28) 42% 78%, #000 96%);
+  }
+  &.is-net { left: auto; width: 160px; overflow: visible; }
+  @include down("md") { &.is-net { opacity: .35; } }
+  @include down("sm") {
+    &.is-faded { opacity: .15; -webkit-mask-image: none; mask-image: none; }
+    .is-edge { display: none; }      // 左緣的裝訂線與送紙孔
+  }
+}
+
+.peelSheet-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px 64px;
+  padding: 72px 72px calc(var(--fold-h) + 8px);
+  .peelSheet + .peelSheet & { padding-top: calc(var(--fold-h) + 56px); }
+  .peelSheet:last-child & { padding-bottom: 80px; }
+  @include down("md") { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-inline: 56px; }
+  @include down("sm") {
+    padding: 36px 24px calc(var(--fold-h) + 4px);
+    .peelSheet + .peelSheet & { padding-top: calc(var(--fold-h) + 32px); }
+    .peelSheet:last-child & { padding-bottom: 48px; }
+  }
+}
+
+.peelSheet-year {
+  margin: 0;
+  color: $blue-700;
+  font-family: $font-number;
+  font-size: 116px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  .is-deep & { color: $white; }
+  &.is-word { font-size: 84px; line-height: 1.3; letter-spacing: .04em; }      // 中文，例如「現在」
+  &.is-long { font-size: 64px; line-height: 1.5; letter-spacing: .04em; }      // 四個中文字
+  @include down("md") { font-size: 92px; &.is-word { font-size: 68px; } &.is-long { font-size: 52px; } }
+  @include down("sm") { font-size: 68px; &.is-word { font-size: 48px; } &.is-long { font-size: 38px; } }
+}
+
+.peelSheet-title {
+  margin: 0;
+  padding-top: 12px;
+  color: $navy-900;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .04em;
+  text-wrap: balance;      // 換行時不會只剩一個字
+  .is-deep & { color: $white; }
+  @include down("sm") { padding-top: 4px; font-size: 24px; }
+}
+
+.peelSheet-text {
+  min-width: 0;
+  p { max-width: 30em; margin: 10px 0 0; text-wrap: pretty; }
+  .listMark { margin-top: 16px; }
+  .linkText { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; }
+}
+
+// 右側年份按鈕：像資料夾的分頁，只在翻頁版出現
+.peelTabs { display: none; }
+
+// ---- 翻頁版 ----
+.peelBox.is-pinned {
+  .peelBox-scene { position: sticky; top: 0; height: 100vh; height: 100lvh; -webkit-mask-image: none; mask-image: none; }
+  .peelPeople { position: sticky; bottom: 0; }
+
+  .peelPile {
+    position: sticky;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 104px;
+  }
+  .peelHead {
+    grid-column: 1 / -1;
+    margin-bottom: 32px;
+    @media (max-height: 800px) { margin-bottom: 20px; }
+    @include down("sm") { margin-bottom: 10px; .lead { margin-top: 0; } }
+  }
+  .peelSheet { grid-area: 1 / 1; margin: 0; }
+  .peelSheet.is-gone { visibility: hidden; }
+  .peelSheet-face { will-change: clip-path; }
+  .peelSheet-flap { right: auto; bottom: auto; left: 0; top: 0; width: 0; height: 0; background: none; clip-path: none; }
+  .peelSheet .peelSheet-body {
+    grid-template-columns: 400px minmax(0, 1fr);
+    padding: 104px 72px 136px;
+    // 視窗較矮時紙縮矮一點，下面留位置給紙娃娃
+    @media (max-height: 800px) { padding-block: 52px 72px; }
+    @include down("nav") { grid-template-columns: 340px minmax(0, 1fr); padding: 72px 72px 112px; }
+    @include down("md") { grid-template-columns: minmax(0, 1fr); padding: 56px 56px 112px; }
+    @include down("sm") { padding: 20px 24px 44px; }
+  }
+  @include up("nav") {
+    .peelSheet-year { font-size: 148px; &.is-word { font-size: 112px; } &.is-long { font-size: 72px; } }
+    .peelSheet-title { padding-top: 20px; }
+  }
+
+  .peelTabs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 36px 0;
+    list-style: none;
+    @media (max-height: 800px) { padding-block: 16px; }
+    button {
+      display: flex;
+      align-items: center;
+      width: 84px;
+      min-height: 56px;
+      padding: 0 0 0 16px;
+      border: 0;
+      border-radius: 0 10px 10px 0;
+      background: $year-tab;
+      color: $navy-900;
+      font: 700 16px/1.5 #{$font-number};
+      transition: width .3s $ease-out, background-color .3s, color .3s;
+      &:hover { width: 94px; background: $year-tab-hover; }
+      &.is-current { width: 104px; background: $white; color: $blue-700; }
+    }
+    li:last-child .is-current { background: $navy-900; color: $white; }
+  }
+
+  @include down("sm") { .peelSheet-year:not(.is-word, .is-long) { font-size: 56px; } }
+
+  // 手機、平板：年份按鈕橫排在紙的上方，翻起的紙會從它上面蓋過去
+  @include down("nav") {
+    .peelPile { grid-template-columns: minmax(0, 1fr); > ol { grid-row: 3; } }
+    .peelTabs {
+      flex-direction: row;
+      grid-row: 2;
+      gap: 4px;
+      padding: 0;
+      li { flex: 0 1 104px; }
+      button, button:hover, button.is-current { width: 100%; }
+      button { justify-content: center; min-height: 44px; padding: 0; border-radius: 10px 10px 0 0; }
+    }
+  }
+
+  // 還沒輪到的人先在畫面下方，手先不顯示
+  @for $step from 1 through 4 {
+    &[data-peel-step="#{$step}"] {
+      @for $group from $step + 1 through 5 {
+        .is-person.is-group-#{$group} { transform: translateY(140px); }
+        .is-link.is-group-#{$group} { opacity: 0; transition-delay: 0s; }
+      }
+      .is-wave.is-step-#{$step} { opacity: 1; transition-delay: .4s; }
+    }
+  }
+}

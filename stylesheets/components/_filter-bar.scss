@@ -1,0 +1,32 @@
+// 篩選列：左邊是目前條件與件數，右邊是下拉選單，放在深藍帶的頁籤下方。用在成功案例。
+@use "../helpers" as *;
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 24px 0 28px;
+  color: $on-deep-soft;
+  @include down("sm") { gap: 10px; padding: 14px 0 24px; }
+}
+
+.filterBar-count {
+  margin: 0;
+  line-height: 1.7;
+  b { color: $white; }
+}
+
+.filterBar-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  label { flex: none; }
+  @include down("sm") {
+    width: 100%;
+    .selectBox { flex: 1; min-width: 0; }
+  }
+}

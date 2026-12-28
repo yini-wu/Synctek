@@ -1,0 +1,134 @@
+// 大型主打面板：左邊一件主打（圖、分類、標題、說明、按鈕），右邊淺藍挑選清單，右上與左下切角。用在首頁成功案例。
+// 換內容由 js/modules/feature-picker.js 處理，is-swap 是切換時的進場動畫。
+@use "../helpers" as *;
+
+.featurePanel { filter: $shadow-sheet; }
+
+.featurePanel-paper {
+  --cut: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  background: $white;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  @include down("md") { grid-template-columns: minmax(0, 1fr); }
+}
+
+// ---- 左：主打 ----
+.featurePanel-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+  padding: 40px 40px 48px;
+  > p { margin: 0; }
+  @include down("sm") { gap: 16px; padding: 24px 20px 32px; }
+}
+
+.featurePanel-photo {
+  position: relative;
+  width: 100%;
+  margin-bottom: 4px;
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2;
+    object-fit: cover;
+    background: $line-soft;
+    box-shadow: 0 0 0 1px $line-soft;
+  }
+  // 右下深藍三角與橘點
+  &::before, &::after { content: ""; position: absolute; }
+  &::before {
+    right: -12px;
+    bottom: -12px;
+    width: 64px;
+    height: 64px;
+    background: $navy-900;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  &::after {
+    right: 14px;
+    bottom: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $orange;
+  }
+}
+
+.featurePanel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: $ink-muted;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.featurePanel-text { max-width: 36em; color: $ink-soft; }
+
+// ---- 右：挑選清單，每個類型一組，只顯示一組 ----
+.featurePanel-side {
+  display: grid;
+  min-width: 0;
+  background: $sky-50;
+}
+.featurePanel-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 40px 28px;
+  &[hidden] { display: none; }
+  > .linkText {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-block: 8px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  @include down("md") { > .linkText { margin-left: 28px; } }      // 單欄時清單在左下切角上方，往右讓開
+  @include down("sm") {
+    gap: 16px;
+    padding: 24px 0;
+    > .linkText { margin-left: 40px; }
+  }
+}
+.featurePanel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  h3 {
+    margin: 0;
+    color: $navy-900;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    @include down("sm") { font-size: 18px; }
+  }
+  p {
+    flex: none;
+    margin: 0;
+    color: $ink-muted;
+    font-size: 14px;
+  }
+  @include down("sm") { padding-inline: $gutter-mobile; }
+}
+
+// ---- 切換動畫：主打從右淡入、圖片放大；換類型時清單依序浮上 ----
+@media (prefers-reduced-motion: no-preference) {
+  .featurePanel-main.is-swap {
+    animation: featureIn .6s $ease-out both;
+    .featurePanel-photo { animation: featurePhotoIn .7s $ease-out both; }
+  }
+  .featurePanel-group.is-swap .pickList > li {
+    animation: featurePickIn .5s $ease-out both;
+    @for $i from 1 through 5 { &:nth-child(#{$i}) { animation-delay: #{.03 + $i * .07}s; } }
+  }
+}
+@keyframes featureIn { from { opacity: 0; transform: translateX(32px); } }
+@keyframes featurePhotoIn { from { opacity: 0; transform: scale(.96); } }
+@keyframes featurePickIn { from { opacity: 0; transform: translateY(12px); } }

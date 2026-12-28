@@ -1,0 +1,12 @@
+// 方形淺藍標籤：案例分類、必填、目前頁面。用在成功案例、案例詳頁、表單、網站導覽。
+@use "../helpers" as *;
+
+.tagFlat {
+  display: inline-block;
+  padding: 1px 10px;
+  background: $sky-100;
+  color: $blue-800;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}

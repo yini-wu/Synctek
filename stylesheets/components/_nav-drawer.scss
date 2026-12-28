@@ -1,0 +1,97 @@
+// 手機全螢幕選單（全站，寬 1100 以下）：五個項目、兩顆按鈕、切換成電腦版、電話與信箱。
+// 開合由 js/modules/nav-drawer.js 加上 is-open。
+@use "../helpers" as *;
+
+.navDrawer {
+  display: none;
+  @include down("nav") {
+    position: fixed;
+    inset: 0;
+    z-index: $z-drawer;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 96px max(24px, calc(50% - 280px)) 40px;      // 上方讓出頁首高度；平板時內容置中，最寬 560
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: $white;
+    @include down("sm") { padding-top: 84px; }
+    opacity: 0;
+    visibility: hidden;           // 收起時 Tab 不會停進來
+    transform: translateY(-12px);
+    transition: opacity .3s, transform $dur-color $ease-out, visibility 0s $dur-color;
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity .3s, transform $dur-color $ease-out, visibility 0s;
+    }
+  }
+}
+
+.navDrawer-list {
+  display: flex;
+  flex-direction: column;
+  a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    border-bottom: 1px solid $line-soft;
+    color: $ink;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-decoration: none;
+    &.is-current {
+      color: $navy-900;
+      font-weight: 700;
+      .navDrawer-number { color: $orange; }
+    }
+    &:focus-visible { outline-offset: -3px; }
+  }
+}
+
+// 01～05 是純裝飾，HTML 要加 aria-hidden="true"
+.navDrawer-number {
+  flex: none;
+  width: 20px;                    // 固定寬度，項目名稱才會對齊
+  color: $mark-soft;
+  font-family: $font-number;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.navDrawer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.navDrawer-contact {
+  margin: auto 0 0;               // 推到選單最下方
+  font-size: 16px;
+  line-height: 1.7;
+  a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    color: $ink-muted;
+    text-decoration: none;
+  }
+}
+
+// 後台：清單前的問候、項目右邊的件數
+.navDrawer-hello { margin: 0 0 -20px; color: $ink-muted; font-size: 16px; font-weight: 500; }
+.navDrawer-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: $ink-muted;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

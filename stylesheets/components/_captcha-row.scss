@@ -1,0 +1,33 @@
+// 驗證碼：圖片、輸入框、換一張、播放語音。用在線上報修、聯絡我們。圖片由後端產生。
+@use "../helpers" as *;
+
+.captchaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  .inputBox {
+    width: 200px;
+    letter-spacing: .16em;
+    font-variant-numeric: tabular-nums;
+    &::placeholder { letter-spacing: 0; }
+  }
+  @include down("sm") {
+    .inputBox { flex: 1 1 130px; width: auto; min-width: 0; }
+  }
+}
+
+.captchaRow-image {
+  flex: none;
+  width: 176px;
+  height: 56px;
+  border-radius: $radius-control;
+  background: $sky-100;
+  @include down("sm") { width: 160px; }
+}
+
+.captchaRow-tools {
+  display: flex;
+  flex-wrap: wrap;
+  @include down("sm") { flex-basis: 100%; margin-left: -14px; }      // 文字按鈕的內距往外推，圖示對齊左緣
+}

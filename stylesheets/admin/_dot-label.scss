@@ -1,0 +1,16 @@
+// 橘點加粗體字：列表裡的標記，例如「置頂」。用在後台最新消息列表。
+@use "../helpers" as *;
+
+.dotLabel {
+  display: inline-flex;
+  vertical-align: top;        // 跟同一排的日期、狀態對齊
+  align-items: center;
+  gap: 8px;
+  color: $navy-900;
+  font-weight: 700;
+  white-space: nowrap;
+  &::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: $orange; }
+}
+
+// 高對比模式會拿掉底色
+@media (forced-colors: active) { .dotLabel::before { forced-color-adjust: none; } }

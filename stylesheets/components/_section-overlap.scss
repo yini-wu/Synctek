@@ -1,0 +1,35 @@
+// 深藍帶與往上壓的內容（版型 A 列表頁、版型 B 紙張頁）。
+// .sectionNavy 下方多留 --overlap，.sectionOverlap 用負邊界往上壓同樣的距離，高度都由內容撐開。
+@use "../helpers" as *;
+
+:root {
+  --overlap: 200px;
+  @include down("sm") { --overlap: 160px; }
+}
+
+.sectionNavy {
+  position: relative;
+  isolation: isolate;
+  padding: 64px 0 var(--overlap);
+  color: $white;
+  @include down("sm") { padding-top: 36px; }
+  // 底色往上多鋪 130px 墊在頁首的紙下，紙角掀開露出的就是它
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -130px 0 0;
+    z-index: -1;
+    background: $grad-deep;
+  }
+}
+
+// 淺藍底從深藍帶的下緣開始鋪，上面重疊的部分保持透明
+.sectionOverlap {
+  position: relative;
+  margin-top: calc(var(--overlap) * -1);
+  padding-bottom: 96px;
+  background: $grad-sky 0 var(--overlap) / 100% calc(100% - var(--overlap)) no-repeat;
+  @include down("sm") { padding-bottom: 72px; }
+  &.is-last { @include up("lg") { padding-bottom: 160px; } }   // 頁面最後一塊：多留給往上凸的頁尾地圖
+  &.is-white { background: none; }          // 下半是白底（首頁成功案例）
+}

@@ -1,0 +1,37 @@
+// 收尾列：左邊件數、中間灰線、右邊外框按鈕。用在版型 A 列表頁、消息內頁。
+// 放在 .sectionOverlap 裡面，下方留白由 .sectionOverlap 負責；全部顯示完由 js/modules/show-more.js 移除整列。
+@use "../helpers" as *;
+
+.listFooter {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 56px;
+  @include down("sm") {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 28px;
+    .btnCutCorner { width: 100%; }
+  }
+}
+
+.listFooter-count {
+  flex: none;
+  margin: 0;
+  color: $ink-muted;
+  font-size: 16px;
+  line-height: 1.6;
+  b {
+    color: $navy-900;
+    font-family: $font-number;
+    font-size: 20px;
+    font-weight: 800;
+  }
+}
+
+.listFooter-line {
+  flex: 1;
+  height: 1px;
+  background: $line-strip;
+  @include down("sm") { &:first-child { display: none; } }     // 沒有件數時只留按鈕（消息內頁）
+}

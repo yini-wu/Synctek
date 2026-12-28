@@ -1,0 +1,54 @@
+// 圓形箭頭鈕：放在橫列、卡片裡的裝飾（aria-hidden），滑過效果由外層元件控制。用在全站列表、附件、職缺。
+// 預設往右、.is-back 往左、.is-down 往下用 CSS 三角；.is-download、.is-external 裡面放行內 SVG。
+@use "../helpers" as *;
+
+.arrowCircle {
+  --arrow: #{$white};
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding-left: 3px;            // 三角形的視覺重心偏左，往右補一點
+  border-radius: 50%;
+  background: $blue-700;
+  color: var(--arrow);
+  transition: transform .4s $ease-out, background-color $dur-color, color $dur-color;
+  &::before {
+    content: "";
+    width: 11px;
+    height: 13px;
+    background: var(--arrow);
+    @include triangle;
+    transition: background-color $dur-color, transform .4s $ease-out;
+  }
+  svg { width: 18px; height: 18px; }
+
+  // 淺藍底藍箭頭，比較安靜，用在一整排都有箭頭的清單
+  &.is-soft { --arrow: #{$blue-700}; background: $sky-100; }
+  &.is-back {
+    padding: 0 3px 0 0;
+    &::before { transform: scaleX(-1); }
+  }
+  &.is-down {
+    --arrow: #{$blue-700};
+    padding: 0;
+    background: $sky-100;
+    &::before { transform: rotate(90deg); }
+  }
+  &.is-download, &.is-external {
+    padding: 0;
+    &::before { content: none; }
+  }
+
+  @include down("sm") {
+    width: 36px;
+    height: 36px;
+    padding-left: 2px;
+    &::before { width: 9px; height: 11px; }
+    svg { width: 16px; height: 16px; }
+    &.is-back { padding: 0 2px 0 0; }
+    &:is(.is-down, .is-download, .is-external) { padding: 0; }
+  }
+}

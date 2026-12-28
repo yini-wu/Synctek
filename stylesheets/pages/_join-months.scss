@@ -1,0 +1,103 @@
+// 加入我們：一年十二個月的紙疊，疊得越高那個月越忙；下方三段說明的寬度對齊 3、4、5 個月。≤980 三段改直排。
+@use "../helpers" as *;
+
+.monthPile {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+  > li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    color: $navy-900;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+  }
+  @include down("sm") {
+    margin-top: 32px;
+    > li { gap: 8px; font-size: 14px; }
+    > li > span:last-child { width: min-content; }      // 「8 月」分兩行
+  }
+}
+
+:is(.monthPile, .monthPhase) > li {
+  &.is-low { --pile: #{$pile-low}; }
+  &.is-mid { --pile: #{$pile-mid}; }
+  &.is-high { --pile: #{$pile-high}; }
+}
+
+// 一疊紙：每張稍微錯開，最上面那張缺一角
+.monthPile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 64%;
+  i {
+    padding-top: 13px;
+    background: var(--pile);
+    &:nth-child(odd) { transform: translateX(-3px); }
+    &:nth-child(3n) { transform: translateX(4px); }
+    &:first-child { clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 100%, 0 100%); }
+  }
+  @include down("sm") {
+    gap: 2px;
+    width: 70%;
+    i {
+      padding-top: 8px;
+      &:nth-child(n) { transform: none; }
+      &:first-child { clip-path: none; }
+    }
+  }
+}
+
+.monthPhase {
+  display: grid;
+  grid-template-columns: 3fr 4fr 5fr;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  > li {
+    position: relative;
+    padding: 24px 40px 0 0;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 12px auto 0;
+      height: 6px;
+      background: var(--pile);
+    }
+    &:last-child { padding-right: 0; &::before { right: 0; } }
+  }
+  @include down("md") {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 28px;
+    > li { padding-right: 0; &::before { right: 0; } }
+  }
+}
+
+.monthPhase-time { display: block; color: $ink-muted; font-size: 16px; line-height: 1.6; }
+
+.monthPhase-title {
+  margin: 2px 0 0;
+  color: $navy-900;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-wrap: balance;
+  @include down("sm") { font-size: 18px; }
+}
+
+.monthPhase-text {
+  max-width: 24em;
+  margin: 8px 0 0;
+  color: $ink-soft;
+  text-wrap: pretty;
+  @include down("md") { max-width: none; }
+}

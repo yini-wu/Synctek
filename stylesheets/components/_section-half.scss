@@ -1,0 +1,22 @@
+// 上半深藍、下半淺藍，一張紙跨在交界：交界落在紙的一半，高度由內容撐開。用在關於辛太的公司簡介。
+// 跟 .sectionNavy 一起寫：<section class="sectionNavy sectionHalf">，裡面放 -top（深藍）與 -sheet（紙）。
+@use "../helpers" as *;
+
+.sectionHalf { padding-block: 0; }
+
+.sectionHalf-top {
+  padding-block: 64px 72px;
+  color: $on-deep-soft;
+  @include down("sm") { padding-block: 36px 44px; }
+}
+
+.sectionHalf-sheet {
+  position: relative;
+  color: $ink;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 0;
+    background: $sky-50;
+  }
+}

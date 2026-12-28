@@ -1,0 +1,200 @@
+// 首頁各區塊的小裝飾圖形，HTML 一律 aria-hidden="true"。
+@use "../helpers" as *;
+
+.homeFlow-inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.homeFlow-dot {
+  position: absolute !important;          // 蓋過 .windowPhoto 給子元素的 relative
+  right: 7%;
+  top: 72px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $brand-blue;
+}
+.homeFlow-square {
+  position: absolute !important;
+  left: 4%;
+  bottom: 96px;
+  width: 22px;
+  height: 22px;
+  border: 3px solid $sky-300;
+  border-radius: 4px;
+  transform: rotate(-16deg);
+  @include down("md") { display: none; }
+}
+
+// ---- 成功案例：深藍區的橘點、右上淡藍三角、連線（避開標題、按鈕、頁籤）----
+.homeCases-inner {
+  @include container;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.homeCases-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -40px;
+    width: 420px;
+    height: 420px;
+    background: linear-gradient(200deg, rgba($brand-blue, .35), rgba($brand-blue, 0));
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 5px);
+    top: 44px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $orange;
+  }
+  svg {
+    position: absolute;
+    left: calc(50% - 720px);
+    top: 0;
+    width: 1440px;
+    height: 560px;
+    overflow: visible;      // 由外層裁切
+    @include down("lg") { display: none; }
+  }
+  .is-line { stroke: $net-deep-line; }
+  .is-dot { fill: $net-deep-dot; }
+  // 右上角那組貼著上緣，左側那組貼著左緣，螢幕多寬都跟著邊走
+  .is-corner { transform: translateX(calc(50vw - 720px)); }
+  .is-side { transform: translateX(calc(720px - 50vw)); @include down("xl") { display: none; } }
+}
+
+// ---- 最新消息：列表左上的淺藍圓、右下的淡藍三角 ----
+.homeNews-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -80px;
+    width: 260px;
+    height: 260px;
+    background: $sky-100;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    transform: rotate(-16deg);
+  }
+}
+.homeNews-blob {
+  position: absolute;
+  left: -44px;
+  top: -44px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: $blob-sky;
+  @include down("md") { left: -20px; top: -80px; }      // 改成墊在按鈕下
+}
+
+// ---- 客戶回饋：斜向光面、小方塊與四角星、薄荷色圓、標題兩側的框角 ----
+.homeVoice-inner {
+  @include container;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  @include down("sm") { gap: 40px; }
+}
+.homeVoice-title {
+  display: flex;
+  align-self: flex-start;
+  gap: 14px;
+  padding-block: 6px;
+  &::before, &::after {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 0 solid $brand-blue;
+  }
+  &::before { align-self: flex-start; margin-top: -6px; border-width: 6px 0 0 6px; }
+  &::after { align-self: flex-end; margin-bottom: -6px; border-color: $sky-300; border-width: 0 6px 6px 0; }
+}
+.homeVoice-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  // 上下淡出，跟前後兩區接得起來
+  mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+  &::before, &::after { content: ""; position: absolute; bottom: 0; }
+  &::before {
+    left: -6%;
+    top: 12%;
+    width: 58%;
+    background: linear-gradient(120deg, rgba($sky-300, .55), rgba($sky-300, .1));
+    clip-path: polygon(0 18%, 100% 62%, 100% 100%, 0 100%);
+  }
+  &::after {
+    right: -4%;
+    top: 6%;
+    width: 52%;
+    background: linear-gradient(240deg, rgba($mint-300, .5), rgba($mint-300, .08));
+    clip-path: polygon(0 70%, 100% 8%, 100% 100%, 0 100%);
+  }
+  > i {
+    position: absolute;
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    background: $white;
+  }
+  .is-star { width: 22px; height: 22px; @include star; }
+  .is-yellow { background: $spark; }
+  > i:nth-of-type(1) { left: 16%; top: 28%; }
+  > i:nth-of-type(2) { left: 4%; top: 72%; --delay: 1.1s; }
+  > i:nth-of-type(3) { right: 22%; top: 76%; --delay: .6s; }
+  > i:nth-of-type(4) { left: 52%; top: 18%; --delay: 1.4s; }
+  > i:nth-of-type(5) { right: 12%; top: 46%; --delay: .3s; }
+  > i:nth-of-type(6) { left: 28%; top: 84%; --delay: 1.5s; }
+  // 捲到時閃一次就停（js/modules/play-once.js 加上 is-seen）
+  @media (prefers-reduced-motion: no-preference) {
+    &.is-seen > i { animation: sparkle 3.2s ease-in-out var(--delay, 0s); }
+  }
+}
+
+// 不規則圓加一圈虛線：客戶回饋右上、加入我們左下
+.homeBlob {
+  position: absolute;
+  overflow: visible;
+  .is-fill { fill: rgba($sky-300, .32); }
+  .is-ring { fill: none; stroke: $brand-blue; stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .55; }
+  &.is-mint {
+    right: 15%;
+    top: 0;
+    width: 150px;
+    height: 150px;
+    .is-fill { fill: rgba($mint-300, .36); }
+    @include down("md") { display: none; }
+  }
+  &.is-sky { left: -64px; bottom: -88px; width: 180px; height: 180px; }
+}
+
+// ---- 加入我們／聯絡我們：右下橘點（寬度不夠會碰到頁尾地圖，收起）----
+.homeJoin-dot {
+  position: absolute;
+  right: 8%;
+  bottom: 72px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $orange;
+  @include down("xl") { display: none; }
+}

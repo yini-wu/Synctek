@@ -1,0 +1,66 @@
+// 加入我們：手牽手的紙娃娃，腳踩在白紙上緣。空位是虛線的人，職缺展開時（is-on）換成橘色實心；
+// 職缺不到三個時，多出來的空位加 is-taken，直接是一般的藍色娃娃。由 js/modules/job-seat.js 控制。
+@use "../helpers" as *;
+
+.seatLine {
+  position: relative;
+  padding-top: 64px;            // 放職缺名稱
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  @include down("sm") { padding-top: 32px; }
+}
+
+.seatLine-empty { transition: opacity $dur-color; }
+
+.seatLine-full {
+  color: $orange;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity $dur-color, transform .5s cubic-bezier(.2, .9, .3, 1.3);
+}
+
+.seatLine-place:is(.is-on, .is-taken) {
+  .seatLine-empty { opacity: 0; }
+  .seatLine-full { opacity: 1; transform: none; }
+}
+.seatLine-place.is-taken .seatLine-full { color: $doll-soft; }
+
+// 空位上方的名稱：左、中、右三個位置。手機的娃娃太小，不顯示名稱，直接點下面的清單
+.seatLine-label {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: $white;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  &.is-left { left: 16.24%; }
+  &.is-right { left: 83.76%; }
+  &.is-guest { left: 55%; }     // 沒有職缺時「留給您」的位置
+  &::after {
+    content: "";
+    width: 11px;
+    height: 8px;
+    background: $orange;
+    @include triangle("down");
+    transition: transform .3s $ease-out;
+  }
+  &:focus-visible { outline-offset: 0; }
+  @include down("sm") { display: none; }
+}
+
+button.seatLine-label {
+  cursor: pointer;
+  &:is(:hover, :focus-visible, [aria-expanded="true"]) { color: $sky-300; }
+  &:is(:hover, :focus-visible)::after { transform: translateY(4px); }
+}

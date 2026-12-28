@@ -1,0 +1,26 @@
+// 一般段落：白、淺藍、深藍三種底色。用在首頁、關於辛太、案例詳頁、加入我們下半。
+// 深藍的 HTML 要一起寫 on-deep（焦點外框換色）與 data-head-deep（頁首換色）。
+@use "../helpers" as *;
+
+.blockSection {
+  position: relative;
+  padding-block: 112px;
+  @include down("sm") { padding-block: 72px; }
+  &.is-white { background: $white; }
+  &.is-sky { background: $grad-sky; }
+  &.is-deep { background: $grad-deep; color: $on-deep-soft; }
+  // 淺藍往下淡成白，跟下一段淺藍分開
+  &.is-fade { background: linear-gradient($sky-50, $white 70%); }
+  // 延續上一段的淺藍，上方不另外留白
+  &.is-band { padding-top: 0; background: $sky-band; }
+  // 上半淺藍、下半白，卡片跨在交界；下方多留一段給往上凸的頁尾地圖
+  &.is-half {
+    padding-top: 0;
+    background: linear-gradient($sky-band 110px, $white 110px);
+    @include up("lg") { padding-bottom: 160px; }
+  }
+  // 頁面最後一塊：下方多留一段給往上凸的頁尾地圖
+  &.is-last { @include up("lg") { padding-bottom: 160px; } }
+  // 下面接 .sectionOverlap：多留重疊的距離，再加內容與面板的間隔
+  &.has-overlap { padding-bottom: calc(var(--overlap) + 36px); }
+}

@@ -1,0 +1,15 @@
+// 鍵盤按鍵：<kbd class="keyCap">Alt</kbd>。用在網站導覽的快速鍵說明。
+// 組合鍵用 <span class="text-nowrap"> 包起來，才不會從中間換行。
+@use "../helpers" as *;
+
+.keyCap {
+  display: inline-block;
+  min-width: 36px;
+  padding: 3px 10px;
+  border-radius: $radius-control;
+  background: $white;
+  box-shadow: inset 0 0 0 1.5px $control, inset 0 -4px 0 $line-soft;
+  color: $navy-900;
+  font: 700 16px/1.9 #{$font-number};
+  text-align: center;
+}

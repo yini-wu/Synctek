@@ -1,0 +1,69 @@
+// 後台整頁：淺藍底加格紋，掛在 <body>。用在後台全部頁面。
+// 掛在 body 而不是多包一層，頁首才會是 body 的子元素，手機選單打開時才鎖得住後面的內容。
+@use "../helpers" as *;
+
+.pageGrid {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: $grad-page;
+  font-size: 16px;
+  line-height: 1.75;
+  // 格紋：頂端 420px，往下淡掉
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 420px;
+    @include paper-grid;
+    mask-image: linear-gradient(#000, transparent);
+    pointer-events: none;
+  }
+}
+
+// 頁首的插槽：載入前先留好高度，內容才不會往下跳
+.pageGrid-head {
+  min-height: 98px;
+  @include down("nav") { min-height: 68px; }
+}
+
+// 頁尾貼在視窗底部
+.pageGrid > main { margin-bottom: 72px; @include down("sm") { margin-bottom: 48px; } }
+.pageGrid > .siteFoot { margin-top: auto; }
+
+// 後台內容容器：比前台寬，因為表格欄位多
+.container-wide {
+  position: relative;           // 導盲磚的定位基準
+  width: 100%;
+  max-width: $container-wide;
+  margin-inline: auto;
+  padding-inline: 32px;
+  @include down("nav") { padding-inline: $gutter; }
+  @include down("sm") { padding-inline: $gutter-mobile; }
+}
+
+// 內容置中、沒有頁首頁尾（登入）。格紋只留左上、右下兩角
+// 用 min-height 撐滿視窗，放大字級或視窗很矮時內容仍捲得到
+.pageGrid.is-center {
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 20px;
+  background: $grad-page-full;
+  > main { margin-bottom: 0; }
+  &::before {
+    --fade: #000 0, rgba(0, 0, 0, .8) 36%, rgba(0, 0, 0, .4) 68%, transparent 100%;
+    inset: 0;
+    height: auto;
+    mask-image:
+      radial-gradient(ellipse 72% 96% at 0 0, var(--fade)),
+      radial-gradient(ellipse 72% 96% at 100% 100%, var(--fade));
+  }
+  @include down("sm") { padding: 20px 16px; }
+  @media (max-height: 800px) { gap: 12px; }
+  @media (max-height: 700px) { gap: 4px; padding-block: 8px; }
+}

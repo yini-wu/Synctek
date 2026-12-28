@@ -1,0 +1,81 @@
+// 送出後的收執聯：上半是結果與編號，中間騎縫線，下半是填寫的內容。用在線上報修、聯絡我們（沒有編號）。
+@use "../helpers" as *;
+
+.ticketSheet { animation: ticketShow .7s $ease-out; }
+@keyframes ticketShow { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+
+.ticketSheet-top,
+.ticketSheet-stub {
+  padding-inline: 72px;
+  background: $white;
+  @include down("md") { padding-inline: 48px; }
+  @include down("sm") { padding-inline: 20px; }
+}
+
+.ticketSheet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 64px;
+  padding-block: 72px;
+  @include down("md") { padding-block: 56px; }
+  @include down("sm") { padding-block: 40px; }
+}
+
+.ticketSheet-text {
+  flex: 1 1 400px;
+  max-width: 36em;
+  .titleSection:focus { outline: none; }        // 送出後焦點移到這裡，不是可操作元件
+  p { margin: 12px 0 0; color: $ink-soft; text-wrap: pretty; }
+  @include down("sm") { flex-basis: 100%; }
+}
+
+.ticketSheet-number {
+  margin: 0;
+  color: $ink-muted;
+  font-size: 16px;
+  line-height: 1.6;
+  b {
+    display: block;
+    color: $navy-900;
+    font: 800 32px/1.4 #{$font-number};
+    letter-spacing: .02em;
+    @include down("sm") { font-size: 28px; }
+  }
+}
+
+// 騎縫線：左右各挖半個圓，露出下面的底色
+.ticketSheet-tear {
+  --hole: 14px;
+  position: relative;
+  height: 28px;
+  background:
+    radial-gradient(circle at 0 50%, transparent var(--hole), $white calc(var(--hole) + .5px)) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent var(--hole), $white calc(var(--hole) + .5px)) 100% 0 / 51% 100% no-repeat;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 13px 44px auto;
+    border-top: 2px dashed $mark-soft;
+    @include down("sm") { inset-inline: 24px; }
+  }
+}
+
+.ticketSheet-stub {
+  display: grid;
+  gap: 20px;
+  padding-block: 56px 72px;
+  @include down("sm") { padding-block: 36px 40px; }
+}
+
+.ticketSheet-subtitle { margin: 0; color: $navy-900; font-size: 20px; font-weight: 700; line-height: 1.6; }
+
+.ticketSheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 24px;
+  @include down("sm") { .btnCutCorner { width: 100%; } }
+}

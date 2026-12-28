@@ -1,0 +1,22 @@
+// 圖片預覽框：照前台的比例裁切，選好就能看到前台的樣子。.is-wide 2:1（案例圖片）、.is-photo 3:2（功能截圖）。用在後台編輯案例。
+// .photoPick 是「左邊預覽、右邊（-side）按鈕與替代文字」的排列，行為在 js/modules/photo-pick.js。
+@use "../helpers" as *;
+
+.photoFrame {
+  overflow: hidden;
+  background: $sky-band;
+  box-shadow: 0 0 0 1px $line-table;
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  &.is-wide { aspect-ratio: 2 / 1; }
+  &.is-photo { aspect-ratio: 3 / 2; }
+}
+
+.photoPick {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px 28px;
+  @include down("sm") { grid-template-columns: minmax(0, 1fr); }
+}
+
+.photoPick-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }

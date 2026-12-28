@@ -1,0 +1,118 @@
+// AI 聊天的收合按鈕（全站）：圓形裡的紙娃娃、旁邊的提示、新回覆橘點。
+// 固定在置頂按鈕正上方，位置不因置頂出現而移動。行為在 js/modules/chat.js。
+@use "../helpers" as *;
+
+$ease-doll: cubic-bezier(.2, .9, .3, 1.2);
+
+.chatDock {
+  position: fixed;
+  right: 22px;
+  bottom: 102px;                  // 置頂 60＋底部 28＋間距 14
+  z-index: $z-chat-button;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity .5s ease-out;
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .chatDock-close { display: none; width: 56px; height: 56px; margin: 8px; }
+  .chatDock-close path { fill: none; stroke: $white; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .is-body { fill: $white; }
+  .is-limb { fill: none; stroke: $white; stroke-width: 9; stroke-linecap: round; }
+  .is-gear { fill: none; stroke: $orange; stroke-width: 4; stroke-linecap: round; }
+  .is-ear { stroke-width: 7; }
+  // 會浮在白底也會浮在深藍上：深藍圈外再加一圈白，兩種底色都看得到
+  &:focus-visible {
+    outline: 3px solid $navy-900;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px $white, 0 0 0 8px $white;
+  }
+  @include down("sm") { right: 10px; bottom: 78px; width: 64px; height: 64px; }
+}
+
+.chatDock-disc {
+  fill: $blue-700;
+  stroke: $white;
+  stroke-width: 4;
+  filter: drop-shadow(0 6px 12px rgba($navy-900, .22));
+  transition: fill .3s;
+}
+
+// 平時只露出頭；滑過或聚焦時探出圓外、揮手 4 下
+.chatDock-rise { transform: translateY(19px); transition: transform $dur-move $ease-doll; }
+.chatDock-arm { transform: rotate(96deg); transform-origin: 60px 57px; transition: transform $dur-move $ease-doll; }
+// 探出圓外時的深色描邊，淺色底上才看得清楚
+.chatDock-edge {
+  fill: none;
+  stroke: $navy-900;
+  stroke-width: 15;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity .2s;
+  circle { stroke-width: 9; }
+}
+
+.chatDock:is(:hover, :focus-visible) {
+  .chatDock-disc { fill: $navy-900; }
+  .chatDock-rise { transform: translateY(-9px); }
+  .chatDock-arm { transform: none; animation: chatWave .5s ease-in-out .4s 4 alternate; }
+  .chatDock-edge { opacity: 1; }
+}
+@keyframes chatWave {
+  from { transform: none; }
+  to { transform: rotate(18deg); }
+}
+
+.chatDock-new {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  display: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: $orange;
+  box-shadow: 0 0 0 3px $white;
+}
+.chatDock.has-new .chatDock-new { display: block; }
+
+.chatDock[aria-expanded="true"] {
+  .chatDock-doll { display: none; }
+  .chatDock-close { display: block; }
+  @include down("sm") { .chatDock-close { width: 48px; height: 48px; } }
+}
+
+// ---- 旁邊的名稱：滑過、聚焦或第一次進站時出現 ----
+.chatDock-tip {
+  position: fixed;
+  right: 106px;
+  bottom: 114px;
+  z-index: $z-chat-button;
+  padding: 8px 18px;
+  border-radius: 12px 12px 2px;
+  background: $white;
+  box-shadow: $shadow-float;
+  color: $navy-900;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.75;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: opacity .25s, transform .25s, visibility .25s;
+  pointer-events: none;
+  @include down("sm") { right: 84px; bottom: 88px; }
+}
+.chatDock[aria-expanded="false"]:is(:hover, :focus-visible) + .chatDock-tip,
+.chatDock-tip.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+// 首頁進場動畫播完才淡入
+.is-intro :is(.chatDock, .chatDock-tip) { opacity: 0; }

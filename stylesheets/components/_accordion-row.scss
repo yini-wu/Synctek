@@ -1,0 +1,108 @@
+// 可展開的橫列：左邊名稱、中間說明、右邊圓鈕，點開看內容，一次只開一個（js/modules/fold.js）。用在加入我們的職缺。
+// <ul class="accordionList" data-fold-group>，每個 <li class="accordionRow"> 裡是標題包按鈕，後面接 -panel。
+@use "../helpers" as *;
+
+.accordionList {
+  margin: 0;
+  padding: 20px 0 28px;
+  list-style: none;
+  @include down("sm") { padding: 4px 0 12px; }
+}
+
+.accordionRow {
+  + .accordionRow { border-top: 1px solid $line; }
+  > :is(h2, h3, h4) { margin: 0; font: inherit; }
+}
+
+.accordionRow-button {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 40px;
+  width: 100%;
+  padding: 34px 0;
+  border: 0;
+  background: none;
+  color: $ink;
+  font: inherit;
+  line-height: 1.8;
+  text-align: left;
+  cursor: pointer;
+  scroll-margin-block: 96px 24px;      // 捲過來時不被頁首蓋住
+  &:focus-visible { outline-offset: -4px; }
+  &:is(:hover, :focus-visible) .accordionRow-name { color: $blue-700; }
+  &:is(:hover, :focus-visible, [aria-expanded="true"]) .arrowCircle {
+    --arrow: #{$white};
+    background: $blue-700;
+  }
+  &[aria-expanded="true"] .arrowCircle::before { transform: rotate(-90deg); }
+  // 說明移到名稱下方，圓鈕留在右邊
+  @include down("md") {
+    grid-template-columns: minmax(0, 1fr) auto;
+    .accordionRow-text { grid-area: 2 / 1; }
+    .arrowCircle { grid-area: 1 / 2 / 3 / 3; }
+  }
+  @include down("sm") { column-gap: 16px; padding: 24px 0; }
+}
+
+.accordionRow-name {
+  color: $navy-900;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .03em;
+  transition: color $dur-color;
+  @include down("sm") { font-size: 24px; }
+}
+
+.accordionRow-text { text-wrap: pretty; }
+
+.accordionRow-note {
+  display: block;
+  color: $ink-muted;
+  font-size: 16px;
+}
+
+// 高度用 grid 的 0fr → 1fr，不必量；收起時 visibility: hidden，Tab 不會停進去
+.accordionRow-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows $dur-move $ease-out, visibility 0s $dur-move;
+  > div { min-height: 0; overflow: hidden; }
+  .accordionRow:has(> * > [aria-expanded="true"]) > & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows $dur-move $ease-out, visibility 0s;
+  }
+  // 沒有 JS 時直接攤開
+  @media (scripting: none) { grid-template-rows: 1fr; visibility: visible; }
+}
+
+// 展開的內容：兩欄小標與清單，下面一顆按鈕
+.accordionRow-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 64px;
+  padding: 4px 84px 52px 0;
+  @include down("md") { padding-right: 0; }
+  @include down("sm") {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-bottom: 36px;
+  }
+  .listMark { margin: 8px 0 0; }
+}
+
+.accordionRow-title {
+  margin: 0;
+  color: $navy-900;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.accordionRow-action {
+  grid-column: 1 / -1;
+  @include down("sm") { .btnCutCorner { width: 100%; padding-inline: 16px; } }
+}

@@ -1,0 +1,29 @@
+// 圓形圖示按鈕：查看、編輯、移除。用在後台列表、編輯頁。.is-danger 紅色（移除）。一定要有 title 與寫清楚是哪一筆的 aria-label。
+@use "../helpers" as *;
+
+.btnIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: $blue-700;
+  cursor: pointer;
+  transition: background-color .25s, color .25s;
+  &:hover { background: $sky-100; color: $blue-800; }
+  &:focus-visible { outline-offset: -2px; }
+  svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+// 移除：紅色，白底圓形；滑過、聚焦轉紅底
+.btnIcon.is-danger {
+  background: $white;
+  color: $danger;
+  &:is(:hover, :focus-visible) { background: $danger; color: $white; }
+  &:focus-visible { outline-offset: 2px; }
+  &:disabled { background: transparent; color: $ink-placeholder; opacity: .6; cursor: default; }
+}

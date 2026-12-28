@@ -1,0 +1,65 @@
+// 兩欄文字：每格上緣一條線，放小標與一段說明；≤760 一欄。用在案例詳頁的主要功能、關於辛太。
+@use "../helpers" as *;
+
+.gridLined {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  > li { padding: 20px 0 28px; border-top: 1px solid $line; }
+  @include down("sm") {
+    grid-template-columns: minmax(0, 1fr);
+    > li { padding: 16px 0 20px; }
+  }
+}
+
+.gridLined-title {
+  margin: 0;
+  color: $navy-900;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+  @include down("sm") { font-size: 18px; }
+}
+
+.gridLined-text {
+  margin: 4px 0 0;
+  color: $ink-soft;
+  text-wrap: pretty;
+}
+
+// 說明下方單獨一行的連結
+.gridLined > li > .linkText { display: inline-flex; align-items: center; min-height: 44px; }
+
+// 一列一項，小標在上、說明在下（關於辛太認證與資格）
+.gridLined.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  > li { padding-block: 28px; &:last-child { padding-bottom: 0; } }
+  .gridLined-text { max-width: 36em; }
+  @include down("sm") { > li { padding-block: 22px; } }
+}
+
+// 一列一項，小標在左、說明在右；≤760 改上下（關於辛太我們在意的事）
+.gridLined.is-side {
+  grid-template-columns: minmax(0, 1fr);
+  > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: baseline;
+    gap: 4px 40px;
+    padding-block: 30px;
+    &:first-child { padding-top: 8px; border-top: 0; }
+    &:last-child { padding-bottom: 0; }
+  }
+  .gridLined-text { margin: 0; }
+  @include down("sm") { > li { grid-template-columns: minmax(0, 1fr); padding-block: 22px; } }
+}
+
+// 不畫線，放在本身就有分隔線的 .rowSplit 裡（加入我們的福利制度）
+.gridLined.is-plain {
+  row-gap: 24px;
+  > li { padding-block: 0; border-top: 0; }
+  @include down("sm") { row-gap: 16px; }
+}

@@ -1,0 +1,96 @@
+// 無障礙：跳到主要內容、導盲磚、焦點外框、只給讀螢幕的文字、減少動態。規則見 ACCESSIBILITY.md。
+@use "../helpers" as *;
+
+// ---- 焦點外框：依底色換色。深藍區塊掛 .on-deep ----
+:root { --focus: #{$navy-900}; }
+.on-deep { --focus: #{$orange}; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+// 主要內容不是可操作元件，焦點移進來時不需要外框
+#goCenter:focus { outline: none; }
+
+// ---- 跳到主要內容：平常看不到，取得焦點才出現 ----
+.skipLink {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: $z-skip;
+  padding: 12px 24px;
+  background: $navy-900;
+  color: $white;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  &:hover { color: $white; }
+  &:focus {
+    outline: 3px solid $orange;
+    outline-offset: -6px;      // 畫在深藍底內側
+  }
+  &:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+// ---- 導盲磚 :::（本站定案：平常不可出現，按快速鍵取得焦點才顯示）----
+// 絕對定位，父層要有 position: relative
+.guideBrick {
+  position: absolute;
+  left: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 40px;
+  background: $white;            // 白底，壓在文字或深藍區上都看得清楚
+  color: $navy-900;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-decoration: none;
+  scroll-margin-top: 120px;
+  &.guideBrick, &.guideBrick:hover { color: $navy-900; }   // 重複一次 class，才不會被頁尾的白色連結蓋掉
+  @include down("sm") { width: 20px; letter-spacing: 0; }   // 手機左右留白是 20
+  &:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 0;
+  }
+  &:not(:focus) {              // 用 :focus，不可改成 :focus-visible；也不可用 display:none，快速鍵會失效
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+// ---- 只給讀螢幕的文字 ----
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+// ---- 減少動態：拿掉過程，保留最終狀態 ----
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

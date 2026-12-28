@@ -1,0 +1,184 @@
+// 列表表格：寬 1180 以下改成一筆一塊，整塊可以點。用在後台列表頁。
+// 每一格標明角色，全部頁面共用同一組位置，不用 nth-child 每頁各寫：
+// -code 編號、-time 時間、-title 主要文字、-text 說明、-wide 窄螢幕不顯示、-status 狀態、-note 次要（可加 data-label）、-action 操作；格子裡的第二行用 -sub。
+// 改成 grid 後瀏覽器會丟掉表格語意，HTML 要補 role。
+@use "../helpers" as *;
+
+.tableRows {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  line-height: 1.6;
+  th, td { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; font-weight: 400; }
+  :is(th, td):first-child { padding-left: 20px; }
+  thead th { padding-block: 12px; background: $sky-table; color: $navy-900; font-weight: 700; white-space: nowrap; }
+  tbody :is(th, td) { border-bottom: 1px solid $line-table; transition: background-color .2s; }
+  tbody tr:hover > * { background: $sky-50; }
+}
+
+.tableRows-sub { display: block; color: $ink-muted; }
+.tableRows :is(.tableRows-code, .tableRows-time, .tableRows-status, .tableRows-note) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tableRows .tableRows-code { font-weight: 700; }
+.tableRows-title b { color: $navy-900; }
+.tableRows-text { min-width: 200px; }
+.tableRows-wide { font-variant-numeric: tabular-nums; > span:first-child { white-space: nowrap; } .tableRows-sub { overflow-wrap: anywhere; } }
+.tableRows-action .btnIcon { margin: -10px 0 -10px -11px; }      // 點得到的範圍 44，不撐高列
+
+@include down("lg") {
+  .tableRows, .tableRows tbody { display: block; }
+  .tableRows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tableRows tbody tr:not([hidden]) {
+    position: relative;
+    display: grid;
+    grid-template: "status time time" "title title action" "text text action" "code note note" / minmax(0, 1fr) auto auto;
+    gap: 6px 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid $line-table;
+    transition: background-color .2s;
+    &:hover { background: $sky-50; > * { background: transparent; } }
+    > :is(th, td), > :is(th, td):first-child { padding: 0; border: 0; }
+    // 沒有編號的列表（聯絡我們）：最下面一排只有處理人，靠左
+    &:not(:has(> .tableRows-code)) {
+      grid-template-areas: "status time time" "title title action" "text text action" "note note note";
+      > .tableRows-note { text-align: left; }
+    }
+  }
+  .tableRows-code { grid-area: code; }
+  .tableRows-time { grid-area: time; }
+  .tableRows-title { grid-area: title; b { font-size: 18px; } }
+  .tableRows-text { grid-area: text; min-width: 0; }
+  .tableRows-status { grid-area: status; }
+  .tableRows-note { grid-area: note; }
+  .tableRows-action { grid-area: action; align-self: center; }
+  .tableRows .tableRows-wide { display: none; }
+  .tableRows .tableRows-code { color: $ink-muted; font-weight: 400; }
+  .tableRows tbody :is(.tableRows-time, .tableRows-note) { color: $ink-muted; text-align: right; }
+  .tableRows-note[data-label]::before { content: attr(data-label) "　"; }
+  :is(.tableRows-time, .tableRows-title) .tableRows-sub { display: inline; margin-left: 10px; }
+  .tableRows-action .btnIcon {
+    margin: 0 -11px 0 0;
+    &::after { content: ""; position: absolute; inset: 0; }        // 蓋住整列，整塊都能點
+  }
+}
+
+// .is-brief：欄位少的列表（最新消息），標題佔最寬、字重 500。
+// 寬 1180 以下：上排狀態、日期、標記（-note），下排標題，右邊操作。
+.tableRows.is-brief {
+  .tableRows-title { width: 56%; b { color: $ink; font-weight: 500; } }
+  @include down("lg") {
+    tbody tr:not([hidden]) {
+      grid-template: "status time note action" "title title title action" / auto auto minmax(0, 1fr) auto;
+      &:not(:has(> .tableRows-code)) { grid-template-areas: "status time note action" "title title title action"; }
+    }
+    .tableRows-title { width: auto; }
+    tbody :is(.tableRows-time, .tableRows-note) { text-align: left; }
+    .tableRows-time .tableRows-sub { display: block; margin: 0; }
+  }
+}
+
+// .is-stacked：欄位都很短的列表（帳號），每格上下置中。
+// 寬 1180 以下：每一格由上往下排，-wide 也顯示，右邊操作。
+.tableRows.is-stacked {
+  th, td { vertical-align: middle; }
+  .tableRows-title { b { font-size: 18px; } .tagRound { margin-left: 10px; } }
+  .tableRows-action .btnIcon { vertical-align: middle; }
+  @include down("lg") {
+    tbody tr:not([hidden]) {
+      grid-template: "title action" "text action" "wide action" "note action" "status action" / minmax(0, 1fr) auto;
+      &:not(:has(> .tableRows-code)) { grid-template-areas: "title action" "text action" "wide action" "note action" "status action"; }
+    }
+    .tableRows-wide { display: block; grid-area: wide; overflow-wrap: anywhere; }
+    tbody .tableRows-note { color: $ink; white-space: normal; &::before { color: $ink-muted; } }
+  }
+}
+
+// .is-lead：標題最重要、沒有狀態的列表（AI 對話的待補答案、已補答案），操作可以是文字按鈕。
+// 寬 1180 以下：標題在最上面，下面是次要與時間，右邊操作。
+.tableRows.is-lead {
+  .tableRows-title { width: 52%; }
+  .tableRows-note b { color: $navy-900; }
+  .tableRows-action .btnCutCorner { margin-block: -8px; }
+  @include down("lg") {
+    tbody tr:not([hidden]) {
+      grid-template: "title title action" "note time action" / auto minmax(0, 1fr) auto;
+      &:not(:has(> .tableRows-code)) { grid-template-areas: "title title action" "note time action"; }
+    }
+    .tableRows-title { width: auto; .tableRows-sub { display: block; margin: 0; } }
+    tbody .tableRows-time { text-align: left; }
+    .tableRows-action .btnCutCorner { margin: 0; }
+  }
+}
+// 標題下面的答案，最多兩行
+.tableRows-answer {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+// .has-media：第一欄是 2:1 縮圖（-media），標題字重 500，每格上下置中。用在成功案例。
+// 寬 1180 以下：左邊縮圖與狀態，右邊標題、說明、次要，最右邊操作。
+.tableRows.has-media {
+  th, td { vertical-align: middle; }
+  .tableRows-media { width: 150px; }
+  .tableRows-action .btnIcon { vertical-align: middle; }
+  .tableRows-title { width: 34%; b { color: $ink; font-weight: 500; } }
+  .tableRows-note { color: $ink-muted; b { color: $navy-900; } }
+  @include down("lg") {
+    tbody tr:not([hidden]) {
+      grid-template: "media title action" "status text action" "status note action" auto / 160px minmax(0, 1fr) auto;
+      gap: 6px 20px;
+      &:not(:has(> .tableRows-code)) { grid-template-areas: "media title action" "status text action" "status note action"; }
+      > .tableRows-note { text-align: left; }
+      > * { align-self: start; }
+    }
+    .tableRows-media { grid-area: media; width: auto; padding-top: 4px; }
+    .tableRows-title { width: auto; b { font-size: inherit; } .tableRows-sub { display: block; margin: 0; } }
+    .tableRows-action { align-self: center; }
+    .tableRows-note b { font-weight: 400; }
+  }
+  @include down("sm") {
+    tbody tr:not([hidden]) { grid-template-columns: 104px minmax(0, 1fr) auto; column-gap: 14px; }
+  }
+}
+.tableRows-media img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; box-shadow: 0 0 0 1px $line-table; }
+
+// .has-order：可以上移、下移（js/modules/row-order.js）。操作欄多一組 -move；剛移動的列（.is-moved）留淺藍底。
+.tableRows.has-order {
+  .tableRows-text { min-width: 0; b { color: $navy-900; } .dotLabel { display: flex; &[hidden] { display: none; } } }
+  .tableRows-action { width: 1%; white-space: nowrap; }
+  .tableRows-move { display: inline-flex; margin: -10px 0 -10px 4px; vertical-align: middle; .btnText { gap: 6px; padding-inline: 10px; } }
+  tbody tr.is-moved > * { background: $sky-table; }
+  @include down("lg") {
+    .tableRows-action { width: auto; .btnIcon { margin: 0; &::after { content: none; } } }      // 有好幾顆按鈕，不做整塊可點
+    .tableRows-move { margin: 0 -10px 0 0; }
+    tbody tr.is-moved { background: $sky-table; box-shadow: -16px 0 0 $sky-table, 16px 0 0 $sky-table; > * { background: transparent; } }
+  }
+  @include down("sm") {
+    .tableRows-text :is(.dotLabel, .tableRows-sub):not([hidden]) { display: inline-flex; margin-left: 12px; }
+    tbody tr:not([hidden]) {
+      grid-template-areas: "media title title" "status text text" "status note note" "action action action";
+      &:not(:has(> .tableRows-code)) { grid-template-areas: "media title title" "status text text" "status note note" "action action action"; }
+    }
+    .tableRows-action { display: flex; justify-content: space-between; margin-left: -11px; }
+  }
+}
+// .has-order 沒有縮圖（職缺）：第一欄是前台順序（-order），每格上下置中。
+// 寬 1180 以下：標題、狀態與順序、說明，右邊操作；手機操作排最下面。
+.tableRows.has-order:not(.has-media) {
+  th, td { vertical-align: middle; }
+  .tableRows-order { white-space: nowrap; color: $ink-muted; b { color: $navy-900; } }
+  .tableRows-title { width: 36%; b { font-size: 18px; } }
+  .tableRows-action .btnIcon { vertical-align: middle; }
+  @include down("lg") {
+    tbody tr:not([hidden]) { grid-template: "title title action" "status order action" "text text action" / auto minmax(0, 1fr) auto; }
+    .tableRows-order { grid-area: order; }
+    .tableRows-title { width: auto; .tableRows-sub { display: block; margin: 0; } }
+    .tableRows-text { color: $ink-muted; .tableRows-sub { display: inline; margin-left: 12px; } }
+  }
+  @include down("sm") {
+    tbody tr:not([hidden]) { grid-template: "title title" "status order" "text text" "action action" / auto minmax(0, 1fr); }
+  }
+}
+// 移動後捲到看得見的地方，不被頁首、置頂按鈕蓋住
+html:has(.tableRows.has-order) { scroll-padding-block: 110px 100px; }

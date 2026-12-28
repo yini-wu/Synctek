@@ -1,0 +1,17 @@
+// 深藍帶左右兩側的裝飾連線：線從畫面外進來，只留一小段，不進內容區；寬 1400 以下邊距太窄就隱藏。
+// 用在成功案例、案例詳頁、關於辛太。漂移由 js/modules/line-motion.js 控制，約 5 秒停下。
+@use "../helpers" as *;
+
+.sideLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 110px;
+  height: 400px;
+  overflow: hidden;
+  pointer-events: none;
+  &.is-right { left: auto; right: 0; }
+  .is-line { fill: none; stroke: rgba($sky-300, .34); }
+  .is-dot { fill: $side-line-dot; }
+  @include down("xl") { display: none; }
+}

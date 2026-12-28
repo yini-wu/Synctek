@@ -1,0 +1,91 @@
+// 可以增減的編輯列：淺藍底一列輸入框，右邊垃圾桶。用在後台編輯頁的附件、相關連結。行為在 js/modules/edit-rows.js、file-drop.js。
+// 附件：.fileRow-type 格式、.editRow-main 名稱與大小（同一排）。多個欄位（連結）：.editRow.has-fields 裡放 .field。
+// .is-plain：沒有底色、項目窄內容寬，用在編輯器的對照表。
+// 垃圾桶在 HTML 裡排最後，窄螢幕放在最後一個輸入框右邊，Tab 順序才會跟畫面一致。
+@use "../helpers" as *;
+
+.editRows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  &:empty { display: none; }
+}
+
+.editRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 16px 16px 24px;
+  background: $sky-75;
+  > .btnIcon { flex: none; }
+  > .field { flex: 1; }
+  .fieldLabel { font-size: 16px; }
+  .field > * + * { margin-top: 4px; }
+}
+.editRow.has-fields { align-items: flex-end; padding-left: 20px; > .btnIcon { margin-bottom: 6px; } }
+.editRow-main { flex: 1; display: flex; align-items: center; gap: 16px; min-width: 0; }
+.editRow-note { flex: none; min-width: 4em; text-align: right; color: $ink-muted; font-variant-numeric: tabular-nums; }
+
+@include down("sm") {
+  .editRow, .editRow.has-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px 8px;
+    padding: 14px 10px 14px 14px;
+  }
+  .editRow > .fileRow-type { grid-column: 1 / -1; justify-self: start; }
+  .editRow > .btnIcon { margin-top: 6px; }
+  .editRow-main { gap: 10px; }
+  .editRow.has-fields {
+    > .field:first-child { grid-column: 1 / -1; }
+    > .btnIcon { align-self: end; }
+  }
+}
+
+// ---- 對照表 ----
+.editRows.is-plain { gap: 8px; }
+.editRows.is-plain > .editRow, .editRows-head {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 44px;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 0;
+  background: none;
+  > .btnIcon { margin: 0; }
+}
+.editRows-head { margin: 0; color: $navy-900; font-weight: 700; }
+@include down("sm") {
+  .editRows-head { display: none; }
+  .editRows.is-plain > .editRow {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid $line-table;
+    > .inputBox:first-child { grid-column: 1 / -1; }
+  }
+}
+.editRows.is-plain ~ div > .btnText { margin-left: -14px; }      // 再加一列：文字對齊左緣
+
+// ---- 說明用 <textarea> 的列（主要功能）：說明比名稱寬，說明變高時名稱與垃圾桶對齊第一行 ----
+@media (min-width: 761px) {
+  .editRow.has-fields:has(> .field textarea) {
+    align-items: flex-start;
+    > .field:has(textarea) { flex-grow: 1.6; }
+    > .btnIcon { margin: 36px 0 0; }
+  }
+}
+
+// ---- 有預覽圖的列（功能截圖）：左邊 .photoFrame，中間 .editRow-main 上下排兩個欄位 ----
+.editRow.has-photo {
+  padding-left: 20px;
+  > .photoFrame { flex: 0 0 180px; }
+  > .editRow-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @include down("sm") {
+    padding-left: 14px;
+    > .photoFrame { grid-column: 1 / -1; }
+    > .btnIcon { align-self: end; margin-bottom: 6px; }
+  }
+}

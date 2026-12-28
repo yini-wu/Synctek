@@ -1,0 +1,11 @@
+// 淺藍底說明：粗體標題（<b>）加一段文字，例如「前台會顯示成」。用在後台編輯職缺。
+@use "../helpers" as *;
+
+.noteSky {
+  margin: 0;
+  padding: 20px 24px;
+  background: $sky-75;
+  overflow-wrap: anywhere;
+  b { display: block; color: $navy-900; }
+  @include down("sm") { padding: 16px 20px; }
+}

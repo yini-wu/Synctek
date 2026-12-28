@@ -1,0 +1,246 @@
+// 頁尾（全站）：上緣品牌色條、聯絡資訊、頁尾選單、圓形地圖、版權列。HTML 要有 on-deep 與 data-head-deep。
+@use "../helpers" as *;
+
+.siteFoot {
+  position: relative;
+  background: $grad-deep;
+  color: $on-deep-soft;
+  // 上緣品牌色條：五色一組，重複三次
+  &::before {
+    content: "";
+    display: block;
+    height: 6px;
+    background: $grad-brand-bar 0 0 / calc(100% / 3) 100%;
+  }
+  a {
+    color: $white;
+    text-decoration: none;
+    &:hover { color: $sky-300; }
+  }
+}
+
+// 背景星點與連線：只放在左右兩側，中間保持乾淨，會慢慢漂移（js/modules/line-motion.js 控制暫停）
+.siteFoot-net {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 570px;
+  pointer-events: none;
+  .is-right { transform: translateX(calc(100vw - 1440px)); }      // 座標以 1440 稿為準，靠右緣
+  .is-line { stroke: $net-deep-line; }
+  .is-dot { fill: $net-deep-dot; }
+  .is-left { @include down("xl") { display: none; } }      // 左側留白不夠就收起
+  @include down("lg") { display: none; }
+  // 地圖換到第二列：放在地圖右邊的空白。手機沒有放得下的空白，不顯示
+  &.is-small {
+    display: none;
+    @include down("lg") {
+      display: block;
+      inset: auto $gutter 110px auto;
+      width: calc(100% - 470px);
+      height: 320px;
+    }
+    @include down("sm") { display: none; }
+  }
+}
+
+.siteFoot-main {
+  @include container;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px 56px;
+  padding-block: 104px 72px;
+  @include down("sm") { padding-block: 88px; }
+}
+
+.siteFoot-company {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  @include down("sm") { flex-basis: 100%; }
+}
+
+.siteFoot-name {
+  margin: 0;
+  color: $white;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+
+.siteFoot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  color: $white;
+  font-size: 16px;
+  line-height: 1.7;
+  > div {
+    display: grid;
+    grid-template-columns: 4.25em minmax(0, 1fr);
+    gap: 0 20px;
+  }
+  dt { color: $on-deep-muted; font-weight: 400; }
+  dd { margin: 0; overflow-wrap: anywhere; }     // 320 寬時信箱可換行
+  small { display: block; color: $on-deep-soft; font-size: 16px; }
+  a { display: inline-block; @include tap-area(8px); }
+  span { white-space: nowrap; }
+}
+
+.siteFoot-nav {
+  flex: 1 1 250px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  padding-top: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  a { display: flex; align-items: center; min-height: 44px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  ul ul { font-size: 16px; font-weight: 400; }
+  ul ul a::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 5px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: $orange;
+  }
+}
+
+// 圓形地圖：Google 地圖保留原色，疊半透明藍色遮罩，中心疊上自己的橘色標記。
+// 地圖本身不能操作，整個圓是連結，另開 Google 地圖；底下墊示意圖形，載入前或連不上時看得到
+.siteFoot-map {
+  position: relative;
+  isolation: isolate;
+  flex: 0 1 360px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: $map-base;
+  box-shadow: 0 0 0 10px rgba($sky-300, .08);
+  > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .is-road { fill: none; stroke: $map-road; stroke-linecap: round; }
+  .is-river { fill: none; stroke: $map-river; }
+  .is-block { fill: $map-block; }
+  // 忠孝東路轉基隆路到公司，座標是對著地圖描的，地圖位置或縮放改了要重描
+  :is(.is-route, .is-route-edge) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .is-route-edge { stroke: $navy-900; stroke-width: 10; }
+  .is-route { stroke: $orange; stroke-width: 5; }
+  .is-halo { fill: rgba($orange, .28); }
+  .is-pin { fill: $orange; stroke: $navy-900; stroke-width: 5; }
+  // 地圖與路線固定 360 並置中，圓變小時只裁邊，路線才會一直對準道路
+  iframe,
+  > .siteFoot-mapPin {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 360px;
+    height: 360px;
+    margin: -180px 0 0 -180px;
+    border: 0;
+  }
+  iframe {
+    pointer-events: none;
+  }
+  // 藍色遮罩
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: $map-tint;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  > .siteFoot-mapPin { z-index: 2; }
+  @include up("lg") { margin-top: -190px; }      // 往上壓到前一個區塊
+  @include down("lg") { margin-right: 24px; }    // 三欄放不下，確保地圖換到第二列
+  @include down("sm") { flex-basis: 100%; max-width: 360px; margin-inline: auto; }
+}
+.siteFoot-mapLink {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10%;                      // 在路線與 Google 標誌之間，兩邊都不蓋到
+  border-radius: 50%;
+  &:focus-visible { outline-offset: -8px; }
+  > span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    background: $navy-900;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.7;
+    transition: background-color $dur-color;
+  }
+  &:hover > span:first-child { background: $blue-700; color: $white; }
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+// 版權列
+.siteFoot-bar {
+  position: relative;
+  border-top: 1px solid $line-deep;
+  color: $on-deep-muted;
+  font-size: 14px;
+  line-height: 1.6;
+  a { display: inline-flex; align-items: center; min-height: 44px; color: $on-deep-muted; }
+  p { margin: 0; }
+}
+.siteFoot-barInner {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 28px;
+  padding-block: 12px;
+  @include down("sm") { padding-bottom: 80px; }   // 讓出置頂按鈕，不蓋到版權文字
+}
+.siteFoot-barLinks { display: flex; flex-wrap: wrap; gap: 0 28px; }
+
+// ---- 後台版 .is-compact：一排公司名稱與選單、一排版權，沒有地圖與聯絡資訊 ----
+.siteFoot.is-compact {
+  .siteFoot-main, .siteFoot-barInner { max-width: $container-wide; @include up("sm") { padding-inline: 32px; } }
+  .siteFoot-main {
+    align-items: center;
+    gap: 16px 56px;
+    padding-block: 40px 36px;
+    @include down("sm") { padding-block: 32px 24px; }
+  }
+  .siteFoot-name {
+    font-size: 28px;
+    small { margin-left: 14px; color: $on-deep-soft; font-size: 16px; font-weight: 500; letter-spacing: .04em; }
+    @include down("sm") { font-size: 24px; }
+  }
+  .siteFoot-nav {
+    flex: 0 1 auto;
+    display: block;
+    padding: 0;
+    ul { display: flex; flex-wrap: wrap; gap: 0 32px; }
+    @include down("sm") { ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; } }
+  }
+  // 右邊讓出置頂按鈕的位置，捲到底才不會蓋住「看前台」
+  .siteFoot-barInner { @include up("sm") { padding-right: max(32px, 112px - max(0px, 50vw - 696px)); } }
+  // 連線只放在名稱與選單中間的空白
+  .siteFoot-net {
+    inset: 6px auto auto calc(50% - 400px);
+    width: 380px;
+    height: 124px;
+    fill: none;
+    @include down("xl") { display: none; }
+  }
+}

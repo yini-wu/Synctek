@@ -1,0 +1,52 @@
+// 縮圖：3:2，右下角放大圖示，下面檔名；整塊都能點，點了開 .photoViewer。用在後台報修詳細。
+@use "../helpers" as *;
+
+.photoThumbList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 16px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  white-space: normal;          // 放在 .dataRows 的 dd 裡，不保留換行
+}
+
+.photoThumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $blue-700;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  &:hover {
+    color: $blue-800;
+    .photoThumb-image { box-shadow: 0 0 0 2px $blue-700; }
+    svg { background: $navy-900; }
+  }
+}
+
+.photoThumb-image {
+  position: relative;
+  display: block;
+  margin-bottom: 8px;
+  box-shadow: 0 0 0 1px $option-line;
+  img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: left top; }
+  svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    background: $blue-700;
+    fill: none;
+    stroke: $white;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+}
+
+.photoThumb-name { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

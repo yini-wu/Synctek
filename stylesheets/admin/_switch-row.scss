@@ -1,0 +1,45 @@
+// 開關：左邊文字、右邊開關，整條都能點。裡面是 <input type="checkbox" role="switch">。用在後台編輯頁右邊的操作區。
+@use "../helpers" as *;
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  color: $navy-900;
+  font-weight: 700;
+  cursor: pointer;
+  input {
+    flex: none;
+    position: relative;
+    width: 52px;
+    height: 30px;
+    margin: 0;
+    border-radius: 15px;
+    appearance: none;
+    background: $switch-off;
+    cursor: inherit;
+    transition: background-color .25s;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: $white;
+      transition: transform .25s $ease-out;
+    }
+    &:checked { background: $blue-700; &::before { transform: translateX(22px); } }
+    &[aria-disabled="true"] { background: $switch-locked; }      // 不論開或關都是灰的
+  }
+}
+
+// 不能按（aria-disabled）：變淡，下面的說明寫原因
+.switchRow:has([aria-disabled="true"]) { cursor: default; }
+
+@media (prefers-reduced-motion: reduce) { .switchRow input, .switchRow input::before { transition: none; } }
+// 高對比模式會拿掉底色，改用系統的勾選方塊
+@media (forced-colors: active) { .switchRow input { width: 24px; height: 24px; appearance: auto; &::before { content: none; } } }

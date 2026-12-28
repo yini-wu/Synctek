@@ -1,0 +1,18 @@
+// 處理紀錄：時間、處理人、狀態變更、內容，新的在最上面。用在後台報修詳細、聯絡詳細。
+@use "../helpers" as *;
+
+.recordList {
+  padding: 32px 36px 36px;
+  background: $white;
+  @include down("sm") { padding: 32px $gutter-mobile; }
+  ol { display: grid; gap: 22px; margin: 16px 0 0; padding: 0; list-style: none; }
+  p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+}
+
+.recordList-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  color: $ink-muted;
+  b { color: $navy-900; }
+}

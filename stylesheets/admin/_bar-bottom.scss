@@ -1,0 +1,31 @@
+// 底部固定列：操作區排到內容下面時（寬 1180 以下），用這一列直接跳過去。用在後台詳細頁、編輯頁。
+// 放在 .sheetPlain.is-roomy 的最後。用 sticky 貼在視窗底部，捲到操作區會自己讓開，不用 JS。
+@use "../helpers" as *;
+
+.barBottom { display: none; }
+
+@include down("lg") {
+  .barBottom {
+    position: sticky;
+    bottom: 0;
+    z-index: $z-top;
+    display: flex;
+    gap: 12px;
+    margin: 0 -56px -40px;                        // 蓋滿白色區塊的內距
+    padding: 12px 56px calc(12px + env(safe-area-inset-bottom));
+    background: rgba($white, .94);
+    box-shadow: 0 -1px 0 $line;
+    backdrop-filter: blur(16px);
+    > .btnCutCorner { flex: 1 1 0; padding-inline: 12px; white-space: nowrap; }
+    > .btnCutCorner:first-child:not(:only-child) { flex: 0 1 38%; }
+    > .statusMark { flex: 1; }                     // 編輯頁：左邊目前狀態、右邊按鈕
+    > .statusMark + .btnCutCorner { flex: 0 1 56%; }
+  }
+  // 按 Tab 往下走時，焦點不會被固定列蓋住
+  html:has(.barBottom) { scroll-padding-bottom: 100px; }
+  // 有固定列就不放置頂按鈕，才不會互相蓋住
+  .pageGrid:has(.barBottom) .btnTop { display: none; }
+}
+@include down("sm") {
+  .barBottom { margin: 0 (-$gutter-mobile) -32px; padding-inline: $gutter-mobile; }
+}

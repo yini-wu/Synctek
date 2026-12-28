@@ -1,0 +1,74 @@
+// 白色區塊：沒有圓角、陰影、掀角。用在後台全部頁面。
+// .is-wide 是列表頁。.is-narrow 是單欄窄版（登入），視窗矮的時候縮小一級，整頁才不會出現捲軸。
+@use "../helpers" as *;
+
+.sheetPlain { background: $white; }
+
+.sheetPlain.is-narrow {
+  position: relative;           // 導盲磚的定位基準
+  --gap: 22px;
+  width: 100%;
+  max-width: 468px;
+  padding: 44px 48px 38px;
+  form { display: grid; gap: var(--gap); }
+  @media (max-height: 800px) { --gap: 18px; max-width: 420px; padding: 32px 36px 28px; }
+  @media (max-height: 700px) { --gap: 12px; padding-block: 20px 16px; }
+  @include down("sm") { padding: 28px 24px 24px; }
+}
+
+// 列表頁：篩選列、表格、分頁由上往下排；手機左右滿版
+.sheetPlain.is-wide {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 32px 36px;
+  @include down("nav") { padding-inline: $gutter; }
+  @include down("sm") { gap: 8px; margin-inline: -$gutter-mobile; padding: 20px $gutter-mobile 28px; }
+}
+
+// 詳細頁、編輯頁：一段一段的內容，留白較大
+.sheetPlain.is-roomy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  padding: 48px 56px 40px;
+  > section > .titleRow { margin-bottom: 16px; }
+  > div > .btnText { margin-left: -14px; }      // 刪除：文字對齊左緣
+  @include down("sm") { gap: 36px; padding: 32px $gutter-mobile; }
+}
+
+// 最上面一排：Logo、直線、標題
+.sheetPlain-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: calc(var(--gap) + 8px);
+  img { width: auto; height: 43px; }
+  h1 {
+    margin: 0;
+    padding-left: 16px;
+    border-left: 1px solid $line;
+    color: $navy-900;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  @media (max-height: 800px) { img { height: 36px; } h1 { font-size: 20px; } }
+  @include down("sm") { gap: 14px; img { height: 36px; } h1 { padding-left: 14px; font-size: 20px; } }
+}
+
+// 上方的提示（登入失敗、逾時）跟欄位的距離
+.sheetPlain-notice:not([hidden]) { display: block; margin-bottom: var(--gap); }
+
+// 最下面一句說明，上緣一條線
+.sheetPlain-foot {
+  margin: calc(var(--gap) + 4px) 0 0;
+  padding-top: calc(var(--gap) - 2px);
+  border-top: 1px solid $line-table;
+  color: $ink-soft;
+  line-height: 1.6;
+  text-wrap: pretty;
+  b { color: $navy-900; }
+}

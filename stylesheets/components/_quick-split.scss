@@ -1,0 +1,60 @@
+// 兩格捷徑：左邊圖示、右邊一句說明加粗體，整格可點，滑過轉主藍。用在線上報修、聯絡我們，放在 .paperSheet 正上方，看起來是同一張紙。
+@use "../helpers" as *;
+
+.quickSplit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: $sky-100;
+  @include down("sm") { grid-template-columns: minmax(0, 1fr); }
+}
+
+.quickSplit-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 40px 28px 72px;
+  color: $ink;
+  font-size: 16px;
+  line-height: 1.7;
+  text-decoration: none;
+  transition: background-color $dur-color, color $dur-color;
+  -webkit-tap-highlight-color: transparent;
+  + .quickSplit-item { padding: 28px 72px 28px 40px; border-left: 1px solid $line; }
+  svg {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: $blue-700;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke $dur-color;
+  }
+  b {
+    display: block;
+    color: $navy-900;
+    font-size: 20px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+    transition: color $dur-color;
+  }
+  &:is(:hover, :focus-visible) {
+    background: $blue-700;
+    color: $white;
+    b { color: $white; }
+    svg { stroke: $white; }
+  }
+  &:focus-visible { outline-color: $white; outline-offset: -6px; }   // 整格轉主藍，外框用白色畫在內側
+  @include down("md") {
+    padding: 24px 28px 24px 48px;
+    + .quickSplit-item { padding: 24px 48px 24px 28px; }
+  }
+  @include down("sm") {
+    gap: 16px;
+    padding: 18px 20px;
+    + .quickSplit-item { padding: 18px 20px; border-top: 1px solid $line; border-left: 0; }
+    svg { width: 30px; height: 30px; }
+    b { font-size: 18px; }
+  }
+}

@@ -1,0 +1,19 @@
+// 紙內提示：左邊說明、右邊一顆文字按鈕。用在表單「已經帶入剛才聊到的內容」。
+@use "../helpers" as *;
+
+.noteBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 20px 28px;
+  border: 1.5px solid $line;
+  border-radius: $radius-control;
+  background: $sky-25;
+  &:focus { outline: none; }                // 由程式移入焦點，不是可操作元件
+  p { margin: 0; font-size: 16px; line-height: 1.8; }
+  b { display: block; color: $navy-900; font-size: 18px; }
+  .btnText { margin-inline: -14px; text-decoration: underline; text-underline-offset: 4px; }
+  @include down("sm") { padding: 16px 20px; }
+}

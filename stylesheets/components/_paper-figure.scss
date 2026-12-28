@@ -1,0 +1,40 @@
+// 圖片放在一張淺藍的紙上，右下角掀起，下方一句圖說。用在關於辛太的證書。
+@use "../helpers" as *;
+
+.paperFigure {
+  --fold: 64px;
+  width: 100%;
+  margin: 0;
+  figcaption {
+    margin-top: 14px;
+    color: $ink-muted;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  @include down("sm") {
+    .paperFigure-paper { max-width: 260px; margin-inline: auto; }
+    figcaption { text-align: center; }
+  }
+}
+
+.paperFigure-paper {
+  position: relative;
+  > span {
+    display: block;
+    padding: 16px;
+    background: $sky-band;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
+  }
+  img { display: block; width: 100%; background: $white; }
+  // 掀起的紙角
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--fold);
+    height: var(--fold);
+    background: $grad-figure-fold;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+}

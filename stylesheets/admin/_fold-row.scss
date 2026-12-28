@@ -1,0 +1,47 @@
+// 可收合的一列：用 <details>，標題前的小三角打開時朝下。用在後台報修詳細的 AI 對話。
+// 對話（-talk）也可以單獨用、不收合：對話詳細。
+// 裡面的對話（-talk）用前台聊天的 .chatMessage、.chatBubble，每則上面多一行是誰、幾點（-who）。
+@use "../helpers" as *;
+
+.foldRow {
+  border: solid $line;
+  border-width: 1px 0;
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    padding: 14px 0;
+    color: $blue-700;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+    &::before {
+      content: "";
+      width: 9px;
+      height: 12px;
+      background: currentColor;
+      @include triangle;
+      transition: transform .2s;
+    }
+    &:hover { color: $blue-800; }
+  }
+  &[open] summary::before { transform: rotate(90deg); }
+}
+
+.foldRow-note { color: $ink-muted; font-weight: 400; }
+
+.foldRow-talk {
+  display: grid;
+  gap: 26px;
+  margin: 12px 0 28px;
+  padding: 0;
+  list-style: none;
+  p { margin: 0; }
+  > .chatMessage { gap: 6px; justify-self: start; max-width: min(34em, 88%); margin-inline: 0; }
+  > .chatMessage.is-me { justify-self: end; }
+  > .chatMessage > .btnText { margin-left: -6px; }      // 泡泡下面的「補答案」「修正回答」
+}
+
+.foldRow-who { color: $ink-muted; b { margin-right: 14px; color: $navy-900; } .statusMark { margin-left: 16px; } }

@@ -1,0 +1,27 @@
+// 藍色標題列加白色內容：要操作的那一塊。用在後台詳細頁、編輯頁的右邊。
+@use "../helpers" as *;
+
+.panelBlue { background: $white; }
+.panelBlue[id] { scroll-margin-top: 16px; }      // 由底部固定列跳過來；往下捲時頁首會收起
+.panelBlue:focus { outline: none; }              // 焦點由程式移入，不是可操作元件
+
+.panelBlue-title {
+  padding: 16px 36px;
+  background: $blue-700;
+  @include down("sm") { padding: 14px $gutter-mobile; }
+}
+
+.panelBlue-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px 36px 36px;
+  @include down("sm") { padding: 24px $gutter-mobile 32px; }
+}
+
+// 同一塊裡的第二組欄位：上緣一條線（編輯帳號的收通知信）
+.panelBlue-group { padding-top: 24px; border-top: 1px solid $line-table; }
+.panelBlue-group > .btnText { margin-left: -14px; }      // 補答案的「這題不用補」：文字對齊左緣
+
+// 儲存失敗的提示與按鈕
+.panelBlue-actions > .boxDanger { margin-bottom: 16px; }

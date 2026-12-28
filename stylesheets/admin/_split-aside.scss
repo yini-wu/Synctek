@@ -1,0 +1,44 @@
+// 左寬右窄的兩塊：左邊看內容，右邊（-side）動手處理。用在後台詳細頁、編輯頁。
+// 寬 1180 以下改成上下疊；手機左右滿版。
+@use "../helpers" as *;
+
+.splitAside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 432px;
+  align-items: start;
+  gap: 32px 40px;
+  @include down("lg") { grid-template-columns: minmax(0, 1fr); }
+  @include down("sm") { gap: 24px; margin-inline: -$gutter-mobile; }
+}
+
+.splitAside-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  @include down("sm") { gap: 24px; }
+}
+
+// 右邊跟著捲動停在畫面上（編輯頁）：寬 1181 以上、視窗夠高才停。--head-height 由 js/modules/site-head.js 提供，頁首收起時是 0
+.splitAside.is-sticky > .splitAside-side {
+  @media (min-width: 1181px) and (min-height: 780px) {
+    position: sticky;
+    top: calc(var(--head-height, 0px) + 16px);
+    transition: top $dur-color $ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+// 往回按 Tab 時，焦點不會被頁首蓋住
+html:has(.splitAside.is-sticky) { scroll-padding-top: 110px; }
+
+// 左邊有兩塊以上的白色區塊（編輯案例）：-main 裡由上往下排，刪除與底部固定列放在白色區塊外面
+.splitAside-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  > div > .btnText { margin-left: -14px; }      // 刪除：文字對齊左緣
+  > .barBottom { margin: 0; }
+  @include down("sm") {
+    gap: 24px;
+    > [data-confirm] { padding-inline: $gutter-mobile; }
+  }
+}

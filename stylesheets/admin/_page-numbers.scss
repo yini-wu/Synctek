@@ -1,0 +1,33 @@
+// 分頁：左邊第幾件到第幾件，右邊頁碼。用在後台列表頁。頁碼都是連結，只有一頁時不輸出 <nav>。
+@use "../helpers" as *;
+
+.pageNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  p { margin: 0; color: $ink-muted; }
+  ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  :is(a, span) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  a:hover { background: $sky-100; }
+  a[aria-current] { background: $navy-900; color: $white; }
+  span { color: $ink-placeholder; font-weight: 400; }      // 已經是第一頁、最後一頁
+  // 手機：五頁剛好排成一排，更多頁時換行
+  @include down("sm") {
+    flex-direction: column;
+    padding-top: 16px;
+    ul { flex-wrap: wrap; justify-content: center; gap: 4px 0; }
+    :is(a, span) { min-width: 40px; padding: 0 4px; white-space: nowrap; }
+  }
+}

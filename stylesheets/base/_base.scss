@@ -1,0 +1,46 @@
+// 全站基礎：內文、連結、容器、錨點。Bootstrap 的 reset 已在 css/vendor/bootstrap.css。
+@use "../helpers" as *;
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+// 手機選單打開時，後面的頁面不跟著捲
+html.is-locked { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: $white;
+  color: $ink;
+  font: 400 18px/1.9 #{$font-body};
+  @include down("sm") { font-size: 16px; }
+}
+
+a {
+  color: $blue-700;
+  &:hover { color: $blue-800; }
+}
+
+img, svg { vertical-align: middle; }
+img { max-width: 100%; height: auto; }
+
+time { font-variant-numeric: tabular-nums; }
+
+// 內容容器：最寬 1232（內容 1184）
+.container-page { @include container; position: relative; }   // 導盲磚靠它定位在左側留白
+
+// 內容錨點（#services、#cert…）不被固定頁首蓋住
+:where(section, div)[id] { scroll-margin-top: 96px; }
+
+// 點選單跳到同一頁的區塊時平順捲動（js/modules/section-nav.js 加上，捲完移除）
+html.is-jumping { scroll-behavior: smooth; }
+
+// 裝飾星點閃爍：首頁深藍區。捲到時閃一輪，5 秒內停下（js/modules/play-once.js 加上 is-seen）
+.is-seen .is-twinkle {
+  animation: starTwinkle 3.6s ease-in-out;
+  &:nth-child(3n) { animation-delay: .4s; }
+  &:nth-child(4n) { animation-delay: .9s; }
+  &:nth-child(5n) { animation-delay: 1.4s; }
+}
+@keyframes starTwinkle { 50% { opacity: .15; } }

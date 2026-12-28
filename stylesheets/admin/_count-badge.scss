@@ -1,0 +1,15 @@
+// 圓角小數字：待處理件數。用在後台頁首選單、手機選單。
+@use "../helpers" as *;
+
+.countBadge {
+  min-width: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: $sky-100;
+  color: $blue-800;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

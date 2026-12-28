@@ -1,0 +1,136 @@
+// 引言卡：微微歪斜的白紙、錯開的色塊、藍色引號、掃過的淡光與閃爍的四角星；滑過扶正並上移。用在首頁客戶回饋。
+// 卡片不能點，動態都是裝飾：捲到時播一輪就停（js/modules/play-once.js 加上 is-seen）。寬 980 以下改單欄、不歪斜。
+@use "../helpers" as *;
+
+.quoteList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include down("md") { grid-template-columns: minmax(0, 1fr); }
+}
+
+.quoteCard {
+  --tilt: -1.2deg;
+  --back: linear-gradient(135deg, #{$sky-300}, #{$mint-300});
+  --shift: 12px;
+  --delay: 0s;
+  transform: rotate(var(--tilt));
+  &:nth-child(3n + 2) {
+    --tilt: 1deg;
+    --back: linear-gradient(135deg, #{$mint-300}, #{$fold-dark});
+    --delay: 1s;
+    margin-top: 56px;
+  }
+  &:nth-child(3n) {
+    --tilt: -.6deg;
+    --back: linear-gradient(135deg, #{$fold-dark}, #{$sky-300});
+    --delay: 2s;
+    margin-top: 16px;
+  }
+  @include down("md") {
+    &:nth-child(n) { --tilt: 0deg; margin-top: 0; }
+  }
+  @include down("sm") { --shift: 8px; }
+}
+
+// 滑過掛在外層，紙往上移時游標才不會掉出去
+.quoteCard-paper {
+  --cut: 22px;
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 44px 36px 36px;
+  transition: transform $dur-move $ease-out;
+  > p { margin: 0; text-wrap: pretty; }
+  // 藍色引號
+  > p::before {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 22px;
+    margin-bottom: 18px;
+    background: linear-gradient(90deg, $blue-700 0 12px, $brand-blue 20px 32px);
+    clip-path: polygon(0 100%, 12px 0, 12px 100%, 20px 100%, 32px 0, 32px 100%);
+  }
+  // 白紙、背後色塊
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: $white;
+    @include cut-corner(var(--cut));
+  }
+  &::after {
+    z-index: -2;
+    background: var(--back);
+    transform: translate(var(--shift), var(--shift));
+    transition: transform $dur-move $ease-out;
+  }
+  @include down("sm") { padding: 28px 22px 24px; }
+}
+
+.quoteCard:hover {
+  .quoteCard-paper { transform: translateY(-8px) rotate(calc(var(--tilt) * -1)); }
+  .quoteCard-paper::after { transform: translate(calc(var(--shift) * 1.5), calc(var(--shift) * 1.5)); }
+}
+
+// 淡光：三張依序各掃一次；滑過再掃一次
+.quoteCard-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  @include cut-corner(var(--cut));
+  pointer-events: none;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -60%;
+    width: 40%;
+    background: linear-gradient(100deg, rgba($sky-300, 0) 0%, rgba($sky-300, .32) 45%, rgba($white, 0) 100%);
+    transform: skewX(-18deg);
+  }
+}
+
+// 四角星
+.quoteCard-spark {
+  position: absolute;
+  right: -10px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  background: $spark;
+  @include star;
+  &.is-small { right: 64px; top: -30px; width: 12px; height: 12px; background: $white; }
+  @include down("sm") {
+    right: -6px;
+    top: -9px;
+    width: 18px;
+    height: 18px;
+    &.is-small { right: 48px; top: -22px; width: 10px; height: 10px; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quoteCard.is-seen {
+    --shine: quoteShine 1.5s ease-in-out var(--delay);
+    .quoteCard-shine::before { animation: var(--shine); }
+    .quoteCard-spark { animation: sparkle 3.2s ease-in-out calc(var(--delay) * .75); }
+  }
+  // 原本那一輪要留在清單裡，滑鼠移開時才不會又重播
+  .quoteCard.is-seen:hover .quoteCard-shine::before { animation: var(--shine), quoteShineHover .9s ease-out; }
+}
+
+@keyframes quoteShine { to { transform: translateX(475%) skewX(-18deg); } }
+@keyframes quoteShineHover { to { transform: translateX(475%) skewX(-18deg); } }
+// 首頁客戶回饋背景的方塊與星也用這一組
+@keyframes sparkle { 50% { opacity: .25; transform: scale(.55) rotate(45deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .quoteCard-shine { display: none; }
+  .quoteCard-paper, .quoteCard-paper::after { transition: none; }
+}

@@ -1,0 +1,98 @@
+// 編輯器外觀：工具列（.editorBar）、插入連結等小表單（.editorPanel）、內文（-content，搭配 .articleProse）是同一個框。用在後台編輯消息。
+// 工具列只有簡單的預覽效果，正式功能由後端選用的套件提供。行為在 js/modules/editor-panel.js。
+// 工具列往下捲時停在頁首下方，--head-height 由 js/modules/site-head.js 提供；手機不停、維持一排左右滑。
+@use "../helpers" as *;
+
+.editorBox {
+  border: 1.5px solid $control;
+  border-radius: $radius-control;
+  background: $white;
+  &:focus-within { border-color: $blue-700; }
+  &:has(> [aria-invalid="true"]) { border: 2px solid $danger; }
+}
+
+.editorBar {
+  position: sticky;
+  top: var(--head-height, 0px);
+  z-index: 5;
+  border-bottom: 1px solid $line;
+  border-radius: 6px 6px 0 0;
+  background: $sky-table;
+  transition: top $dur-color $ease-out;
+  @include down("sm") { position: static; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+.editorBar-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 10px;
+  > div { display: flex; gap: 2px; }
+  > div + div { margin-left: 4px; padding-left: 8px; border-left: 1px solid $line; }
+  @include down("sm") {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    > div { flex: none; }
+  }
+}
+
+.editorButton {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: $ink;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  &:hover { background: $white; color: $blue-700; }
+  &[aria-disabled="true"] { background: transparent; color: $line-strip; cursor: default; }      // 沒有可以復原、重做的步驟
+  &:is([aria-pressed="true"], [aria-expanded="true"]) { background: $blue-700; color: $white; font-weight: 700; }
+  &:focus-visible { outline-offset: -1px; }
+  &:is([aria-pressed="true"], [aria-expanded="true"]):focus-visible { outline: 3px solid $white; outline-offset: -5px; }
+  // 高對比模式會拿掉底色
+  @media (forced-colors: active) { &:is([aria-pressed="true"], [aria-expanded="true"]) { border: 2px solid Highlight; } }
+}
+
+// 小表單：接在工具列下面。內容太高時在裡面捲動，不會蓋掉整個內文
+.editorPanel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  max-height: calc(100vh - var(--head-height, 0px) - 180px);
+  padding: 20px 20px 22px;
+  overflow-y: auto;
+  border-top: 1px solid $line;
+  background: $white;
+  &[hidden] { display: none; }
+  > .is-wide { grid-column: 1 / -1; }
+  @include down("sm") { grid-template-columns: minmax(0, 1fr); max-height: none; padding: 20px 18px; }
+}
+.editorPanel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; p { margin: 0; color: $ink-muted; overflow-wrap: anywhere; } }
+
+.editorBox-content {
+  min-height: 12em;
+  padding: 32px 36px 36px;
+  border-radius: 0 0 6px 6px;
+  font-size: 18px;
+  line-height: 1.9;
+  cursor: text;
+  &:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  // 空白時的提示字
+  &.is-empty { position: relative; }
+  &.is-empty::before { content: attr(aria-placeholder); position: absolute; color: $ink-placeholder; pointer-events: none; }
+  @include down("sm") { padding: 24px 18px 28px; font-size: 16px; }
+}

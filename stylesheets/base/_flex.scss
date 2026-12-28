@@ -1,0 +1,22 @@
+// 簡單排列的 utility：flex-{方向}-{對齊}，寫在 HTML 上。
+// row：對齊是主軸（水平）分布，垂直一律置中。column：對齊是水平位置。
+// 例：<div class="flex-row-between">、<div class="flex-column-center">
+$row: (start: flex-start, center: center, end: flex-end, between: space-between);
+$column: (start: flex-start, center: center, end: flex-end, stretch: stretch);
+
+@each $name, $value in $row {
+  .flex-row-#{$name} {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: $value;
+  }
+}
+
+@each $name, $value in $column {
+  .flex-column-#{$name} {
+    display: flex;
+    flex-direction: column;
+    align-items: $value;
+  }
+}

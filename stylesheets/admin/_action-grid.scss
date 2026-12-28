@@ -1,0 +1,10 @@
+// 一組按鈕：主按鈕（.is-fill）佔滿一排，下面兩顆各半。用在後台編輯頁的發布區。
+@use "../helpers" as *;
+
+.actionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  > .btnCutCorner { padding-inline: 12px; }
+  > .is-fill:not(:nth-last-child(2)) { grid-column: 1 / -1; }      // 只有兩顆時（職缺）左右各半
+}

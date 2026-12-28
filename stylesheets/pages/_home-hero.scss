@@ -1,0 +1,333 @@
+// 首頁主視覺：掀開兩個角的格紋紙，底下接「認識辛太」。只有首頁用。
+// --fold-a 是左上角沿上緣的長度，--fold-c 是右下角沿下緣的長度，兩個角的形狀都由它們推算；係數是摺線鏡射算出來的，不可調整。
+// 往下捲時兩個角越掀越開，捲完一個主視覺高度剛好切完，「認識辛太」同時貼齊頂端（檔案後半「隨捲動掀開」）。
+@use "../helpers" as *;
+
+// 註冊成長度，捲動時才能逐格變化。起始值在 .homeCover
+@property --fold-a { syntax: "<length>"; inherits: true; initial-value: 252px; }
+@property --fold-c { syntax: "<length>"; inherits: true; initial-value: 300px; }
+
+.homeCover {
+  --hh: max(640px, min(100vh, 900px));      // 主視覺高度，「認識辛太」至少一樣高，紙才掀得完
+  --fold-a: 252px;
+  --fold-c: 300px;
+  position: relative;
+  isolation: isolate;                       // 裡面的疊放順序不影響後面的區塊（頁尾地圖才不會被蓋住）
+  background: $navy-900;
+  // 寬度變窄時紙角跟著縮，才不會蓋到副標
+  @include down("hero") { --fold-a: 200px; --fold-c: 230px; }
+  @include down("hero-sm") { --fold-a: 151px; --fold-c: 180px; }
+  @include down("sm") {
+    --hh: clamp(560px, 100svh, 932px);
+  }
+  > .guideBrick {
+    left: max(0px, calc(50% - 616px));
+    top: 124px;
+  }
+}
+
+.homeCover-hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--hh);
+}
+
+// 紙角底下透出來的淺藍光
+.homeCover-light {
+  position: absolute;
+  inset: 0;
+  background: $paper-grain 0 0 / 240px 240px, $cover-light;
+}
+
+.homeCover-paper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: $white;
+  clip-path: polygon(var(--fold-a) 0, 100% 0, 100% calc(100% - var(--fold-c) * .8), calc(100% - var(--fold-c)) 100%, 0 100%, 0 calc(var(--fold-a) * .7143));
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  // 由上到下：紙張顆粒、右下光暈、左上光暈
+  &::before {
+    background:
+      $paper-grain 0 0 / 240px 240px,
+      radial-gradient(ellipse 52% 62% at 100% 100%, rgba($brand-blue, .26), rgba($sky-300, .16) 38%, rgba($sky-300, 0) 72%),
+      radial-gradient(ellipse 30% 36% at 0 0, rgba($sky-300, .22), rgba($sky-300, 0) 70%);
+  }
+  // 格紋：標題附近淡出，往四周浮現
+  &::after {
+    @include paper-grid;
+    -webkit-mask-image: radial-gradient(ellipse 58% 52% at 50% 52%, transparent 35%, rgba(0, 0, 0, .55) 70%, #000 100%);
+    mask-image: radial-gradient(ellipse 58% 52% at 50% 52%, transparent 35%, rgba(0, 0, 0, .55) 70%, #000 100%);
+  }
+}
+
+.homeCover-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  .is-spray { @include down("sm") { display: none; } }
+}
+
+// ---- 翻起的紙角 ----
+.homeCover-fold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: coverFold 1.1s $ease-fold .2s backwards;
+  &.is-start {
+    --flat: polygon(var(--fold-a) 0, 0 calc(var(--fold-a) * .7143), 0 0);
+    clip-path: polygon(var(--fold-a) 0, 0 calc(var(--fold-a) * .7143), calc(var(--fold-a) * .6758) calc(var(--fold-a) * .946));
+    background: linear-gradient(163.4deg, $fold-dark calc(var(--fold-a) * .4849), $fold-mid calc(var(--fold-a) * .823), $white calc(var(--fold-a) * 1.0992));
+  }
+  &.is-end {
+    --flat: polygon(calc(100% - var(--fold-c)) 100%, 100% calc(100% - var(--fold-c) * .8), 100% 100%);
+    clip-path: polygon(calc(100% - var(--fold-c)) 100%, 100% calc(100% - var(--fold-c) * .8), calc(100% - var(--fold-c) * .7803) calc(100% - var(--fold-c) * .9757));
+    background: linear-gradient(334.04deg, $fold-dark calc(var(--fold-c) * .5787), $fold-mid calc(var(--fold-c) * .931), $white calc(var(--fold-c) * 1.219));
+    animation-delay: .45s;
+  }
+}
+@keyframes coverFold { from { clip-path: var(--flat); } }
+
+// ---- 標題與按鈕 ----
+.homeCover-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding: 128px 48px;
+  text-align: center;
+  @include down("sm") { padding: 96px $gutter-mobile 156px; }
+}
+
+.homeCover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.heroTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .14em;
+  margin: 0;
+  color: $navy-900;
+  font-size: clamp(64px, 7.6vw, 112px);
+  font-weight: 700;
+  line-height: 1;
+  @include down("sm") { font-size: clamp(44px, 14.4vw, 56px); }
+}
+
+.heroTitle-top { display: flex; align-items: center; gap: .07em; }
+.heroTitle-main { display: flex; align-items: center; gap: .22em; }
+.heroTitle-core {
+  display: flex;
+  align-items: baseline;
+  gap: .08em;
+  .titleDot { width: .13em; height: .13em; }
+}
+
+// 小字「讓」「又」
+.heroTitle-small { font-size: max(.25em, 20px); font-weight: 500; }
+.heroTitle-top .heroTitle-small { font-size: max(.34em, 24px); }
+
+// 膠囊外框「教育行政」
+.heroTitle-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 1.24em;
+  padding: 0 .52em;
+  border: 1.5px solid $navy-900;
+  border-radius: 999px;
+  font-size: max(.34em, 24px);
+  > span {
+    margin-right: -.1em;
+    font-size: .76em;
+    letter-spacing: .1em;
+    transform: translateY(-.06em);        // 中文字在行高 1 時略偏下，往上補
+  }
+}
+
+// 主字「簡單」「好用」：漸層文字，角落散成顆粒（filter 定義在 index.html）
+.heroTitle-big { margin-right: -.04em; letter-spacing: .04em; }
+.heroTitle :is(.heroTitle-small, .heroTitle-big, .heroTitle-pill > span) {
+  display: inline-block;
+  padding-bottom: .04em;
+  background-image: $grad-title-a;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.12;
+}
+.heroTitle .heroTitle-core > :is(.heroTitle-small, .heroTitle-big) { background-image: $grad-title-b; }
+.heroTitle-big.is-start { filter: url(#heroGrainA) url(#heroGrainDots); }
+.heroTitle-big.is-end { filter: url(#heroGrainB) url(#heroGrainDots); }
+@media (forced-colors: active) {
+  .heroTitle :is(.heroTitle-small, .heroTitle-big, .heroTitle-pill > span) { background: none; color: CanvasText; filter: none; }
+}
+
+.heroTitle-bracket {
+  flex: none;
+  width: .15em;
+  height: .82em;
+  overflow: visible;
+  transform: translateY(.07em);
+  fill: none;
+  stroke: $navy-900;
+  stroke-width: max(2px, .028em);
+  stroke-linecap: round;
+}
+
+// 右下角「認識辛太」：寫在紙角掀開的地方
+.homeCover-next {
+  position: absolute;
+  right: 22px;
+  bottom: 6px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: $navy-900;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  &::after {
+    content: "";
+    width: 10px;
+    height: 8px;
+    background: $orange;
+    @include triangle("down");
+  }
+  @include down("sm") { display: none; }
+}
+
+// ---- 紙底下的「認識辛太」 ----
+.homeCover-about {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--hh);
+  overflow: hidden;
+  scroll-margin-top: 0;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: $deep-grain 0 0 / 240px 240px;
+    pointer-events: none;
+  }
+}
+
+.homeCover-aboutInner {
+  @include container(960px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+// 星點與連線：以畫面中線對齊
+.homeCover-stars, .homeCover-net {
+  position: absolute;
+  left: calc(50% - 720px);
+  top: 0;
+  pointer-events: none;
+}
+.homeCover-net { @include down("hero") { display: none; } }
+
+// ---- 隨捲動掀開 ----
+// 不支援捲動動畫、減少動態、畫面太矮（放大 200%、手機橫拿）時不套用，就是一張固定掀開兩角的紙。
+// 起點用 exit-crossing：從紙的上緣碰到畫面頂端開始算，螢幕比整塊還高時也不會一進頁就掀開。
+@supports (animation-timeline: view()) and (animation-range: exit-crossing 0px) {
+  @media (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+    .homeCover { view-timeline: --cover block; }
+
+    .homeCover-hero {
+      position: sticky;
+      top: 0;
+      pointer-events: none;                 // 遮罩切掉的地方仍會擋住滑鼠，只讓文字與按鈕可以點
+      animation: coverPeel linear both;
+      animation-timeline: --cover;
+      animation-range: exit-crossing 0px exit-crossing var(--hh);
+    }
+
+    // 兩道遮罩各切一刀，交集就是剩下的紙
+    .homeCover-paper {
+      clip-path: none;
+      -webkit-mask-image:
+        linear-gradient(144.5deg, transparent calc(var(--fold-a) * .5813), #000 calc(var(--fold-a) * .5813)),
+        linear-gradient(321.34deg, transparent calc(var(--fold-c) * .6247), #000 calc(var(--fold-c) * .6247));
+      mask-image:
+        linear-gradient(144.5deg, transparent calc(var(--fold-a) * .5813), #000 calc(var(--fold-a) * .5813)),
+        linear-gradient(321.34deg, transparent calc(var(--fold-c) * .6247), #000 calc(var(--fold-c) * .6247));
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+      // 掀的時候只有遮罩在變，紋理與連線各自一層，不用每一格重畫
+      &::before, &::after { will-change: transform; }
+    }
+    .homeCover-lines { will-change: transform; }
+
+    // 掀過 60% 後文字已被切掉，不再擋住底下的按鈕
+    .homeCover-next { pointer-events: auto; }
+    .homeCover-copy {
+      pointer-events: auto;
+      animation: coverRelease linear both;
+      animation-timeline: --cover;
+      animation-range: exit-crossing 0px exit-crossing var(--hh);
+    }
+
+    .homeCover-light, .homeCover-next {
+      animation: coverFade linear both;
+      animation-timeline: --cover;
+      animation-range: exit-crossing 0px exit-crossing calc(var(--hh) * .5);
+    }
+    .homeCover-next { animation-range: exit-crossing 0px exit-crossing calc(var(--hh) * .2); }
+
+    // 翻起的紙：進頁翻開一次，捲到 45% 後淡出
+    .homeCover-fold {
+      animation: coverFold 1.1s $ease-fold .2s backwards, coverFade linear both;
+      animation-timeline: auto, --cover;
+      animation-range: normal, exit-crossing calc(var(--hh) * .45) exit-crossing var(--hh);
+      &.is-end { animation-delay: .45s, 0s; }
+    }
+
+    // 觸控裝置不用程式捲動（會跟手指慣性打架），改用原生吸附。只有首頁有 .homeCover，不影響其他頁
+    @media (pointer: coarse) {
+      html:has(.homeCover) { scroll-snap-type: y proximity; }
+      .homeCover, .homeCover-about { scroll-snap-align: start; }
+    }
+  }
+}
+// 終點：畫面多寬多高，紙都剛好在捲完一個主視覺高度時切完
+@keyframes coverPeel {
+  99% { opacity: 1; }
+  to {
+    opacity: 0;
+    --fold-a: calc(100vw * .4637 + var(--hh) * .6376);
+    --fold-c: calc(100vw * .552 + var(--hh) * .759);
+  }
+}
+@keyframes coverFade { to { opacity: 0; visibility: hidden; } }
+@keyframes coverRelease {
+  from, 59% { pointer-events: auto; }
+  60%, to { pointer-events: none; }
+}

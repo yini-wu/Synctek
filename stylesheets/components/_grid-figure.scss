@@ -1,0 +1,24 @@
+// 圖片加圖說：3:2 圖片，一排 2～3 張、平分寬度；≤760 一欄。用在案例詳頁的功能截圖。
+@use "../helpers" as *;
+
+.gridFigure {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 32px 24px;
+  figure { margin: 0; }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  figcaption {
+    margin-top: 12px;
+    color: $ink-soft;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  @include down("sm") { grid-template-columns: minmax(0, 1fr); }
+  .sideSplit + & { margin-top: 48px; }      // 接在主要功能下面
+  @include down("sm") { .sideSplit + & { margin-top: 24px; } }
+}

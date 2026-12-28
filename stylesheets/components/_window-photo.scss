@@ -1,0 +1,46 @@
+// 固定背景照片：區塊像一扇窗，捲動時照片不動，上面蓋淡藍遮罩。用在首頁合作流程、加入我們福利制度。
+// 這個區塊與祖先都不可有 transform、filter，否則照片會跟著捲動。不用 background-attachment: fixed，iPhone 不支援。
+@use "../helpers" as *;
+
+.windowPhoto {
+  position: relative;
+  background: $sky-50;
+  > :not(.windowPhoto-win) { position: relative; }
+  // 照片與遮罩的邊緣對齊，才不會露出一條深色細線（有小三角的那塊會超出區塊，不可裁）
+  &:not(.has-notch) {
+    overflow: clip;
+    > .windowPhoto-win { clip-path: inset(-1px 0); }
+  }
+  // 底部多一個小三角，接到下一個深藍區塊
+  &.has-notch {
+    z-index: 1;
+    > .windowPhoto-win {
+      bottom: -30px;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(50% + 40px) calc(100% - 30px), 50% 100%, calc(50% - 40px) calc(100% - 30px), 0 calc(100% - 30px));
+    }
+  }
+}
+
+.windowPhoto-win {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0);
+  pointer-events: none;
+  img {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    object-fit: cover;
+    object-position: 50% 60%;
+    @media (prefers-reduced-motion: reduce) { position: absolute; height: 100%; }
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba($sky-50, .76), rgba($photo-veil, .52));
+  }
+}

@@ -1,0 +1,44 @@
+// 下拉選單：白底圓角、右側藍色小三角，裡面放原生 <select>。用在成功案例的所在地篩選、後台篩選列。.is-large 跟 .inputBox 一樣高，用在後台編輯頁。錯誤狀態看 aria-invalid="true"。
+@use "../helpers" as *;
+
+.selectBox {
+  position: relative;
+  display: block;
+  min-width: 190px;
+  select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 48px 0 18px;
+    border: 1px solid $control;
+    border-radius: $radius-control;
+    appearance: none;
+    background: $white;
+    color: $ink;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    cursor: pointer;
+    &:hover { background: $sky-50; }
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: calc(50% - 4px);
+    width: 12px;
+    height: 9px;
+    background: $blue-700;
+    @include triangle("down");
+    pointer-events: none;
+  }
+}
+
+.selectBox.is-large select {
+  min-height: 56px;
+  border-width: 1.5px;
+  font-size: 18px;
+  font-weight: 400;
+  @include down("sm") { padding-left: 16px; font-size: 16px; }
+}
+.selectBox select[aria-invalid="true"] { border: 2px solid $danger; background: $danger-bg; }

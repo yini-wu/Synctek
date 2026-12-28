@@ -1,0 +1,138 @@
+// 共用 mixin：斷點、切角、可點範圍、容器。
+@use "sass:map";
+@use "variables" as *;
+
+// 往下寫的斷點：@include down("sm") { … } 等於寬 760 以下
+@mixin down($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "沒有 `#{$name}` 這個斷點，可用：#{map.keys($breakpoints)}";
+  }
+  @media (max-width: map.get($breakpoints, $name)) { @content; }
+}
+
+// 只在某個寬度以上才需要的規則
+@mixin up($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "沒有 `#{$name}` 這個斷點，可用：#{map.keys($breakpoints)}";
+  }
+  @media (min-width: (map.get($breakpoints, $name) + 1px)) { @content; }
+}
+
+// 右上角切角
+@mixin cut-corner($size) {
+  clip-path: polygon(0 0, calc(100% - #{$size}) 0, 100% #{$size}, 100% 100%, 0 100%);
+}
+
+// 實心小三角
+@mixin triangle($direction: "right") {
+  @if $direction == "down" {
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  } @else {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+}
+
+// 四角星
+@mixin star {
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+// 視覺比 44px 小的連結，用偽元素把可點範圍往外撐
+@mixin tap-area($y: 8px, $x: 0px) {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: (-$y) (-$x);
+  }
+}
+
+// 格紋紙：小格 32、大格 128
+@mixin paper-grid {
+  background-image:
+    linear-gradient(rgba($blue-700, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba($blue-700, .075) 1px, transparent 1px),
+    linear-gradient(rgba($blue-700, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba($blue-700, .07) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
+  background-position: -1px -1px;
+}
+
+// 內容容器
+@mixin container($max: $container-page) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: $gutter;
+  @include down("sm") { padding-inline: $gutter-mobile; }
+}
+
+// 整列可點的橫列（.rowCutCorner、.fileRow）：滑過、聚焦時轉主藍，圓鈕反白並往前移。
+// 圓鈕是 .is-back 就往左移。@content 放該元件自己要變色的文字
+@mixin row-active($row) {
+  #{$row}:is(:hover, :focus-visible) {
+    background: $blue-700;
+    color: $white;
+    .arrowCircle {
+      --arrow: #{$blue-700};
+      background: $white;
+      transform: translateX(calc(10px * var(--forward, 1)));
+      @include down("sm") { transform: translateX(calc(4px * var(--forward, 1))); }
+    }
+    @content;
+  }
+  #{$row} .arrowCircle.is-back { --forward: -1; }
+  // 外框畫在內側：橫列會轉主藍，切角也會裁掉外側的線
+  #{$row}:focus-visible {
+    outline-color: $white;
+    outline-offset: -6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #{$row}:is(:hover, :focus-visible) .arrowCircle { transform: none; }
+  }
+}
+
+// 目錄裡的連結：平常像一般文字，滑過、聚焦時才出現橘色底線。.numberList 與 .titleRow 共用
+@mixin link-quiet {
+  color: $navy-900;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: .3em;
+  transition: color $dur-color, text-decoration-color $dur-color;
+  &:is(:hover, :focus-visible) { color: $blue-700; text-decoration-color: $orange; }
+}
+
+// 藍色小三角清單：套在 ul。.articleProse 與 .listMark 共用
+@mixin list-mark {
+  padding: 0;
+  list-style: none;
+  > li {
+    position: relative;
+    padding-left: 26px;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: calc(.95em - 5px);        // 行高 1.9 的一半，再扣掉三角形的一半
+      width: 9px;
+      height: 11px;
+      background: $blue-700;
+      @include triangle;
+    }
+  }
+}
+
+// 資料列：套在 dl，每列用 div 包住 dt、dd。.articleProse 與 .dataRows 共用
+@mixin data-rows {
+  margin: 0;
+  border-top: 1px solid $line;
+  > div {
+    display: grid;
+    grid-template-columns: 8em minmax(0, 1fr);
+    gap: 0 24px;
+    padding-block: 14px;
+    border-bottom: 1px solid $line;
+    @include down("sm") { grid-template-columns: minmax(0, 1fr); padding-block: 12px; }
+  }
+  dt { color: $navy-900; font-weight: 700; }
+  dd { margin: 0; }
+}

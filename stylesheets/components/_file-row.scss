@@ -1,0 +1,57 @@
+// 淺藍橫列：格式標籤、名稱與大小、圓鈕，整列可點，滑過轉主藍。用在消息內頁的附件與相關連結。
+// 外層用 <ul class="rowList">；沒有格式的（連結）不放 .fileRow-type。
+@use "../helpers" as *;
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px 18px 24px;
+  background: $sky-75;
+  color: $ink;
+  text-decoration: none;
+  transition: background-color $dur-color, color $dur-color;
+  -webkit-tap-highlight-color: transparent;
+  @include down("sm") { gap: 14px; padding: 16px 14px; }
+}
+
+.fileRow-type {
+  flex: none;
+  min-width: 58px;
+  padding: 5px 8px;
+  background: $white;
+  color: $blue-800;
+  font-family: $font-number;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  @include down("sm") { min-width: 52px; padding: 4px 6px; }
+}
+
+.fileRow-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fileRow-name {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.7;
+  @include down("sm") { font-size: 16px; }
+}
+
+.fileRow-note {
+  color: $ink-muted;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: color $dur-color;
+}
+
+@include row-active(".fileRow") {
+  .fileRow-note { color: $sky-band; }
+}

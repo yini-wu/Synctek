@@ -1,0 +1,14 @@
+// 送出前的提醒：還有幾處要補、送不出去。用在線上報修、聯絡我們。
+@use "../helpers" as *;
+
+.alertSum {
+  margin: 0;
+  padding: 16px 22px;
+  border: 1.5px solid $danger;
+  border-radius: $radius-control;
+  background: $danger-bg;
+  color: $danger;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+}

@@ -1,0 +1,106 @@
+// 挑選清單：編號、案名、單位、圓形箭頭；正在看的那件轉深藍、箭頭換成橘點。用在首頁同類型案例。
+// HTML 是 <button>，正在看的那件加 aria-current="true"。手機改成左右滑動。
+@use "../helpers" as *;
+
+.pickList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include down("sm") {
+    flex-direction: row;
+    gap: 10px;
+    padding: 0 $gutter-mobile 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: $gutter-mobile;
+    scrollbar-width: thin;
+    scrollbar-color: $fold-dark transparent;
+    > li { flex: 0 0 74%; display: flex; scroll-snap-align: start; }
+  }
+}
+
+.pickItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 18px 18px 20px;
+  border: 0;
+  background: $white;
+  @include cut-corner($cut-md);
+  color: $ink-muted;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .3s;
+  &:focus-visible { outline-offset: -5px; }        // 被切角裁切，外框畫在內側
+  @include down("sm") {
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+    font-size: 14px;
+  }
+}
+
+.pickItem-number {
+  flex: none;
+  color: $blue-700;
+  font-family: $font-number;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pickItem-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  b {
+    color: $navy-900;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+}
+
+.pickItem:not([aria-current]):is(:hover, :focus-visible) {
+  .arrowCircle {
+    --arrow: #{$white};
+    background: $blue-700;
+    transform: translateX(8px);
+    @include down("sm") { transform: translateX(4px); }
+  }
+}
+
+.pickItem[aria-current] {
+  background: $navy-900;
+  color: $on-deep-soft;
+  cursor: default;
+  &:focus-visible { outline-color: $orange; }
+  .pickItem-number { color: $sky-300; }
+  .pickItem-text b { color: $white; }
+  .arrowCircle {
+    padding: 0;
+    background: transparent;
+    &::before {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $orange;
+      clip-path: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pickItem:not([aria-current]):is(:hover, :focus-visible) .arrowCircle { transform: none; }
+}
+@media (forced-colors: active) {
+  .pickItem { border: 1px solid; }
+  .pickItem[aria-current] { border-width: 4px; }
+}

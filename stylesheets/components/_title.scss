@@ -1,0 +1,51 @@
+// 標題：區塊大標、列標題、句尾橘點。用在全站。內頁頁首的大標題 .pageTitle 屬於頁首元件。
+@use "../helpers" as *;
+
+.titleSection {
+  margin: 0;
+  color: $navy-900;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .05em;
+  text-wrap: balance;
+  @include down("sm") { font-size: 30px; }
+}
+
+.titleRow {
+  margin: 0;
+  color: $navy-900;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .04em;
+  @include down("sm") { font-size: 24px; }
+}
+
+// 後台的區塊標題：桌機、手機都是 24
+.titleRow.is-sm { font-size: 24px; line-height: 1.5; letter-spacing: .03em; }
+
+.titleRow a { @include link-quiet; }
+
+// 列標題前的編號（網站導覽）
+.titleRow-number {
+  display: inline-block;
+  width: 34px;
+  color: $blue-700;
+  font-family: $font-number;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+:is(.titleSection, .titleRow).is-white { color: $white; }
+
+// 句尾橘點：畫出來的圓，不是文字句點。一律加 aria-hidden="true"
+.titleDot {
+  display: inline-block;
+  width: .17em;
+  height: .17em;
+  margin-left: .06em;
+  border-radius: 50%;
+  background: $orange;
+}

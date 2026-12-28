@@ -1,0 +1,186 @@
+// 切角按鈕（全站）、文字按鈕（表單、收尾列）。HTML 結構固定，見 design.md 7.2。
+@use "../helpers" as *;
+
+// ---- 切角按鈕：滑過時底色退掉，外框線從右上切角缺口起逆時針等速繞一圈，文字往上翻 ----
+@property --run {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.btnCutCorner {
+  --cut: #{$cut-md};
+  --line: #{$blue-700};
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  min-height: 54px;
+  padding: 0 32px;
+  border: 0;
+  background: none;
+  color: $blue-700;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .3s;
+  &:hover { color: var(--line); }
+  &:focus-visible { outline: none; }        // 改由繞一圈的外框線表示焦點
+  &:disabled { opacity: .5; pointer-events: none; }
+}
+
+.btnCutCorner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  @include cut-corner(var(--cut));
+  transition: box-shadow .25s, background-color $dur-color;
+}
+
+// 四段線各用 clamp 取自己那一段，按鈕多寬速度都一樣。切角那一小段不畫，是設計
+.btnCutCorner-ring {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, --run 0s .2s;
+  > i {
+    position: absolute;
+    background: var(--line);
+    &:nth-child(1) { top: 0; right: var(--cut); height: 2px; width: clamp(0px, var(--run), 100cqw - var(--cut)); }
+    &:nth-child(2) { top: 0; left: 0; width: 2px; height: clamp(0px, var(--run) - 100cqw + var(--cut), 100cqh); }
+    &:nth-child(3) { bottom: 0; left: 0; height: 2px; width: clamp(0px, var(--run) - 100cqw + var(--cut) - 100cqh, 100cqw); }
+    &:nth-child(4) { bottom: 0; right: 0; width: 2px; height: clamp(0px, var(--run) - 200cqw + var(--cut) - 100cqh, 100cqh - var(--cut)); }
+  }
+}
+
+.btnCutCorner-text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.5;
+  > span {
+    position: relative;
+    display: block;
+    transition: transform .3s cubic-bezier(.65, 0, .25, 1);
+    &::after {
+      content: attr(data-text);
+      content: attr(data-text) / "";        // 不讓讀螢幕念兩次
+      position: absolute;
+      left: 0;
+      top: 100%;
+    }
+  }
+}
+
+// 滑過與聚焦
+.btnCutCorner:is(:hover, :focus-visible) {
+  .btnCutCorner-bg { box-shadow: none; }
+  // 速度同畫布（900px／1.3 秒）；長度加倍，手機拉滿的長按鈕才繞得完
+  .btnCutCorner-ring { --run: 1800px; opacity: 1; transition: opacity 0s, --run 2.6s linear; }
+  .btnCutCorner-text > span { transform: translateY(-100%); }
+}
+
+// 外框
+.btnCutCorner.is-line .btnCutCorner-bg {
+  background: $white;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+// 滑過時靜態外框要退掉，才看得到繞一圈的線
+.btnCutCorner.is-line:is(:hover, :focus-visible) .btnCutCorner-bg { box-shadow: none; }
+
+// 實心
+.btnCutCorner.is-fill {
+  color: $white;
+  .btnCutCorner-bg { background: $blue-700; }
+}
+
+// 深藍底用：單獨是白底；跟 .is-line 一起用是白色外框
+.btnCutCorner.is-white {
+  --line: #{$white};
+  color: $navy-900;
+  .btnCutCorner-bg { background: $white; }
+  &.is-line {
+    color: $white;
+    .btnCutCorner-bg { background: transparent; }
+  }
+}
+
+.btnCutCorner:is(.is-fill, .is-white):is(:hover, :focus-visible) {
+  color: var(--line);
+  .btnCutCorner-bg { background: transparent; }
+}
+
+// 紅色：刪除整筆資料
+.btnCutCorner.is-danger {
+  --line: #{$danger};
+  &.is-fill .btnCutCorner-bg { background: $danger; }
+  &.is-fill:is(:hover, :focus-visible) .btnCutCorner-bg { background: transparent; }
+}
+
+// 小型（頁首、頁尾）
+.btnCutCorner.is-sm {
+  --cut: #{$cut-sm};
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+// 文字前面有圖示（登出、新增）
+.btnCutCorner.has-icon {
+  gap: 8px;
+  > svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+// 右側小三角
+.btnCutCorner.has-mark::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 12px;
+  background: $orange;
+  @include triangle;
+}
+.btnCutCorner.is-fill.has-mark::after { background: currentColor; }    // 實心按鈕的三角跟文字同色
+// 三角朝下（顯示更多）
+.btnCutCorner.has-mark.is-down::after {
+  width: 12px;
+  height: 9px;
+  @include triangle("down");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnCutCorner:is(:hover, :focus-visible) .btnCutCorner-text > span { transform: none; }
+}
+
+// 高對比模式會拿掉底色，焦點改回系統外框
+@media (forced-colors: active) {
+  .btnCutCorner { border: 1px solid; }
+  .btnCutCorner:focus-visible { outline: 3px solid; }
+}
+
+// ---- 文字按鈕（換一張、播放語音、移除）----
+.btnText {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: $blue-700;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  &:hover { background: $sky-100; color: $blue-800; }
+  &:disabled { background: transparent; color: $ink-placeholder; font-weight: 400; cursor: default; }
+  &.is-danger { color: $danger; &:hover { background: $danger-soft; color: $danger-ink; } }
+  svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}

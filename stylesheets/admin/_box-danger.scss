@@ -1,0 +1,22 @@
+// 淡紅底提示：一句粗體標題加說明。用在登入失敗、暫時鎖定，之後也用在刪除確認、儲存失敗。
+@use "../helpers" as *;
+
+.boxDanger {
+  margin: 0;
+  padding: 14px 18px;
+  background: $danger-soft;
+  color: $ink;
+  line-height: 1.7;
+  @media (max-height: 700px) { padding: 8px 16px; line-height: 1.6; }
+  b { display: block; color: $danger-ink; }
+}
+
+// 刪除確認：原地展開，下面一排按鈕（-actions）
+.boxDanger.is-confirm {
+  padding: 24px 28px;
+  border-radius: $radius-control;
+  p { margin: 0 0 16px; }
+  b { font-size: 18px; }
+  @include down("sm") { padding: 20px; }
+}
+.boxDanger-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }

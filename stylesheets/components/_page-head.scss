@@ -1,0 +1,170 @@
+// 內頁頁首（內頁 10 頁共用）：格紋紙、光暈、紙張顆粒、右側連線、右下掀角、麵包屑、大標題與導言。
+// 裝飾都由這裡產生，頁面不必寫。紙角露出的深藍，是下一個區塊往上多鋪的底色。
+@use "../helpers" as *;
+
+.pageHead {
+  --fold-w: 150px;              // 寬高比例 5:4 要維持，否則紙背的反射角度會錯
+  --fold-h: 120px;
+  position: relative;
+  z-index: 1;
+  @include down("sm") { --fold-w: 112px; --fold-h: 90px; }
+}
+
+.pageHead-paper {
+  position: relative;
+  background: $white;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold-h)), calc(100% - var(--fold-w)) 100%, 0 100%);
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  // 由上到下：連線、紙張顆粒、右下光暈
+  &::before {
+    background:
+      $page-head-net right bottom / 320px 300px no-repeat,
+      $paper-grain 0 0 / 240px 240px,
+      radial-gradient(ellipse 46% 90% at 100% 100%, rgba($brand-blue, .26), rgba($sky-300, .16) 38%, rgba($sky-300, 0) 72%);
+    @include down("head-net") { background-size: 0 0, 240px 240px, auto; }     // 寬度不夠就隱藏連線
+  }
+  // 格紋：小格 32、大格 128，左邊淡、右邊清楚
+  &::after {
+    @include paper-grid;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .25), #000 70%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, .25), #000 70%);
+  }
+  > .container-page {
+    z-index: 1;
+    padding-block: 124px 72px;
+    @include down("nav") { padding-top: 96px; }        // 收成選單按鈕後頁首變矮
+    @include down("sm") { padding-block: 88px 52px; }
+  }
+}
+
+// 掀起的紙角：進頁 0.25 秒後翻開。係數是摺線鏡射算出來的，不可調整
+.pageHead-fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: var(--fold-w);
+  height: calc(var(--fold-h) * 1.22);
+  background: linear-gradient(334.04deg, $fold-dark calc(var(--fold-w) * .5787), $fold-mid calc(var(--fold-w) * .931), $white calc(var(--fold-w) * 1.219));
+  clip-path: polygon(0 100%, 100% calc(100% - var(--fold-h)), calc(100% - var(--fold-w) * .7803) calc(100% - var(--fold-w) * .9757));
+  pointer-events: none;
+  animation: foldOpen .9s $ease-fold .25s backwards;
+}
+@keyframes foldOpen {
+  from { clip-path: polygon(0 100%, 100% calc(100% - var(--fold-h)), 100% 100%); }
+}
+
+.pageHead-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px 52px;
+  padding-top: 30px;
+  @include down("sm") { gap: 14px; padding-top: 18px; }
+}
+
+// 由上往下排：分類、標題、導言、按鈕（案例詳頁）。標題短時導言也不會跑到右邊
+.pageHead-row.is-stacked {
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 14px;
+  .lead { max-width: 36em; margin-bottom: 0; }
+  .btnCutCorner { gap: 14px; margin-top: 14px; }
+  @include down("sm") { gap: 12px; .btnCutCorner { margin-top: 10px; } }
+}
+
+// ---- 麵包屑 ----
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: $ink-muted;
+  font-size: 16px;
+  line-height: 1.6;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-block: -1px;
+    + li::before {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 9px;
+      background: $mark-soft;
+      @include triangle;
+    }
+  }
+  a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .2em; }
+}
+
+// ---- 短標題：拆成前後兩半，漸層文字套顆粒 filter（定義在 layout/header.html）----
+.pageTitle {
+  margin: 0;
+  color: $navy-900;
+  font-size: clamp(min(56px, 16vw), 7vw, 100px);      // 寬 350 以下跟著縮小，五個字的標題才放得下
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  .titleDot { width: .13em; height: .13em; }
+}
+.pageTitle-a, .pageTitle-b {
+  display: inline-block;
+  padding-bottom: .04em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pageTitle-a { background-image: $grad-title-a; filter: url(#tfbTL) url(#tdis); }
+.pageTitle-b { background-image: $grad-title-b; filter: url(#tfbBR) url(#tdis); }
+// ---- 長標題（消息內頁、案例詳頁）：可換行，沒有顆粒特效 ----
+.pageTitle.is-long {
+  max-width: 21em;
+  font-size: clamp(36px, 3.65vw, 52px);
+  line-height: 1.45;
+  letter-spacing: .03em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  .titleDot { width: .17em; height: .17em; }
+  @include down("sm") { font-size: 28px; }
+}
+.pageHead:has(.is-long) {
+  @include down("xl") { .pageHead-paper::before { background-size: 0 0, 240px 240px, auto; } }   // 連線提早隱藏，不碰到標題
+  @include down("sm") {
+    .pageHead-paper > .container-page { padding-bottom: calc(var(--fold-h) + 4px); }             // 標題整段在掀角上方
+  }
+}
+// 放 filter 的 <svg>：不佔位置，不可用 display: none，部分瀏覽器會讓標題消失
+.titleGrain { position: absolute; }
+@media (forced-colors: active) {
+  .pageTitle-a, .pageTitle-b { background: none; color: CanvasText; filter: none; }
+}
+
+// ---- 導言：每個短句包一個 span，換行只會斷在短句之間 ----
+.lead {
+  margin: 0;
+  color: $ink-soft;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.8;
+  text-wrap: pretty;
+  span { display: inline-block; }
+  .on-deep & { color: $on-deep-soft; }
+  .pageHead-row & { margin-bottom: 12px; }
+  @include down("sm") {
+    font-size: 18px;
+    .pageHead-row & { max-width: 15em; margin-bottom: 0; }     // 收窄成短行，放在掀角左邊
+  }
+}

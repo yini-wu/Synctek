@@ -1,0 +1,29 @@
+// 勾選方塊加文字，整條都能點。用在後台登入（顯示密碼），之後也用在置頂、服務項目。
+// .is-corner：放在 .field 裡，移到標籤同一排的右邊；HTML 仍寫在輸入框後面，Tab 先到輸入框。
+@use "../helpers" as *;
+
+.checkRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: $ink;
+  cursor: pointer;
+  &:hover { color: $blue-700; }
+  input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: $blue-700;
+    cursor: inherit;
+  }
+  &:has(input:disabled) { color: $ink-muted; cursor: default; }
+}
+
+.checkRow.is-corner { position: absolute; top: -8px; right: 0; margin: 0; }
+.field:has(> .checkRow.is-corner) { position: relative; }
+
+// .is-strong：粗體，下面接一句 .fieldHint，說明對齊文字（編輯消息的置頂）
+.checkRow.is-strong { color: $navy-900; font-weight: 700; }
+.checkRow.is-strong + .fieldHint { margin-top: 0; padding-left: 30px; }

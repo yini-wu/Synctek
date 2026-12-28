@@ -1,0 +1,77 @@
+// 大型切角外框卡：淺藍外框、白底、標題、一句話、圓形箭頭鈕，整張是連結。用在首頁加入我們／聯絡我們。
+// 說明有長短兩句：.is-long 桌機顯示、.is-short 手機顯示。
+@use "../helpers" as *;
+
+.cardLargeList {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include down("md") { gap: 24px; }
+  @include down("sm") { gap: 12px; }
+  @include down("xs") { grid-template-columns: minmax(0, 1fr); }      // 極窄螢幕並排時標題會斷行
+}
+
+@mixin cut-two($size) {
+  clip-path: polygon(0 0, calc(100% - #{$size}) 0, 100% #{$size}, 100% 100%, #{$size} 100%, 0 calc(100% - #{$size}));
+}
+
+.cardLarge {
+  display: block;
+  height: 100%;
+  padding: 10px;
+  background: $grad-card-edge;
+  @include cut-two(36px);
+  color: $ink-muted;
+  text-decoration: none;
+  &:hover { color: $ink-muted; }
+  &:focus-visible { outline-offset: -8px; }      // 被切角裁切，外框畫在內側
+  @include down("sm") { padding: 6px; @include cut-two(20px); }
+}
+
+.cardLarge-paper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 100%;
+  padding: 64px 48px 64px 56px;
+  background: $white;
+  @include cut-two(32px);
+  @include down("md") { padding: 40px 24px 40px 32px; }
+  @include down("sm") {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 14px 18px 16px;
+    @include cut-two(17px);
+    > .arrowCircle { align-self: flex-end; margin-top: auto; }
+  }
+}
+
+.cardLarge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  p { margin: 0; line-height: 1.8; text-wrap: pretty; }
+  .is-short { display: none; }
+  @include down("sm") {
+    p { font-size: 16px; line-height: 1.7; }
+    .is-long { display: none; }
+    .is-short { display: block; }
+  }
+}
+
+.cardLarge:is(:hover, :focus-visible) .arrowCircle {
+  --arrow: #{$white};
+  background: $blue-700;
+  transform: translateX(8px);
+  @include down("sm") { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardLarge:is(:hover, :focus-visible) .arrowCircle { transform: none; }
+}
